@@ -1,0 +1,62 @@
+"use client";
+
+import { Box, Button, Container, Stack, Typography } from "@mui/material";
+
+import Link from "next/link";
+import PageContainer from "@/src/components/PageContainer/PageContainer";
+import { routes } from "@/src/lib/application/routes";
+
+const MainPageContent = () => {
+  return (
+    <PageContainer>
+      <Container
+        sx={{
+          pt: { xs: 10, md: 16 },
+          pb: { xs: 6, md: 8 },
+          maxWidth: "900px",
+        }}
+      >
+        <Box sx={{ textAlign: "center" }}>
+          <Typography variant="h1" color="primary" gutterBottom>
+            Next.js API Boilerplate
+          </Typography>
+
+          <Typography
+            variant="h5"
+            color="text.secondary"
+            sx={{ mb: 5, fontWeight: 400 }}
+          >
+            A neutral starter with the App Router, MUI, server actions, and
+            OpenRouter-powered AI requests built in.
+          </Typography>
+
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            justifyContent="center"
+          >
+            <Button
+              component={Link}
+              href={routes.demoAi}
+              variant="contained"
+              size="large"
+            >
+              Try the AI Demo
+            </Button>
+
+            <Button
+              component={Link}
+              href={routes.about}
+              variant="outlined"
+              size="large"
+            >
+              About
+            </Button>
+          </Stack>
+        </Box>
+      </Container>
+    </PageContainer>
+  );
+};
+
+export default MainPageContent;

@@ -1,0 +1,82 @@
+:root {
+  --app-primary: #ededed;
+  --app-secondary: #a1a1a1;
+  --app-accent: #0070f3;
+}
+
+#root {
+  scroll-behavior: smooth;
+  .ellipsis {
+    white-space: nowrap; /* Prevents text from wrapping */
+    overflow: hidden; /* Hides the overflow text */
+    text-overflow: ellipsis; /* Adds ellipsis at the end of the text */
+  }
+}
+
+.section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  padding: 1rem 2rem;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-padding-top: 64px; // Header Height in  "<ApplicationBar />" component
+}
+
+img {
+  pointer-events: none;
+  max-width: 300px;
+  margin: auto;
+}
+
+.direction-rtl {
+  direction: rtl;
+}
+
+hr {
+  margin: 2rem 0;
+}
+
+.text-underline {
+  text-decoration: underline solid var(--app-accent);
+}
+.text-underline-secondary {
+  text-decoration: underline solid var(--app-secondary);
+}
+
+.dark {
+  a:not(.MuiButtonBase-root) {
+    color: #ededed;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 120ms ease;
+    &:hover {
+      color: var(--app-accent);
+    }
+    &:visited {
+      color: #ededed;
+    }
+  }
+}
+
+.light {
+  a:not(.MuiButtonBase-root) {
+    color: #171717;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 120ms ease;
+    &:hover {
+      color: var(--app-accent);
+    }
+    &:visited {
+      color: #171717;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  img {
+    max-width: 200px;
+  }
+}

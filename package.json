@@ -1,0 +1,42 @@
+{
+  "name": "@yasserzakywafaa/nextjs-api-boilerplate",
+  "version": "0.1.0",
+  "description": "A neutral Next.js boilerplate with MUI, server actions, and OpenRouter-powered AI requests.",
+  "private": true,
+  "author": "",
+  "homepage": "/",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --turbopack --port 1600",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@emotion/react": "latest",
+    "@emotion/styled": "latest",
+    "@mui/icons-material": "latest",
+    "@mui/material": "latest",
+    "@mui/material-nextjs": "latest",
+    "@mui/styles": "^6.4.8",
+    "classnames": "2.5.1",
+    "next": "15.3.8",
+    "openai": "4.47.1",
+    "react": "^19.0.0",
+    "react-colorful": "^5.6.1",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "react-toastify": "10.0.5",
+    "server-only": "^0.0.1",
+    "swiper": "^12.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "latest",
+    "eslint-config-next": "^15.0.0",
+    "sass": "^1.87.0",
+    "typescript": "latest"
+  }
+}
