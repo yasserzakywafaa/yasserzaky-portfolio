@@ -20,23 +20,23 @@
     "@mui/material-nextjs": "latest",
     "@mui/styles": "^6.4.8",
     "classnames": "2.5.1",
-    "next": "15.3.8",
-    "openai": "4.47.1",
-    "react": "^19.0.0",
-    "react-colorful": "^5.6.1",
-    "react-dom": "^19.0.0",
+    "next": "16.2.10",
+    "openai": "6.45.0",
+    "react": "^19.2.7",
+    "react-colorful": "^5.7.0",
+    "react-dom": "^19.2.7",
     "react-markdown": "^10.1.0",
-    "react-toastify": "10.0.5",
+    "react-toastify": "11.1.0",
     "server-only": "^0.0.1",
-    "swiper": "^12.0.3"
+    "swiper": "^14.0.1"
   },
   "devDependencies": {
     "@types/node": "latest",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "eslint": "latest",
-    "eslint-config-next": "^15.0.0",
-    "sass": "^1.87.0",
+    "eslint-config-next": "^16.2.10",
+    "sass": "^1.101.0",
     "typescript": "latest"
   }
 }
