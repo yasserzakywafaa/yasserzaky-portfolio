@@ -51,7 +51,12 @@ const AiChatDemo = () => {
           AI Demo
         </Typography>
 
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+        <Typography
+          variant="body1"
+          sx={{
+            color: "text.secondary",
+            mb: 4
+          }}>
           This calls the <code>generateChatCompletion</code> server action,
           which routes the request to OpenRouter using the OpenAI SDK.
         </Typography>

@@ -28,34 +28,11 @@ export enum ToastTypes {
 export const Notification = (props: NotificationProps) => {
   return (
     <ToastContainer
-      rtl={props.rtl}
-      role={props.role}
-      icon={props.icon}
-      limit={props.limit}
-      style={props.style}
-      onClick={props.onClick}
-      stacked={props.stacked}
-      className={props.className}
-      bodyStyle={props.bodyStyle}
-      draggable={props.draggable}
+      {...props}
       theme={props.theme || "dark"}
-      toastStyle={props.toastStyle}
-      newestOnTop={props.newestOnTop}
-      closeButton={props.closeButton}
-      containerId={props.containerId}
-      closeOnClick={props.closeOnClick}
-      autoClose={props.autoClose || 1500}
-      bodyClassName={props.bodyClassName}
-      progressStyle={props.progressStyle}
-      toastClassName={props.toastClassName}
-      hideProgressBar={props.hideProgressBar}
+      autoClose={props.autoClose ?? 1500}
       position={props.position || "top-right"}
-      pauseOnHover={props.pauseOnHover || true}
-      pauseOnFocusLoss={props.pauseOnFocusLoss}
-      draggablePercent={props.draggablePercent}
-      progressClassName={props.progressClassName}
-      draggableDirection={props.draggableDirection}
-      // enableMultiContainer={props.enableMultiContainer}
+      pauseOnHover={props.pauseOnHover ?? true}
     />
   );
 };

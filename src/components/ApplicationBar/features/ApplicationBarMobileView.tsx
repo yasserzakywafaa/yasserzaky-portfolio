@@ -4,12 +4,19 @@ import {
   InfoOutlined,
   MenuOutlined,
 } from "@mui/icons-material";
-import { Box, Button, Drawer, MenuItem, PaletteMode, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Drawer,
+  MenuItem,
+  MenuList,
+  PaletteMode,
+  Typography,
+} from "@mui/material";
 
 import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
 import ToggleColorMode from "../../ToggleColorMode";
-import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
 
 interface ApplicationBarMobileViewParams {
   themeMode: PaletteMode;
@@ -29,18 +36,18 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
     handleOnMenuItemClick,
     handleToggleThemeMode,
   } = props;
-  const { isDesktop } = useDeviceSize();
-
-  if (isDesktop) return null;
 
   return (
     <Box
-      display="flex"
-      component="div"
-      flexDirection="row"
-      justifyContent="space-between"
-      alignItems="center"
-      width="100%"
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
+        flex: 1,
+        minWidth: 0,
+      }}
     >
       <Logo
         component={LogoComponentEnum.ANCHOR}
@@ -49,7 +56,7 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
       />
 
       <Button
-        variant="text"
+        variant="outlined"
         color="inherit"
         aria-label="menu"
         onClick={handleSetDrawer(true)}
@@ -76,7 +83,7 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
             backgroundColor: "background.paper",
           }}
         >
-          <Box>
+          <MenuList disablePadding>
             <MenuItem
               className="menu-item"
               onClick={handleOnMenuItemClick("main")}
@@ -95,7 +102,7 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
               onClick={handleOnMenuItemClick("about")}
             >
               <InfoOutlined sx={{ mr: 2, color: "text.secondary" }} />
-              <Typography variant="h4" color="text.secondary">
+              <Typography variant="h4" sx={{ color: "text.secondary" }}>
                 About
               </Typography>
             </MenuItem>
@@ -105,18 +112,20 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
               onClick={handleOnMenuItemClick("demoAi")}
             >
               <AutoAwesome sx={{ mr: 2, color: "text.secondary" }} />
-              <Typography variant="h4" color="text.secondary">
+              <Typography variant="h4" sx={{ color: "text.secondary" }}>
                 AI Demo
               </Typography>
             </MenuItem>
-          </Box>
+          </MenuList>
 
-          <MenuItem className="menu-item" onClick={handleToggleThemeMode}>
-            <ToggleColorMode mode={themeMode} />
-            <Typography variant="h4" color="text.secondary">
-              Theme
-            </Typography>
-          </MenuItem>
+          <MenuList disablePadding sx={{ mb: 1 }}>
+            <MenuItem className="menu-item" onClick={handleToggleThemeMode}>
+              <ToggleColorMode mode={themeMode} />
+              <Typography variant="h4" sx={{ color: "text.secondary" }}>
+                Theme
+              </Typography>
+            </MenuItem>
+          </MenuList>
         </Box>
       </Drawer>
     </Box>

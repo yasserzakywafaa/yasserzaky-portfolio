@@ -6,6 +6,7 @@ import ApplicationBarMobileView from "./features/ApplicationBarMobileView";
 import { routes } from "@/src/lib/application/routes";
 import { scrollToSection } from "@/src/lib/utils/scrollTo";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
+import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
 import { useState } from "react";
 
 export interface PagesMatch {
@@ -16,6 +17,7 @@ const ApplicationBar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const { isDesktop } = useDeviceSize();
 
   const {
     store: {
@@ -78,24 +80,27 @@ const ApplicationBar = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            minHeight: 64,
+            width: "100%",
+            minHeight: { xs: 56, md: 64 },
           }}
         >
-          <ApplicationBarDesktopView
-            themeMode={themeMode}
-            pagesMatch={pagesMatch}
-            handleToggleThemeMode={handleToggleThemeMode}
-            handleOnMenuItemClick={handleOnMenuItemClick}
-          />
-
-          <ApplicationBarMobileView
-            themeMode={themeMode}
-            pagesMatch={pagesMatch}
-            isDrawerOpen={isDrawerOpen}
-            handleSetDrawer={handleSetDrawer}
-            handleToggleThemeMode={handleToggleThemeMode}
-            handleOnMenuItemClick={handleOnMenuItemClick}
-          />
+          {isDesktop ? (
+            <ApplicationBarDesktopView
+              themeMode={themeMode}
+              pagesMatch={pagesMatch}
+              handleToggleThemeMode={handleToggleThemeMode}
+              handleOnMenuItemClick={handleOnMenuItemClick}
+            />
+          ) : (
+            <ApplicationBarMobileView
+              themeMode={themeMode}
+              pagesMatch={pagesMatch}
+              isDrawerOpen={isDrawerOpen}
+              handleSetDrawer={handleSetDrawer}
+              handleToggleThemeMode={handleToggleThemeMode}
+              handleOnMenuItemClick={handleOnMenuItemClick}
+            />
+          )}
         </Toolbar>
       </Container>
     </AppBar>

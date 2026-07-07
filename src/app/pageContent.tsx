@@ -23,9 +23,11 @@ const MainPageContent = () => {
 
           <Typography
             variant="h5"
-            color="text.secondary"
-            sx={{ mb: 5, fontWeight: 400 }}
-          >
+            sx={{
+              color: "text.secondary",
+              mb: 5,
+              fontWeight: 400
+            }}>
             A neutral starter with the App Router, MUI, server actions, and
             OpenRouter-powered AI requests built in.
           </Typography>
@@ -33,7 +35,9 @@ const MainPageContent = () => {
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
-            justifyContent="center"
+            sx={{
+              justifyContent: "center"
+            }}
           >
             <Button
               component={Link}

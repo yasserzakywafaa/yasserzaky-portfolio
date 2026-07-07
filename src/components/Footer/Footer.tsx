@@ -13,7 +13,6 @@ const Footer = () => {
   return (
     <Container className="footer" disableGutters>
       <Divider />
-
       <Box
         sx={{
           display: "flex",
@@ -24,21 +23,27 @@ const Footer = () => {
           py: 3,
         }}
       >
-        <Stack direction="row" spacing={2} alignItems="center">
+        <Stack direction="row" spacing={2} sx={{
+          alignItems: "center"
+        }}>
           <Logo component={LogoComponentEnum.ANCHOR} style={{ width: "20px" }} />
           {footerLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               variant="body2"
-              color="text.secondary"
+              sx={{
+                color: "text.secondary"
+              }}
             >
               {link.label}
             </Link>
           ))}
         </Stack>
 
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{
+          color: "text.secondary"
+        }}>
           {"\u00A9 "}
           {new Date().getFullYear()} Next.js API Boilerplate
         </Typography>

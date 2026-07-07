@@ -24,7 +24,9 @@ const AboutPageContent = () => {
           About
         </Typography>
 
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="body1" sx={{
+          color: "text.secondary"
+        }}>
           This is a neutral Next.js starter built with the App Router, MUI, and
           SCSS. It ships with server actions and an OpenRouter-powered AI helper
           so you can call language models without standing up a separate backend

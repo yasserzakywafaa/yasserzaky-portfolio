@@ -19,9 +19,9 @@ const navLinks = [
 
 const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
   const { handleOnMenuItemClick, handleToggleThemeMode } = props;
-  const { isTablet } = useDeviceSize();
+  const { isDesktop } = useDeviceSize();
 
-  if (isTablet) return null;
+  if (!isDesktop) return null;
 
   return (
     <Box
