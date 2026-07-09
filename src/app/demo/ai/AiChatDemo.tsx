@@ -14,6 +14,7 @@ import { useState, useTransition } from "react";
 
 import PageContainer from "@/src/components/PageContainer/PageContainer";
 import { generateChatCompletion } from "@/src/actions/ai";
+import { trackEvent } from "@/src/lib/utils/ga4";
 
 const AiChatDemo = () => {
   const [prompt, setPrompt] = useState("");
@@ -24,6 +25,11 @@ const AiChatDemo = () => {
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!prompt.trim() || isPending) return;
+
+    trackEvent("demo_ai_submit", {
+      prompt_length: prompt.trim().length,
+      page_path: "/demo/ai",
+    });
 
     setError("");
     setAnswer("");

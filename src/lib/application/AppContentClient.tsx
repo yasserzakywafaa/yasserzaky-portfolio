@@ -6,6 +6,9 @@ import { darkTheme, lightTheme } from "./shared/themes";
 import { useEffect, useState } from "react";
 
 import { CssBaseline } from "@mui/material";
+import CookiePolicy from "@/src/components/shared/CookiePolicy/CookiePolicy";
+import Ga4PageView from "@/src/components/analytics/Ga4PageView";
+import Ga4ScrollDepth from "@/src/components/analytics/Ga4ScrollDepth";
 import LoaderSpinner from "@/src/components/Loader/LoaderSpinner";
 import { ThemeProvider } from "@emotion/react";
 import { useApplicationContext } from "./store/Provider";
@@ -36,6 +39,9 @@ const ClientSideWrapper = ({ children }: ClientSideWrapperProps) => {
   return (
     <ThemeProvider theme={activeTheme}>
       <CssBaseline />
+      <Ga4PageView />
+      <Ga4ScrollDepth />
+      <CookiePolicy />
       {/* Always render children for SEO, but show loading state on client */}
       {!isClientSide || isInitialFetchComplete ? children : <LoaderSpinner />}
     </ThemeProvider>

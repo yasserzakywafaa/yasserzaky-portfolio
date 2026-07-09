@@ -5,6 +5,7 @@ import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import Link from "next/link";
 import PageContainer from "@/src/components/PageContainer/PageContainer";
 import { routes } from "@/src/lib/application/routes";
+import { trackEvent } from "@/src/lib/utils/ga4";
 
 const MainPageContent = () => {
   return (
@@ -44,6 +45,12 @@ const MainPageContent = () => {
               href={routes.demoAi}
               variant="contained"
               size="large"
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta_name: "try_ai_demo",
+                  page_path: "/",
+                })
+              }
             >
               Try the AI Demo
             </Button>
@@ -53,6 +60,12 @@ const MainPageContent = () => {
               href={routes.about}
               variant="outlined"
               size="large"
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta_name: "about",
+                  page_path: "/",
+                })
+              }
             >
               About
             </Button>

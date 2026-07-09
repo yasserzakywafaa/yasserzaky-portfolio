@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import ApplicationBarDesktopView from "./features/ApplicationBarDesktopView";
 import ApplicationBarMobileView from "./features/ApplicationBarMobileView";
 import { routes } from "@/src/lib/application/routes";
+import { trackEvent } from "@/src/lib/utils/ga4";
 import { scrollToSection } from "@/src/lib/utils/scrollTo";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
@@ -35,6 +36,11 @@ const ApplicationBar = () => {
   };
 
   const handleOnMenuItemClick = (sectionId: string) => () => {
+    trackEvent("nav_click", {
+      nav_item: sectionId,
+      page_path: pathname,
+    });
+
     switch (sectionId) {
       case "main":
         router.push(routes.main);
