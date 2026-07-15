@@ -3,7 +3,7 @@
 import "./App.scss";
 
 import { black, darkTheme, lightTheme, white } from "./shared/themes";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "@/src/components/shared/CookiePolicy/CookiePolicy";
@@ -11,9 +11,11 @@ import Ga4PageView from "@/src/components/analytics/Ga4PageView";
 import Ga4ScrollDepth from "@/src/components/analytics/Ga4ScrollDepth";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
+import LoaderSpinner from "@/src/components/Loader/LoaderSpinner";
+import { LoaderVariantEnum } from "@/src/lib/application/shared/types";
 import { useApplicationContext } from "./store/Provider";
 
-interface ClientSideWrapperProps {
+interface AppSetupProps {
   children: React.ReactNode;
 }
 
@@ -35,26 +37,43 @@ const applyThemeToDOM = (theme: "light" | "dark") => {
   }
 };
 
-const ClientSideWrapper = ({ children }: ClientSideWrapperProps) => {
+const AppSetup = ({ children }: AppSetupProps) => {
   const {
     store: { state },
   } = useApplicationContext();
+  const [isInitialSetupComplete, setIsInitialSetupComplete] = useState(false);
 
   useEffect(() => {
     applyThemeToDOM(state.themeMode);
-  }, [state.themeMode]);
+    setIsInitialSetupComplete(true);
+  }, []);
 
   const activeTheme = state.themeMode === "light" ? lightTheme : darkTheme;
 
   return (
     <ThemeProvider theme={activeTheme}>
       <CssBaseline />
-      <Ga4PageView />
-      <Ga4ScrollDepth />
       <CookiePolicy />
-      {children}
+      {!isInitialSetupComplete && (
+        <LoaderSpinner variant={LoaderVariantEnum.Dots} />
+      )}
+      {isInitialSetupComplete && children}
     </ThemeProvider>
   );
 };
 
-export default ClientSideWrapper;
+interface AppContentClientProps {
+  children: React.ReactNode;
+}
+
+const AppContentClient = ({ children }: AppContentClientProps) => {
+  return (
+    <>
+      <Ga4PageView />
+      <Ga4ScrollDepth />
+      <AppSetup>{children}</AppSetup>
+    </>
+  );
+};
+
+export default AppContentClient;

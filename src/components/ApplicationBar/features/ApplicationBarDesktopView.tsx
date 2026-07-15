@@ -3,7 +3,6 @@ import { Box, Button, Typography } from "@mui/material";
 import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
 import SettingsMenuButton from "./SettingsMenuButton";
-import { useDeviceSize } from "@yasserzakywafaa/client-core/web";
 
 interface ApplicationBarDesktopViewParams {
   pagesMatch: PagesMatch;
@@ -18,15 +17,12 @@ const navLinks = [
 
 const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
   const { handleOnMenuItemClick, setIsInstallAppDialogOpen } = props;
-  const { isDesktop } = useDeviceSize();
-
-  if (!isDesktop) return null;
 
   return (
     <Box
       role="menu"
       sx={{
-        display: { xs: "none", md: "flex" },
+        display: { xs: "none", lg: "flex" },
         justifyContent: "space-between",
         alignItems: "center",
         width: "100%",

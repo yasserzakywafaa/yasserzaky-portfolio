@@ -9,7 +9,7 @@ import ApplicationBarMobileView from "./features/ApplicationBarMobileView";
 import { InstallAppModal } from "@/src/components/Modals/InstallAppModal/InstallAppModal";
 import { routes } from "@/src/lib/application/routes";
 import { trackEvent } from "@/src/lib/utils/ga4";
-import { scrollToSection, useDeviceSize } from "@yasserzakywafaa/client-core/web";
+import { scrollToSection } from "@yasserzakywafaa/client-core/web";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 
 export interface PagesMatch {
@@ -23,7 +23,6 @@ const ApplicationBar = () => {
 
   const router = useRouter();
   const pathname = usePathname();
-  const { isDesktop } = useDeviceSize();
 
   const {
     store: {
@@ -95,21 +94,18 @@ const ApplicationBar = () => {
               minHeight: { xs: 56, md: 64 },
             }}
           >
-            {isDesktop ? (
-              <ApplicationBarDesktopView
-                pagesMatch={pagesMatch}
-                setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-                handleOnMenuItemClick={handleOnMenuItemClick}
-              />
-            ) : (
-              <ApplicationBarMobileView
-                pagesMatch={pagesMatch}
-                isDrawerOpen={isDrawerOpen}
-                handleSetDrawer={handleSetDrawer}
-                setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
-                handleOnMenuItemClick={handleOnMenuItemClick}
-              />
-            )}
+            <ApplicationBarDesktopView
+              pagesMatch={pagesMatch}
+              setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
+              handleOnMenuItemClick={handleOnMenuItemClick}
+            />
+            <ApplicationBarMobileView
+              pagesMatch={pagesMatch}
+              isDrawerOpen={isDrawerOpen}
+              handleSetDrawer={handleSetDrawer}
+              setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
+              handleOnMenuItemClick={handleOnMenuItemClick}
+            />
           </Toolbar>
         </Container>
       </AppBar>

@@ -9,9 +9,8 @@ export interface ApplicationInitialState {
 }
 
 export const getThemePreference = (): PaletteMode => {
-  // Check if we're in a browser environment (not SSR)
   if (typeof window === "undefined") {
-    return "dark"; // Default theme for SSR
+    return "dark";
   }
 
   const storedTheme = localStorage.getItem(

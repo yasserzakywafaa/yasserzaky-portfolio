@@ -52,7 +52,6 @@ const PageContainer = (params: PageProps) => {
   });
 
   useEffect(() => {
-    // Update page color
     localStorage.setItem(
       APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
       themeMode,

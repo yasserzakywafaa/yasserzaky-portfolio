@@ -37,7 +37,7 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
   return (
     <Box
       sx={{
-        display: "flex",
+        display: { xs: "flex", lg: "none" },
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
