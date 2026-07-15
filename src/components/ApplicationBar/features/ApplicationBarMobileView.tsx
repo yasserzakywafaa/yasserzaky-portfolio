@@ -10,37 +10,34 @@ import {
   Drawer,
   MenuItem,
   MenuList,
-  PaletteMode,
   Typography,
 } from "@mui/material";
 
 import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
-import ToggleColorMode from "../../ToggleColorMode";
+import SettingsMenuButton from "./SettingsMenuButton";
 
 interface ApplicationBarMobileViewParams {
-  themeMode: PaletteMode;
   isDrawerOpen: boolean;
   pagesMatch: PagesMatch;
-  handleToggleThemeMode: () => void;
   handleSetDrawer: (newState: boolean) => () => void;
+  setIsInstallAppDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleOnMenuItemClick: (sectionId: string) => () => void;
 }
 
 const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
   const {
-    themeMode,
     pagesMatch,
     isDrawerOpen,
     handleSetDrawer,
+    setIsInstallAppDialogOpen,
     handleOnMenuItemClick,
-    handleToggleThemeMode,
   } = props;
 
   return (
     <Box
       sx={{
-        display: "flex",
+        display: { xs: "flex", lg: "none" },
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
@@ -119,12 +116,13 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
           </MenuList>
 
           <MenuList disablePadding sx={{ mb: 1 }}>
-            <MenuItem className="menu-item" onClick={handleToggleThemeMode}>
-              <ToggleColorMode mode={themeMode} />
-              <Typography variant="h4" sx={{ color: "text.secondary" }}>
-                Theme
-              </Typography>
-            </MenuItem>
+            <Box sx={{ px: 2, py: 1 }}>
+              <SettingsMenuButton setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}>
+                <Typography variant="h4" sx={{ ml: 1, color: "text.secondary" }}>
+                  Settings
+                </Typography>
+              </SettingsMenuButton>
+            </Box>
           </MenuList>
         </Box>
       </Drawer>

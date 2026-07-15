@@ -1,9 +1,11 @@
 import AppContentClient from "@/src/lib/application/AppContentClient";
 import AppContextProviders from "@/src/lib/application/AppContextProviders";
 import LoaderSpinner from "@/src/components/Loader/LoaderSpinner";
+import { LoaderVariantEnum } from "@/src/lib/application/shared/types";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { geistFont } from "@/src/lib/utils/fonts";
 
 export const metadata: Metadata = {
@@ -27,6 +29,9 @@ const RootLayout = (props: Readonly<RootLayoutProps>) => {
 
   return (
     <html lang="en" dir="ltr">
+      <head>
+        <meta name="theme-color" id="theme-color" content="#000000" />
+      </head>
       <body className={`${geistFont.variable} antialiased`}>
         {shouldLoadGa && gaId && (
           <>
@@ -52,11 +57,13 @@ const RootLayout = (props: Readonly<RootLayoutProps>) => {
           </>
         )}
 
-        <AppContextProviders>
-          <Suspense fallback={<LoaderSpinner />}>
-            <AppContentClient>{children}</AppContentClient>
-          </Suspense>
-        </AppContextProviders>
+        <AppRouterCacheProvider>
+          <AppContextProviders>
+            <Suspense fallback={<LoaderSpinner variant={LoaderVariantEnum.Dots} />}>
+              <AppContentClient>{children}</AppContentClient>
+            </Suspense>
+          </AppContextProviders>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

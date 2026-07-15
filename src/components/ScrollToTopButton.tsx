@@ -2,8 +2,7 @@ import { Fab, Zoom } from "@mui/material";
 import { useEffect, useState } from "react";
 
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import { scrollToTop } from "@/src/lib/utils/scrollTo";
-import useDetectScroll from "@/src/lib/hooks/useDetectScroll";
+import { scrollToTop, useDetectScroll } from "@yasserzakywafaa/client-core/web";
 
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
