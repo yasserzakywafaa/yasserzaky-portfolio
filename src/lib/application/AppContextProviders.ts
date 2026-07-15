@@ -1,6 +1,6 @@
+import { combineProviders } from "@yasserzakywafaa/client-core";
 import { ApplicationContextProvider } from "./store/Provider";
 import React from "react";
-import combineProviders from "./shared/combineProviders";
 
 const contextProviders = [ApplicationContextProvider];
 

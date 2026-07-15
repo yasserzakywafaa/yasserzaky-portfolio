@@ -9,8 +9,7 @@ import { useState } from "react";
 export interface ApplicationStore {
   state: ApplicationInitialState;
   updateState: (newState: ApplicationInitialState) => void;
-  handleIsFetching: (handleIsFetching: boolean) => void;
-  setPreviousUrl: (previousUrl: string) => void;
+  handleIsFetching: (isFetching: boolean) => void;
   toggleThemeMode: () => void;
 }
 
@@ -27,13 +26,6 @@ const useApplicationStore = (): ApplicationStore => {
     setState((prev) => ({
       ...prev,
       isFetching,
-    }));
-  };
-
-  const setPreviousUrl = (previousUrl: string) => {
-    setState((prev) => ({
-      ...prev,
-      previousUrl,
     }));
   };
 
@@ -78,7 +70,6 @@ const useApplicationStore = (): ApplicationStore => {
     state,
     updateState,
     handleIsFetching,
-    setPreviousUrl,
     toggleThemeMode,
   };
 };

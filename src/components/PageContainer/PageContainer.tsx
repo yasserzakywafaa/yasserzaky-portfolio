@@ -14,7 +14,7 @@ import { Notification } from "../Notification/Notification";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 import ScrollToTopButton from "../BackToTopButton/BackToTopButton";
 import classNames from "classnames";
-import { scrollToTop } from "@/src/lib/utils/scrollTo";
+import { scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 
 export interface PageProps {

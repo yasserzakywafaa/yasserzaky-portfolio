@@ -19,6 +19,8 @@
     "@mui/material": "9.2.0",
     "@mui/material-nextjs": "9.1.1",
     "@mui/styles": "^6.4.8",
+    "@yasserzakywafaa/client-core": "0.4.1",
+    "axios": "^1.18.1",
     "classnames": "2.5.1",
     "next": "16.2.10",
     "openai": "6.45.0",
@@ -37,6 +39,6 @@
     "eslint": "latest",
     "eslint-config-next": "^16.2.10",
     "sass": "^1.101.0",
-    "typescript": "latest"
+    "typescript": "6.0.3"
   }
 }

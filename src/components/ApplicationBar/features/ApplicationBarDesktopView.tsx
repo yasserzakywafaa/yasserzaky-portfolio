@@ -1,14 +1,13 @@
-import { Box, Button, PaletteMode, Typography } from "@mui/material";
-import Logo, { LogoComponentEnum } from "../../Logo";
+import { Box, Button, Typography } from "@mui/material";
 
+import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
-import ToggleColorMode from "../../ToggleColorMode";
-import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
+import SettingsMenuButton from "./SettingsMenuButton";
+import { useDeviceSize } from "@yasserzakywafaa/client-core/web";
 
 interface ApplicationBarDesktopViewParams {
   pagesMatch: PagesMatch;
-  themeMode: PaletteMode;
-  handleToggleThemeMode: () => void;
+  setIsInstallAppDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleOnMenuItemClick: (sectionId: string) => () => void;
 }
 
@@ -18,7 +17,7 @@ const navLinks = [
 ];
 
 const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
-  const { handleOnMenuItemClick, handleToggleThemeMode } = props;
+  const { handleOnMenuItemClick, setIsInstallAppDialogOpen } = props;
   const { isDesktop } = useDeviceSize();
 
   if (!isDesktop) return null;
@@ -34,10 +33,7 @@ const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
-        <Logo
-          component={LogoComponentEnum.ANCHOR}
-          style={{ width: "22px" }}
-        />
+        <Logo component={LogoComponentEnum.ANCHOR} style={{ width: "22px" }} />
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           {navLinks.map((link) => (
@@ -65,11 +61,6 @@ const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <ToggleColorMode
-          mode={props.themeMode}
-          toggleColorMode={handleToggleThemeMode}
-        />
-
         <Button
           variant="contained"
           size="small"
@@ -77,6 +68,8 @@ const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
         >
           AI Demo
         </Button>
+
+        <SettingsMenuButton setIsInstallAppDialogOpen={setIsInstallAppDialogOpen} />
       </Box>
     </Box>
   );

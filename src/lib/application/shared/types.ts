@@ -33,8 +33,6 @@ export interface Testimonial {
   datePublished?: Date | string;
 }
 
-export type AuthType = "register" | "login";
-
 export enum LoaderVariantEnum {
   Dots = "dots",
   CircularProgress = "circular-progress",
