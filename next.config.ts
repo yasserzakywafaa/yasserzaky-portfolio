@@ -7,10 +7,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "",
-      },
+      // Add hostnames you actually use, e.g. Google avatar CDN:
+      // { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
   },
 };
