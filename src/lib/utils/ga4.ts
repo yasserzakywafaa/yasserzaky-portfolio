@@ -12,7 +12,8 @@ export type AnalyticsEventName =
   | "cta_click"
   | "demo_ai_submit"
   | "theme_toggle"
-  | "scroll_depth";
+  | "scroll_depth"
+  | "contact_submit";
 
 export type AnalyticsEventParams = Record<
   string,

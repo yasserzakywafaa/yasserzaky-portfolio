@@ -1,9 +1,11 @@
 "use client";
 
 import "./App.scss";
+import "./shared/axiosConfig";
 
 import { black, darkTheme, lightTheme, white } from "./shared/themes";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "@/src/components/shared/CookiePolicy/CookiePolicy";
@@ -38,14 +40,22 @@ const applyThemeToDOM = (theme: "light" | "dark") => {
 };
 
 const AppSetup = ({ children }: AppSetupProps) => {
+  const router = useRouter();
+
   const {
     store: { state },
+    manager: { handleInitialAuthentication },
   } = useApplicationContext();
-  const [isInitialSetupComplete, setIsInitialSetupComplete] = useState(false);
 
   useEffect(() => {
     applyThemeToDOM(state.themeMode);
-    setIsInitialSetupComplete(true);
+    void (async () => {
+      const redirectTo = await handleInitialAuthentication();
+      if (redirectTo) {
+        router.replace(redirectTo);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const activeTheme = state.themeMode === "light" ? lightTheme : darkTheme;
@@ -54,10 +64,10 @@ const AppSetup = ({ children }: AppSetupProps) => {
     <ThemeProvider theme={activeTheme}>
       <CssBaseline />
       <CookiePolicy />
-      {!isInitialSetupComplete && (
+      {state.isFetchingUserInfo && (
         <LoaderSpinner variant={LoaderVariantEnum.Dots} />
       )}
-      {isInitialSetupComplete && children}
+      {!state.isFetchingUserInfo && children}
     </ThemeProvider>
   );
 };

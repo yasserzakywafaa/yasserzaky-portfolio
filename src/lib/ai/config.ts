@@ -13,7 +13,7 @@ const aiConfig = {
     DEFAULT: 4000,
   },
 
-  APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:1600",
+  APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:1601",
 
   APP_TITLE: "Next.js API Boilerplate",
 };

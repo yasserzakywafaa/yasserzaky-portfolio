@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["openai"],
+  serverExternalPackages: ["openai", "mongodb", "@yasserzakywafaa/server-core"],
   async redirects() {
     return [];
   },
@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "",
       },
     ],
   },

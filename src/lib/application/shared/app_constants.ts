@@ -11,6 +11,9 @@ const APP_CONSTANTS = {
   // Storage keys
   LOCAL_STORAGE: {
     COOKIE_CONSENT: "COOKIE_CONSENT",
+    AUTHENTICATED: "AUTHENTICATED",
+    USER: "USER",
+    TOKEN: "TOKEN",
   },
 
   DESIGN: {
@@ -25,11 +28,7 @@ const APP_CONSTANTS = {
     LIGHT: "light",
   },
   // App Main URL
-  APP_URL:
-    process.env.NEXT_PUBLIC_ENV === "local" ||
-    process.env.NEXT_PUBLIC_ENV === "development"
-      ? "https://dev.example.com"
-      : "https://www.example.com",
+  APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:1601",
 };
 
 export default APP_CONSTANTS;

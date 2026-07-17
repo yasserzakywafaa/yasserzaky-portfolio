@@ -1,8 +1,10 @@
 import {
-  AutoAwesome,
   HomeOutlined,
   InfoOutlined,
+  LockOpenOutlined,
+  MailOutlined,
   MenuOutlined,
+  VpnKeyOutlined,
 } from "@mui/icons-material";
 import {
   Box,
@@ -12,12 +14,20 @@ import {
   MenuList,
   Typography,
 } from "@mui/material";
+import { useRouter } from "next/navigation";
 
 import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
 import SettingsMenuButton from "./SettingsMenuButton";
+import UserAccountMenuButton from "@/src/components/shared/UserAccountButton";
+import type { AuthUser } from "@/src/lib/application/shared/authTypes";
+import { routes } from "@/src/lib/application/routes";
 
 interface ApplicationBarMobileViewParams {
+  auth: {
+    isAuthenticated: boolean;
+    user: AuthUser | null;
+  };
   isDrawerOpen: boolean;
   pagesMatch: PagesMatch;
   handleSetDrawer: (newState: boolean) => () => void;
@@ -27,12 +37,14 @@ interface ApplicationBarMobileViewParams {
 
 const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
   const {
+    auth,
     pagesMatch,
     isDrawerOpen,
     handleSetDrawer,
     setIsInstallAppDialogOpen,
     handleOnMenuItemClick,
   } = props;
+  const router = useRouter();
 
   return (
     <Box
@@ -52,15 +64,21 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
         style={{ width: "22px" }}
       />
 
-      <Button
-        variant="outlined"
-        color="inherit"
-        aria-label="menu"
-        onClick={handleSetDrawer(true)}
-        sx={{ minWidth: "30px", p: "4px" }}
-      >
-        <MenuOutlined fontSize="medium" />
-      </Button>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        {auth.isAuthenticated && auth.user ? (
+          <UserAccountMenuButton user={auth.user} />
+        ) : null}
+
+        <Button
+          variant="outlined"
+          color="inherit"
+          aria-label="menu"
+          onClick={handleSetDrawer(true)}
+          sx={{ minWidth: "30px", p: "4px" }}
+        >
+          <MenuOutlined fontSize="medium" />
+        </Button>
+      </Box>
 
       <Drawer
         anchor="right"
@@ -106,13 +124,42 @@ const ApplicationBarMobileView = (props: ApplicationBarMobileViewParams) => {
 
             <MenuItem
               className="menu-item"
-              onClick={handleOnMenuItemClick("demoAi")}
+              onClick={handleOnMenuItemClick("contact")}
             >
-              <AutoAwesome sx={{ mr: 2, color: "text.secondary" }} />
+              <MailOutlined sx={{ mr: 2, color: "text.secondary" }} />
               <Typography variant="h4" sx={{ color: "text.secondary" }}>
-                AI Demo
+                Contact
               </Typography>
             </MenuItem>
+
+            {!auth.isAuthenticated && (
+              <>
+                <MenuItem
+                  className="menu-item"
+                  onClick={() => {
+                    handleSetDrawer(false)();
+                    router.push(routes.auth.login);
+                  }}
+                >
+                  <VpnKeyOutlined sx={{ mr: 2, color: "text.secondary" }} />
+                  <Typography variant="h4" sx={{ color: "text.secondary" }}>
+                    Login
+                  </Typography>
+                </MenuItem>
+                <MenuItem
+                  className="menu-item"
+                  onClick={() => {
+                    handleSetDrawer(false)();
+                    router.push(routes.auth.register);
+                  }}
+                >
+                  <LockOpenOutlined sx={{ mr: 2, color: "text.secondary" }} />
+                  <Typography variant="h4" sx={{ color: "text.secondary" }}>
+                    Register
+                  </Typography>
+                </MenuItem>
+              </>
+            )}
           </MenuList>
 
           <MenuList disablePadding sx={{ mb: 1 }}>

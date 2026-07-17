@@ -27,32 +27,33 @@ const MainPageContent = () => {
             sx={{
               color: "text.secondary",
               mb: 5,
-              fontWeight: 400
-            }}>
-            A neutral starter with the App Router, MUI, server actions, and
-            OpenRouter-powered AI requests built in.
+              fontWeight: 400,
+            }}
+          >
+            A Vercel-ready starter with App Router APIs, MongoDB, Google auth,
+            and a dashboard — all in one deploy.
           </Typography>
 
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
             sx={{
-              justifyContent: "center"
+              justifyContent: "center",
             }}
           >
             <Button
               component={Link}
-              href={routes.demoAi}
+              href={routes.auth.login}
               variant="contained"
               size="large"
               onClick={() =>
                 trackEvent("cta_click", {
-                  cta_name: "try_ai_demo",
+                  cta_name: "login",
                   page_path: "/",
                 })
               }
             >
-              Try the AI Demo
+              Get started
             </Button>
 
             <Button

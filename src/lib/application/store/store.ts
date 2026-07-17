@@ -4,13 +4,20 @@ import { ApplicationInitialState, getApplicationInitialState } from "./state";
 import { black, white } from "../shared/themes";
 
 import APP_CONSTANTS from "../shared/app_constants";
+import type { AuthUser } from "../shared/authTypes";
 import { useState } from "react";
 
 export interface ApplicationStore {
   state: ApplicationInitialState;
   updateState: (newState: ApplicationInitialState) => void;
   handleIsFetching: (isFetching: boolean) => void;
+  handleIsFetchingUserInfo: (isFetchingUserInfo: boolean) => void;
+  updateAuthInfo: (auth: {
+    isAuthenticated: boolean;
+    user: AuthUser | null;
+  }) => void;
   toggleThemeMode: () => void;
+  setAuthUser: (user: AuthUser | null) => void;
 }
 
 const useApplicationStore = (): ApplicationStore => {
@@ -27,6 +34,44 @@ const useApplicationStore = (): ApplicationStore => {
       ...prev,
       isFetching,
     }));
+  };
+
+  const handleIsFetchingUserInfo = (isFetchingUserInfo: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      isFetchingUserInfo,
+    }));
+  };
+
+  const updateAuthInfo = (auth: {
+    isAuthenticated: boolean;
+    user: AuthUser | null;
+  }) => {
+    setState((prev) => ({
+      ...prev,
+      auth,
+    }));
+  };
+
+  const setAuthUser = (user: AuthUser | null) => {
+    setState((prev) => ({
+      ...prev,
+      auth: {
+        user,
+        isAuthenticated: Boolean(user),
+      },
+    }));
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem(
+        APP_CONSTANTS.LOCAL_STORAGE.AUTHENTICATED,
+        user ? "true" : "false",
+      );
+      localStorage.setItem(
+        APP_CONSTANTS.LOCAL_STORAGE.USER,
+        user ? JSON.stringify(user) : "null",
+      );
+    }
   };
 
   const applyThemeToDOM = (theme: "light" | "dark") => {
@@ -70,7 +115,10 @@ const useApplicationStore = (): ApplicationStore => {
     state,
     updateState,
     handleIsFetching,
+    handleIsFetchingUserInfo,
+    updateAuthInfo,
     toggleThemeMode,
+    setAuthUser,
   };
 };
 

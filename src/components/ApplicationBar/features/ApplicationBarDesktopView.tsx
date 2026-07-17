@@ -1,10 +1,22 @@
 import { Box, Button, Typography } from "@mui/material";
+import {
+  LockOpenOutlined,
+  VpnKeyOutlined,
+} from "@mui/icons-material";
+import { useRouter } from "next/navigation";
 
 import Logo, { LogoComponentEnum } from "../../Logo";
 import { PagesMatch } from "../ApplicationBar";
 import SettingsMenuButton from "./SettingsMenuButton";
+import UserAccountMenuButton from "@/src/components/shared/UserAccountButton";
+import type { AuthUser } from "@/src/lib/application/shared/authTypes";
+import { routes } from "@/src/lib/application/routes";
 
 interface ApplicationBarDesktopViewParams {
+  auth: {
+    isAuthenticated: boolean;
+    user: AuthUser | null;
+  };
   pagesMatch: PagesMatch;
   setIsInstallAppDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleOnMenuItemClick: (sectionId: string) => () => void;
@@ -12,11 +24,12 @@ interface ApplicationBarDesktopViewParams {
 
 const navLinks = [
   { id: "about", label: "About" },
-  { id: "demoAi", label: "AI Demo" },
+  { id: "contact", label: "Contact" },
 ];
 
 const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
-  const { handleOnMenuItemClick, setIsInstallAppDialogOpen } = props;
+  const { auth, handleOnMenuItemClick, setIsInstallAppDialogOpen } = props;
+  const router = useRouter();
 
   return (
     <Box
@@ -57,13 +70,29 @@ const ApplicationBarDesktopView = (props: ApplicationBarDesktopViewParams) => {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <Button
-          variant="contained"
-          size="small"
-          onClick={handleOnMenuItemClick("demoAi")}
-        >
-          AI Demo
-        </Button>
+        {auth.isAuthenticated && auth.user ? (
+          <UserAccountMenuButton user={auth.user} />
+        ) : (
+          <>
+            <Button
+              variant="text"
+              color="inherit"
+              onClick={() => router.push(routes.auth.login)}
+              sx={{ color: "text.secondary" }}
+            >
+              <VpnKeyOutlined fontSize="small" sx={{ mr: 0.5 }} />
+              Login
+            </Button>
+            <Button
+              variant="contained"
+              size="small"
+              onClick={() => router.push(routes.auth.register)}
+            >
+              <LockOpenOutlined fontSize="small" sx={{ mr: 0.5 }} />
+              Register
+            </Button>
+          </>
+        )}
 
         <SettingsMenuButton setIsInstallAppDialogOpen={setIsInstallAppDialogOpen} />
       </Box>
