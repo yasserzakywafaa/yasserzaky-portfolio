@@ -46,8 +46,8 @@ export const generateChatCompletion = async (
       2000,
     );
 
-    const content: string | undefined =
-      completion?.choices?.[0]?.message?.content;
+    const rawContent = completion?.choices?.[0]?.message?.content;
+    const content = typeof rawContent === "string" ? rawContent : undefined;
 
     if (!content) {
       return { success: false, error: "The model returned an empty response." };

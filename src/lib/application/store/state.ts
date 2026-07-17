@@ -1,14 +1,26 @@
 "use client";
 
 import APP_CONSTANTS from "../shared/app_constants";
+import type { AuthUser } from "../shared/authTypes";
 import { PaletteMode } from "@mui/material";
 
 export interface ApplicationInitialState {
   isFetching: boolean;
+  isFetchingUserInfo: boolean;
   themeMode: PaletteMode;
+  auth: {
+    user: AuthUser | null;
+    isAuthenticated: boolean;
+  };
 }
 
-export const getThemePreference = (): PaletteMode => {
+export const getThemePreference = (
+  user?: AuthUser | null,
+): PaletteMode => {
+  if (user?.preferences?.theme) {
+    return user.preferences.theme;
+  }
+
   if (typeof window === "undefined") {
     return "dark";
   }
@@ -20,11 +32,27 @@ export const getThemePreference = (): PaletteMode => {
   return storedTheme || "dark";
 };
 
+/** Matches aodit: auth starts empty; hydrate via handleInitialAuthentication. */
 export const getApplicationInitialState = (): ApplicationInitialState => {
-  const appThemeMode = getThemePreference();
+  if (typeof window === "undefined") {
+    return {
+      isFetching: false,
+      isFetchingUserInfo: true,
+      themeMode: "dark",
+      auth: {
+        user: null,
+        isAuthenticated: false,
+      },
+    };
+  }
 
   return {
     isFetching: false,
-    themeMode: appThemeMode,
+    isFetchingUserInfo: true,
+    themeMode: getThemePreference(),
+    auth: {
+      user: null,
+      isAuthenticated: false,
+    },
   };
 };

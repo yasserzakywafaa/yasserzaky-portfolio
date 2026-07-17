@@ -4,6 +4,7 @@ import { Box, Button, Link, Paper, Snackbar, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
+import routes from "@/src/lib/application/routes";
 
 const CookiePolicy = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,7 +63,11 @@ const CookiePolicy = () => {
         >
           By continuing to use this website, you agree to our use of cookies to
           improve your experience and analyze site traffic. See our{" "}
-          <Link href="/" underline="hover" sx={{ color: "primary.main" }}>
+          <Link
+            href={routes.privacyPolicy}
+            underline="hover"
+            sx={{ color: "primary.main" }}
+          >
             Privacy Policy
           </Link>{" "}
           for more information.

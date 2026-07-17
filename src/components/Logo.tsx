@@ -34,7 +34,7 @@ const Logo = (props: LogoProps) => {
     }
   };
 
-  const size = style?.width ?? (variant === "small" ? "20px" : "24px");
+  const size = style?.width ?? (variant === "small" ? 40 : 24);
 
   return (
     <svg
@@ -43,12 +43,13 @@ const Logo = (props: LogoProps) => {
       aria-label="App logo"
       onClick={handleClick}
       style={{
-        width: size,
         height: "auto",
         fill: "currentColor",
         cursor: component === LogoComponentEnum.ANCHOR ? "pointer" : "default",
         display: "block",
         ...style,
+        width: size,
+        maxWidth: style?.maxWidth ?? size,
       }}
     >
       <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />

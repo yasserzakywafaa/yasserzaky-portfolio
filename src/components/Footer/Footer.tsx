@@ -6,7 +6,9 @@ import { routes } from "@/src/lib/application/routes";
 const footerLinks = [
   { label: "Home", href: routes.main },
   { label: "About", href: routes.about },
-  { label: "AI Demo", href: routes.demoAi },
+  { label: "Contact", href: routes.contact },
+  { label: "Privacy Policy", href: routes.privacyPolicy },
+  { label: "Terms", href: routes.termsAndConditions },
 ];
 
 const Footer = () => {

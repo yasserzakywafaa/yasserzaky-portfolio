@@ -26,7 +26,7 @@ const ApplicationBar = () => {
 
   const {
     store: {
-      state: { themeMode },
+      state: { themeMode, auth },
     },
   } = useApplicationContext();
 
@@ -53,8 +53,8 @@ const ApplicationBar = () => {
         router.push(routes.about);
         break;
 
-      case "demoAi":
-        router.push(routes.demoAi);
+      case "contact":
+        router.push(routes.contact);
         break;
 
       default:
@@ -95,11 +95,13 @@ const ApplicationBar = () => {
             }}
           >
             <ApplicationBarDesktopView
+              auth={auth}
               pagesMatch={pagesMatch}
               setIsInstallAppDialogOpen={setIsInstallAppDialogOpen}
               handleOnMenuItemClick={handleOnMenuItemClick}
             />
             <ApplicationBarMobileView
+              auth={auth}
               pagesMatch={pagesMatch}
               isDrawerOpen={isDrawerOpen}
               handleSetDrawer={handleSetDrawer}

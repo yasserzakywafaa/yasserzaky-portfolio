@@ -18,6 +18,34 @@ export const lightBorder = "#eaeaea";
 // Accent reserved for links / focus rings only
 export const accent = "#0070f3";
 
+export const AvatarSquareStyle = {
+  mr: 1,
+  width: 20,
+  height: 20,
+  borderRadius: 1,
+  // Monochrome dual outline (matches app B&W palette)
+  boxShadow: `-1px -1px 0px ${darkTextSecondary}, 1px 1px 0px ${white}`,
+};
+
+export const dataGridStyle = () => ({
+  border: "1px solid",
+  borderColor: "divider",
+  backgroundColor: "background.paper",
+  "& .MuiDataGrid-cell": {
+    borderBottomColor: "divider",
+  },
+  "& .MuiDataGrid-columnHeaders": {
+    borderBottomColor: "divider",
+    backgroundColor: "background.paper",
+  },
+  "& .MuiDataGrid-row:hover": {
+    backgroundColor: "action.hover",
+  },
+  "& .MuiDataGrid-footerContainer": {
+    borderTopColor: "divider",
+  },
+});
+
 export const fontFamily =
   'var(--font-geist), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 

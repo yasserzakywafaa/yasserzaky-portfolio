@@ -1,94 +1,113 @@
 # Next.js API Boilerplate
 
-A neutral Next.js 15 starter you can copy to begin any new project. It ships with the App Router, MUI, SCSS, a PWA shell, light/dark theming, and an OpenRouter-powered AI layer exposed through a server action, so you can call language models without standing up a separate backend service.
+A Vercel-ready Next.js App Router template with built-in API Route Handlers: MongoDB, Google OAuth + JWT cookies, OpenRouter AI (via `@yasserzakywafaa/server-core`), Resend email, n8n webhooks, and a monorepo-style `/dashboard`.
+
+No separate Railway/Express server is required for this template.
 
 ## What's included
 
-- Next.js 15 (App Router) + React 19 + TypeScript
-- MUI + SCSS with light/dark mode toggle
-- PWA manifest and icons
-- AI layer (OpenAI SDK pointed at OpenRouter) exposed as a server action
-- Example `/demo/ai` page wired to the AI server action
+- Next.js App Router + React + TypeScript + MUI + PWA shell
+- `src/app/api/v1/**` Route Handlers (Node.js runtime)
+- MongoDB via `@yasserzakywafaa/server-core` `createMongoDatabase`
+- Manual Google OAuth + phone OTP (Twilio Verify / DEV console fallback) + JWT httpOnly cookies (not Passport / Auth.js)
+- Axios + `setupAuthAxios` from `@yasserzakywafaa/client-core/web`
+- AppBar auth UI: Login/Register when logged out, `UserAccountButton` when logged in
+- Login/Register with Google + accordion phone OTP (same pattern as the Express apps)
+- OpenRouter AI (`src/actions/ai.ts` + `POST /api/v1/openai/create/data`)
+- Resend contact form (`POST /api/v1/contact-support`)
+- Inbound/outbound n8n webhooks
+- Dashboard at `/dashboard` (overview, profile, Admin → Users)
+- Admin users DataGrid at `/dashboard/admin/users` (+ per-user detail)
+
+## Explicitly out of scope
+
+Use the Express monorepo (`nextjs-nodejs-boilerplate`) when you need:
+
+- Stripe / subscriptions
+- Agenda / long-running workers
+- Handlebars email templates
+- Local filesystem pipelines / SSE
+- Passport middleware stack
+- Public API-key gated endpoints
 
 ## Quick start
 
-1. Install dependencies:
+1. Install dependencies (GitHub Packages token required for `@yasserzakywafaa/*`):
 
 ```bash
+export GITHUB_PACKAGES_TOKEN=...
 yarn install
 ```
 
-2. Copy the environment template and fill in your keys:
+If you develop with a local checkout of `server-core` beside this repo, `package.json` may use `file:../server-core`.
+
+2. Copy env and fill keys:
 
 ```bash
 cp .env.example .env
 ```
 
-3. Set an OpenRouter API key (`OPENROUTER_API_KEY_DEV` for development, `OPENROUTER_API_KEY_PROD` otherwise). Get one at [openrouter.ai](https://openrouter.ai).
-
-4. Run the development server (port 1600):
+3. Run:
 
 ```bash
 yarn dev
 ```
 
-Open [http://localhost:1600](http://localhost:1600) and visit `/demo/ai` to try a chat completion.
+Open [http://localhost:1601](http://localhost:1601) (see `package.json` port).
 
-## Using AI in your app
+### Minimal MVP env
 
-Call the server action from any client or server component:
+- `MONGODB_URI` (or `_DEV` / `_PROD`)
+- `OPENROUTER_API_KEY_DEV` / `_PROD`
+- `N8N_WEBHOOK_URL` (+ optional `N8N_WEBHOOK_SECRET`)
+
+### Full auth + dashboard env
+
+Also set `JWT_SECRET`, `GOOGLE_OAUTH_*`, `NEXT_PUBLIC_APP_URL`, and for email `GMAIL_SENDER`, `GMAIL_FORWARD_TO`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`.
+
+Google OAuth callback URL (Authorized redirect URI in Google Cloud Console):
+
+```text
+{NEXT_PUBLIC_APP_URL}/api/v1/auth/google/callback
+```
+
+## Auth model
+
+- Google: `GET /api/v1/auth/google` → callback sets `accessToken` / `refreshToken` cookies → redirects to `/dashboard`
+- Phone: accordion OTP on `/login` and `/register` (Twilio Verify, or DEV console OTP when Twilio is unset)
+- Middleware only checks cookie **presence** on `/dashboard/*` (Edge-safe; no Mongo)
+- Route Handlers use `requireUser` / `requireRole` for real authz
+- Browser dashboard calls use Axios + `setupAuthAxios` (401 → refresh → retry → logout)
+
+Passport is intentionally not used here. Keep Passport on the Express boilerplate.
+
+## Project structure (server)
+
+```text
+src/lib/server/          # server-only backend
+src/app/api/v1/          # HTTP API
+src/app/dashboard/       # App Router pages
+src/app/features/Dashboard/  # page modules + stores
+src/lib/application/shared/axiosConfig.ts
+docs/API.md
+```
+
+## Using AI
 
 ```tsx
 import { generateChatCompletion } from "@/src/actions/ai";
 
 const result = await generateChatCompletion({
   prompt: "Write a haiku about TypeScript.",
-  systemPrompt: "You are a concise assistant.", // optional
 });
-
-if (result.success) {
-  console.log(result.content);
-} else {
-  console.error(result.error);
-}
 ```
 
-The action accepts an optional `externalOpenAiApiKey` to route the request directly to OpenAI (bring-your-own-key) instead of OpenRouter, plus optional `model` and `maxTokens` overrides.
+Or authenticated HTTP:
 
-## Project structure
-
-```
-src/
-  actions/
-    ai.ts                 # "use server" — public AI API for components
-  app/
-    demo/ai/              # Example AI demo page (page + client form)
-    (pages)/about/        # About page
-    layout.tsx, page.tsx  # Root layout + home page
-    manifest.ts           # PWA manifest
-  components/             # ApplicationBar, Footer, Logo, PageContainer, etc.
-  lib/
-    ai/
-      config.ts           # AI env + model defaults (server-only)
-      openRouterClient.ts # OpenRouter/OpenAI client + chat helpers (server-only)
-      types.ts            # Shared AI types
-    application/          # Global store, theme, routes, constants
-    utils/
-      retry.ts            # Generic retry helper (server-only)
+```http
+POST /api/v1/openai/create/data
 ```
 
-## Extending
+## Docs
 
-- Add more server actions under `src/actions/`. Keep AI calls going through `handleOpenRouterAIRequest` from `src/lib/ai/openRouterClient.ts`.
-- All files under `src/lib/ai/` import `server-only` to prevent accidental client bundling. Keep secret-using code there.
-- Reach for a Route Handler (`src/app/api/.../route.ts`) instead of a server action when you need streaming responses, webhooks, or to expose a public HTTP endpoint.
-
-## Environment variables
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_ENV` | no | App environment flag (`local`, `development`, `production`). |
-| `NEXT_PUBLIC_APP_URL` | no | App URL sent as the OpenRouter `HTTP-Referer` header. |
-| `OPENROUTER_API_KEY_DEV` | yes (dev) | OpenRouter key used when `NODE_ENV=development`. |
-| `OPENROUTER_API_KEY_PROD` | yes (prod) | OpenRouter key used otherwise. |
-| `OPENROUTER_DEFAULT_MODEL_NAME` | no | Default model (defaults to `openai/gpt-5-mini`). |
+See [docs/API.md](docs/API.md) for the full endpoint list.
