@@ -81,7 +81,7 @@ const Hero = ({ profile, resumes }: { profile: Profile; resumes: ResumeLink[] })
               boxShadow: pixel.shadow,
             }}
           >
-            <Image src={profile.avatar.src} alt={profile.avatar.alt} width={232} height={232} priority sizes="(max-width: 600px) 84px, 116px" style={{ width: "100%", height: "100%", objectFit: "cover", maxWidth: "none" }} />
+            <Image src={profile.avatar.src} alt={profile.avatar.alt} width={232} height={232} priority unoptimized style={{ width: "100%", height: "100%", objectFit: "cover", maxWidth: "none" }} />
           </Box>
         ) : (
           profile.initials && (
