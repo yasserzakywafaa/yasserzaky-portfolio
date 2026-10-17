@@ -9,9 +9,8 @@ import {
 } from "./normalize";
 
 import type cvSupplementJson from "./fixtures/cv-supplement.json";
-import type notionSnapshotJson from "./fixtures/notion-snapshot.json";
+import type { RawResume, RawWork } from "./schema";
 
-export type NotionSnapshot = typeof notionSnapshotJson;
 export type CvSupplement = typeof cvSupplementJson;
 
 /** Projects that should lead the list (Swissli products first), by Notion name after emoji strip. */
@@ -27,8 +26,6 @@ const FEATURED_ORDER = [
   "Concept",
 ];
 
-type RawWork = NotionSnapshot["workExperiences"][number] | CvSupplement["extraWork"][number];
-
 const mapWork = (row: RawWork, cv: CvSupplement, source: WorkItem["source"]): WorkItem => {
   const company = stripEmoji(row.Name);
   const highlights =
@@ -38,7 +35,7 @@ const mapWork = (row: RawWork, cv: CvSupplement, source: WorkItem["source"]): Wo
     company,
     title: stripEmoji(row["Job Title"]),
     location: row.Location.map(normalizeLocation).join(" · "),
-    period: { start: row["Start Date"].start, end: row["Start Date"].end ?? null },
+    period: { start: row["Start Date"].start.slice(0, 10), end: row["Start Date"].end?.slice(0, 10) ?? null },
     url: normalizeUrl(row.URL),
     tech: normalizeTech(row["Multi-select"]),
     highlights,
@@ -46,14 +43,21 @@ const mapWork = (row: RawWork, cv: CvSupplement, source: WorkItem["source"]): Wo
   };
 };
 
-export const mapNotionSnapshot = (
-  snap: NotionSnapshot,
-  cv: CvSupplement,
-  renderedAt: Date,
-): Resume => {
+export interface MapOptions {
+  source: Resume["meta"]["source"];
+  /** When the raw content was read from Notion. */
+  fetchedAt: string;
+  /** When this page render happened (ISR regeneration time). */
+  renderedAt: Date;
+}
+
+export const mapNotionSnapshot = (snap: RawResume, cv: CvSupplement, opts: MapOptions): Resume => {
   const work = [
     ...snap.workExperiences.map((r) => mapWork(r, cv, "notion")),
-    ...cv.extraWork.map((r) => mapWork(r, cv, "cv")),
+    // CV gap-fillers only when Notion does not have that company yet
+    ...cv.extraWork
+      .filter((r) => !snap.workExperiences.some((w) => new RegExp(r.match, "i").test(w.Name)))
+      .map((r) => mapWork(r as RawWork, cv, "cv")),
   ].sort((a, b) => {
     // current roles first, then by start date desc
     if ((a.period.end === null) !== (b.period.end === null)) return a.period.end === null ? -1 : 1;
@@ -76,14 +80,16 @@ export const mapNotionSnapshot = (
     .sort((a, b) => {
       const ia = FEATURED_ORDER.indexOf(a.name);
       const ib = FEATURED_ORDER.indexOf(b.name);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      // Featured first in curated order; the rest alphabetically, because the Notion API
+      // can't return the gallery's manual order (live and snapshot must render identically).
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || (ia === -1 ? a.name.localeCompare(b.name, "en") : 0);
     });
 
   const education: EducationItem[] = snap.page.education.map((e) => ({
     degree: e.degree,
     school: e.school,
     location: stripEmoji(e.location),
-    period: { start: e.start, end: e.end },
+    period: { start: e.start.slice(0, 10), end: e.end?.slice(0, 10) ?? null },
     notes: e.notes,
   }));
 
@@ -119,10 +125,10 @@ export const mapNotionSnapshot = (
       label: labels[l.Skill] ?? "",
     })),
     meta: {
-      source: "notion-snapshot",
-      fetchedAt: snap._meta.snapshotAt,
+      source: opts.source,
+      fetchedAt: opts.fetchedAt,
       notionEditedAt: snap._meta.pageLastEditedAt,
-      renderedAt: renderedAt.toISOString(),
+      renderedAt: opts.renderedAt.toISOString(),
     },
   };
 };

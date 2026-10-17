@@ -46,9 +46,10 @@ export const starsToLevel = (stars: string): number =>
 /** Notion skills bullets: "**Group**: a, b<br>Group2: c" -> [{label, items}] */
 export const parseSkillLines = (lines: string[]) =>
   lines
-    .flatMap((line) => line.split(/<br\s*\/?>/i))
+    .flatMap((line) => line.split(/<br\s*\/?>|\n/i))
     .map((line) => line.replace(/\*\*/g, "").trim())
     .filter(Boolean)
+    .filter((line) => line.includes(":"))
     .map((line) => {
       const idx = line.indexOf(":");
       const label = line.slice(0, idx).trim();

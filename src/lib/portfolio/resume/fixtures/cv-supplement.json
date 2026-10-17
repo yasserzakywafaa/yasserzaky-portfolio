@@ -27,7 +27,8 @@
         "MUI",
         "NodeJS",
         "OpenAI API"
-      ]
+      ],
+      "match": "swiss ?lab|swissli"
     }
   ],
   "highlights": {
