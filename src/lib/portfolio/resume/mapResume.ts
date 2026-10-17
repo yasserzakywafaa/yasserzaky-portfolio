@@ -63,8 +63,9 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
   const projects: ProjectItem[] = [...raw.projects]
     .sort(
       (a, b) =>
+        // Notion `Order` (number) asc; rows without one go last, newest first
         (a.order ?? Infinity) - (b.order ?? Infinity) ||
-        a.createdAt.localeCompare(b.createdAt) ||
+        b.createdAt.localeCompare(a.createdAt) ||
         a.Name.localeCompare(b.Name, "en"),
     )
     .map((p) => ({

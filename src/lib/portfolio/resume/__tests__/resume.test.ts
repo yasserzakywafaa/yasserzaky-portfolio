@@ -74,15 +74,19 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     // every job has its CV bullets in the Notion row body
     expect(r.work.every((w) => w.highlights.length >= 2)).toBe(true);
     expect(r.work[1]!.highlights[0]).toMatch(/^Built and maintained micro-frontend modules/);
-    expect(r.projects.length).toBe(23);
-    expect(r.projects.slice(-2).map((p) => [p.name, p.url, p.featured])).toEqual([
-      ["Halal Haram", "https://halalharam.vercel.app", false],
-      ["Hirivo", "https://hirivo.yasserzaky.com", false],
+    expect(r.projects.length).toBe(22); // AI Recruiter archived (Hirivo is its rebrand)
+    // Notion `Order` drives the order (Featured TalePod is pulled out into the large card)
+    expect(r.projects.map((p) => p.name)).toEqual([
+      "PI Training", "Aodit", "Hirivo", "Blogz", "TalePod", "Halal Haram", "cBook - CREATE", "ReviewPro Reputation",
+      "Meridian Experiences", "Concept", "Shiji Group", "Zoof", "Casita", "MaGIC", "Qabila", "Property Turkey",
+      "Doctoorum", "Pay Private", "Kickstart Interactive", "Enterprise Solutions", "Echo Creativity", "Center for Content Creation",
     ]);
+    expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
     // every project has a logo (row icon or cover), always via the cached proxy, never a Notion URL
     expect(r.projects.every((p) => p.icon?.src === `/logo/${p.id}`)).toBe(true);
-    // work: cover logos; Swissli has no icon, cover or URL -> no avatar
-    expect(r.work.filter((w) => !w.logo).map((w) => w.company)).toEqual(["Swiss Lab of Intelligence (Swissli)"]);
+    // work: cover logos; Swissli via its page icon (favicon)
+    expect(r.work.every((w) => w.logo?.src === `/logo/${w.id}`)).toBe(true);
+    expect(r.work[0]).toMatchObject({ company: "Swiss Lab of Intelligence (Swissli)", url: "https://swissli.vercel.app" });
     // Featured checkbox: only TalePod -> card; the rest -> "Earlier client work"
     expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
     expect(r.education.map((e) => e.school)).toEqual(["Limkokwing University of Creative Technology", "British Council"]);
@@ -209,5 +213,22 @@ describe("logos", () => {
       ["b", null, null],
       ["c", "cover", null],
     ]);
+  });
+});
+
+describe("project order", () => {
+  it("sorts by Order asc, then rows without Order newest first", () => {
+    const p = (Name: string, order: number | null, createdAt: string) => ({
+      id: Name, Name, "Job Title": "", Description: "", URL: null, "Multi-select": [], featured: false, order, createdAt, iconSource: null, faviconUrl: null,
+    });
+    const raw = {
+      _meta: { rootPageId: "x", pageLastEditedAt: "2026-01-01T00:00:00Z", fetchedAt: "2026-01-01T00:00:00Z" },
+      page: { title: "Yasser Zaky - Resume", hasAvatar: false, heading: "", summary: "", callouts: {}, education: [], skills: [] },
+      workExperiences: [],
+      projects: [p("old", null, "2020-01-01T00:00:00Z"), p("b", 20, "2019-01-01T00:00:00Z"), p("new", null, "2026-01-01T00:00:00Z"), p("a", 10, "2025-01-01T00:00:00Z")],
+      languages: [],
+      resumeFiles: [],
+    } as unknown as RawResume;
+    expect(mapResume(raw, { renderedAt }).projects.map((x) => x.name)).toEqual(["a", "b", "new", "old"]);
   });
 });
