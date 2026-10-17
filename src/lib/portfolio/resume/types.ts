@@ -1,13 +1,24 @@
-/** Normalised resume model. Every section of the portfolio renders from this shape. */
+/**
+ * Normalised resume model. Every section of the portfolio renders from this shape, and every
+ * value comes from Notion. Optional values are null/empty and the UI hides them.
+ */
 export interface Resume {
   profile: Profile;
   work: WorkItem[];
   projects: ProjectItem[];
   skills: SkillGroup[];
-  workingSkills: string[];
   education: EducationItem[];
   languages: LanguageItem[];
+  /** Resume PDFs from the Notion page, served fresh through /resume routes. */
+  resumes: ResumeLink[];
   meta: ResumeMeta;
+}
+
+export interface ResumeLink {
+  /** Site route that proxies the Notion file, e.g. "/resume" or "/resume/plain". */
+  href: string;
+  label: string;
+  fileName: string;
 }
 
 export interface Profile {
@@ -17,14 +28,18 @@ export interface Profile {
   headline: string;
   summary: string;
   location: string;
-  email: string;
+  email: string | null;
   avatar: { src: string; alt: string } | null;
-  status: string;
+  /** Hero status pill (🟢 callout). */
+  status: string | null;
+  /** Hero focus chips (🏷️ callout). */
   focus: string[];
+  /** Contact section blurb (💬 callout). */
+  contactNote: string | null;
   links: {
-    github: string;
-    linkedin: string;
-    website?: string;
+    github: string | null;
+    linkedin: string | null;
+    website: string | null;
   };
 }
 
@@ -40,11 +55,10 @@ export interface WorkItem {
   company: string;
   title: string;
   location: string;
-  period: YearMonth;
+  period: YearMonth | null;
   url: string | null;
   tech: string[];
   highlights: string[];
-  source: "notion" | "cv";
 }
 
 export interface ProjectItem {
@@ -66,19 +80,19 @@ export interface EducationItem {
   degree: string;
   school: string;
   location: string;
-  period: YearMonth;
+  period: YearMonth | null;
   notes: string[];
 }
 
 export interface LanguageItem {
   name: string;
-  /** 1-5, from the Notion star rating */
+  /** 0-5, from the Notion star rating */
   level: number;
+  /** Optional `Proficiency` label; "" when absent. */
   label: string;
 }
 
 export interface ResumeMeta {
-  source: "notion-snapshot" | "notion-live";
   /** When the content was read from Notion (ISO). */
   fetchedAt: string;
   /** When the Notion page was last edited (ISO). */

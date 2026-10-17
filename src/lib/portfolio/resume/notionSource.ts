@@ -5,7 +5,7 @@ import type {
   RichTextItemResponse,
 } from "@notionhq/client";
 
-import { rawResumeSchema, type RawResume } from "./schema";
+import { rawResumeSchema, type RawResume, type ResumeFile } from "./schema";
 
 /** Only the Notion endpoints we use; lets tests pass a fake client. */
 export type NotionReader = {
@@ -71,6 +71,8 @@ export const propText = (p: Property | undefined): string => {
       return p.email ?? "";
     case "number":
       return p.number === null ? "" : String(p.number);
+    case "status":
+      return p.status?.name ?? "";
     default:
       return "";
   }
@@ -89,12 +91,20 @@ const queryAll = async (notion: NotionReader, databaseId: string): Promise<PageO
   const rows: PageObjectResponse[] = [];
   let cursor: string | undefined;
   do {
-    const res = await notion.dataSources.query({ data_source_id: dataSourceId, start_cursor: cursor, page_size: 100 });
+      const res = await notion.dataSources.query({
+      data_source_id: dataSourceId,
+      start_cursor: cursor,
+      page_size: 100,
+      sorts: [{ timestamp: "created_time", direction: "ascending" }],
+    });
     for (const r of res.results) if (r.object === "page" && "properties" in r) rows.push(r as PageObjectResponse);
     cursor = res.has_more ? (res.next_cursor ?? undefined) : undefined;
   } while (cursor);
   return rows;
 };
+
+const propCheckbox = (p: Property | undefined): boolean | null => (p?.type === "checkbox" ? p.checkbox : null);
+const propNumber = (p: Property | undefined): number | null => (p?.type === "number" ? p.number : null);
 
 const firstDateMention = (blocks: Block[]) => {
   for (const b of flatten(blocks)) {
@@ -107,16 +117,69 @@ const firstDateMention = (blocks: Block[]) => {
 
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 
+const emojiOf = (b: Block) => (b.type === "callout" && b.callout.icon?.type === "emoji" ? b.callout.icon.emoji : "");
+
 /**
- * Reads the "Yasser Zaky - Resume" page with the official Notion API and returns the same
- * raw shape as the committed snapshot. Throws on any API or validation problem; the caller falls back.
+ * Callout conventions on the root page (icon -> field). Unknown callouts (e.g. 📞 phone) are ignored,
+ * so the phone number is never read into the site.
+ */
+const CALLOUT_FIELDS: Record<string, "location" | "status" | "focus" | "contact"> = {
+  "📌": "location",
+  "📍": "location",
+  "🟢": "status",
+  "🏷️": "focus",
+  "🏷": "focus",
+  "💬": "contact",
+};
+
+
+const fileBlockInfo = (b: Block) => {
+  if (b.type !== "file" && b.type !== "pdf") return null;
+  const data = (b as unknown as Record<string, { caption?: RichTextItemResponse[]; name?: string; type: string; file?: { url: string }; external?: { url: string } }>)[b.type]!;
+  const url = data.type === "file" ? data.file?.url : data.external?.url;
+  const fileName = data.name || (url ? decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "") : "");
+  return { caption: plain(data.caption), fileName };
+};
+
+const cleanLabel = (s: string) => s.replace(/\.pdf$/i, "").replace(/\s*\((pdf)\)\s*/i, " ").replace(/^\P{L}+/u, "").trim();
+
+/** PDF file blocks on the page, in order. Label: caption, else the wrapping callout text (single file), else file name. */
+const findResumeFiles = (top: Block[]): ResumeFile[] => {
+  const out: ResumeFile[] = [];
+  const visit = (blocks: Block[], parent: Block | null) => {
+    for (const b of blocks) {
+      const info = fileBlockInfo(b);
+      if (info && /\.pdf$/i.test(info.fileName)) {
+        const siblings = (parent?.children ?? []).filter((x) => fileBlockInfo(x));
+        const parentText = parent?.type === "callout" && siblings.length === 1 ? blockText(parent) : "";
+        out.push({ blockId: b.id, fileName: info.fileName, label: cleanLabel(info.caption || parentText || info.fileName) });
+      }
+      if (b.children && b.type !== "child_database") visit(b.children, b);
+    }
+  };
+  visit(top, null);
+  return out;
+};
+
+const bulletsOf = (blocks: Block[]) =>
+  flatten(blocks)
+    .filter((b) => b.type === "bulleted_list_item" || b.type === "numbered_list_item")
+    .map(blockText)
+    .filter(Boolean);
+
+/**
+ * Reads the Resume page with the official Notion API and returns the raw shape validated by zod.
+ * Throws on API errors or an invalid page; missing optional content just comes back empty.
  */
 export const fetchRawResumeFromNotion = async (
   notion: NotionReader,
   { pageId, databaseIds = {} }: NotionSourceOptions,
 ): Promise<RawResume> => {
   const page = await notion.pages.retrieve({ page_id: pageId });
-  const pageLastEditedAt = "last_edited_time" in page ? page.last_edited_time : new Date().toISOString();
+  if (!("properties" in page)) throw new Error(`Notion page ${pageId} is not accessible`);
+  const titleProp = Object.values(page.properties).find((p) => p.type === "title");
+  const title = propText(titleProp);
+  const hasAvatar = page.icon?.type === "file" || page.icon?.type === "external";
 
   const top = await listChildren(notion, pageId);
   const all = flatten(top);
@@ -124,12 +187,12 @@ export const fetchRawResumeFromNotion = async (
   // --- Header: first H2 + first paragraph after it
   const headingIdx = top.findIndex((b) => b.type === "heading_2");
   const heading = headingIdx >= 0 ? blockText(top[headingIdx]!) : "";
-  const summaryBlock = top.slice(headingIdx + 1).find((b) => b.type === "paragraph" && blockText(b));
+  const summaryBlock = headingIdx >= 0 ? top.slice(headingIdx + 1).find((b) => b.type === "paragraph" && blockText(b)) : undefined;
   const summary = summaryBlock ? blockText(summaryBlock) : "";
 
   // --- Sections by H2 title: everything between this H2 and the next H2
-  const section = (title: RegExp) => {
-    const start = top.findIndex((b) => b.type === "heading_2" && title.test(blockText(b)));
+  const section = (re: RegExp) => {
+    const start = top.findIndex((b) => b.type === "heading_2" && re.test(blockText(b)));
     if (start < 0) return [] as Block[];
     const rest = top.slice(start + 1);
     const end = rest.findIndex((b) => b.type === "heading_2");
@@ -137,93 +200,100 @@ export const fetchRawResumeFromNotion = async (
   };
   const educationBlocks = section(/education/i);
   const skillsBlocks = section(/skill/i);
-
-  // --- Contact callouts (outside the Education section)
   const eduIds = new Set(flatten(educationBlocks).map((b) => b.id));
-  const callouts = all.filter((b) => b.type === "callout" && !eduIds.has(b.id));
-  let email = "";
-  let linkedin: string | null = null;
-  let location = "";
-  for (const c of callouts) {
+  const outside = all.filter((b) => !eduIds.has(b.id));
+
+  // --- Contact & profile callouts
+  const callouts = { email: null as string | null, linkedin: null as string | null, github: null as string | null, website: null as string | null, location: "", status: "", focus: "", contact: "" };
+  for (const c of outside.filter((b) => b.type === "callout")) {
     const text = blockText(c);
-    const icon = c.type === "callout" && c.callout.icon?.type === "emoji" ? c.callout.icon.emoji : "";
-    const href = blockRichText(c).find((t) => t.href)?.href ?? null;
-    if (!email && EMAIL.test(text)) email = text.match(EMAIL)![0];
-    else if (!linkedin && href && /linkedin\.com/i.test(href)) linkedin = href;
-    else if (!location && (icon === "📌" || icon === "📍")) location = `${icon} ${text}`;
+    const field = CALLOUT_FIELDS[emojiOf(c)];
+    if (field) {
+      if (!callouts[field]) callouts[field] = text;
+    } else if (!callouts.email && EMAIL.test(text)) {
+      callouts.email = text.match(EMAIL)![0];
+    }
+  }
+  // Links anywhere on the page (outside Education): LinkedIn, GitHub, and a 🌐 callout for a website
+  for (const b of outside) {
+    for (const t of blockRichText(b)) {
+      if (!t.href) continue;
+      if (!callouts.linkedin && /linkedin\.com\/in\//i.test(t.href)) callouts.linkedin = t.href;
+      else if (!callouts.github && /github\.com\//i.test(t.href)) callouts.github = t.href;
+      else if (!callouts.website && emojiOf(b) === "🌐") callouts.website = t.href;
+    }
   }
 
-  // --- Education callouts: line 1 degree, line 2 school; children hold date mention, 📍 location, bullet notes
+  // --- Education callouts: callout text = degree; school = 2nd line or first child paragraph;
+  //     children hold a date mention, a 📍 location and bullet notes
   const education = educationBlocks
     .filter((b) => b.type === "callout")
     .map((c) => {
-      // Degree is the callout text; school is either its second line or the first child paragraph.
-      const [degree = "", inlineSchool = ""] = blockText(c).split("\n").map((s) => s.trim()).filter(Boolean);
+      const [degree = "", inlineSchool = ""] = blockText(c).split("\n").map((x) => x.trim()).filter(Boolean);
       const kids = flatten(c.children ?? []);
       const childSchool = (c.children ?? []).find((b) => b.type === "paragraph" && blockText(b) && !/^📍/u.test(blockText(b)));
-      const school = inlineSchool || (childSchool ? blockText(childSchool) : "");
       const date = firstDateMention(c.children ?? []);
-      const loc = kids.map(blockText).find((t) => /^📍/u.test(t)) ?? "";
-      const notes = kids.filter((b) => b.type === "bulleted_list_item").map(blockText).filter(Boolean);
-      return { degree, school, start: date?.start ?? "", end: date?.end ?? null, location: loc, notes };
-    });
+      return {
+        degree,
+        school: inlineSchool || (childSchool ? blockText(childSchool) : ""),
+        period: date ? { start: date.start, end: date.end } : null,
+        location: kids.map(blockText).find((t) => /^📍/u.test(t)) ?? "",
+        notes: bulletsOf(c.children ?? []),
+      };
+    })
+    .filter((e) => e.degree);
 
   const skills = skillsBlocks.filter((b) => b.type === "bulleted_list_item").map(blockText).filter(Boolean);
 
-  // --- Inline databases, discovered by title (env overrides win)
+  // --- Inline databases, discovered by title (env overrides win). A missing one is just an empty section.
   const dbs = all
-    .filter((b): b is Block & { type: "child_database" } => b.type === "child_database")
+    .filter((b) => b.type === "child_database")
     .map((b) => ({ id: b.id, title: b.type === "child_database" ? b.child_database.title : "" }));
   const findDb = (re: RegExp, override?: string) => override || dbs.find((d) => re.test(d.title))?.id;
-  const workDb = findDb(/work/i, databaseIds.work);
+  const workDb = findDb(/work|experience/i, databaseIds.work);
   const projectsDb = findDb(/project/i, databaseIds.projects);
   const languagesDb = findDb(/language/i, databaseIds.languages);
-  if (!workDb || !projectsDb || !languagesDb) {
-    throw new Error(`Notion databases not found (work=${workDb}, projects=${projectsDb}, languages=${languagesDb}; saw: ${dbs.map((d) => d.title).join(", ")})`);
-  }
 
-  const [workRows, projectRows, languageRows] = await Promise.all([
-    queryAll(notion, workDb),
-    queryAll(notion, projectsDb),
-    queryAll(notion, languagesDb),
-  ]);
+  const rowsOf = (dbId: string | undefined) => (dbId ? queryAll(notion, dbId) : Promise.resolve([] as PageObjectResponse[]));
+  const [workRows, projectRows, languageRows] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb)]);
   const id = (r: PageObjectResponse) => r.id.replace(/-/g, "");
+  const titled = (r: PageObjectResponse) => propText(Object.values(r.properties).find((p) => p.type === "title")).length > 0;
 
-  const raw = {
-    _meta: {
-      source: "notion-api",
-      rootPageId: pageId,
-      pageLastEditedAt,
-      snapshotAt: new Date().toISOString(),
-    },
-    page: {
-      heading,
-      summary,
-      callouts: { email, linkedin, location },
-      education,
-      skills,
-    },
-    workExperiences: workRows.map((r) => ({
+  // Work highlights live in each row's page body as bullet points
+  const work = await Promise.all(
+    workRows.filter(titled).map(async (r) => ({
       id: id(r),
       Name: propText(r.properties["Name"]),
       "Job Title": propText(r.properties["Job Title"]),
       Location: propList(r.properties["Location"]),
-      "Start Date": propDate(r.properties["Start Date"]) ?? { start: "", end: null },
+      "Start Date": propDate(r.properties["Start Date"]),
       URL: propText(r.properties["URL"]) || null,
       "Multi-select": propList(r.properties["Multi-select"] ?? r.properties["Tech"]),
+      highlights: bulletsOf(await listChildren(notion, r.id, 2)),
     })),
-    projects: projectRows.map((r) => ({
+  );
+
+  const raw = {
+    _meta: { rootPageId: pageId, pageLastEditedAt: page.last_edited_time, fetchedAt: new Date().toISOString() },
+    page: { title, hasAvatar, heading, summary, callouts, education, skills },
+    workExperiences: work,
+    projects: projectRows.filter(titled).map((r) => ({
       id: id(r),
       Name: propText(r.properties["Name"]),
       "Job Title": propText(r.properties["Job Title"]),
       Description: propText(r.properties["Description"]),
       URL: propText(r.properties["URL"]) || null,
       "Multi-select": propList(r.properties["Multi-select"] ?? r.properties["Tech"]),
+      featured: propCheckbox(r.properties["Featured"]),
+      order: propNumber(r.properties["Order"]),
+      createdAt: r.created_time,
     })),
-    languages: languageRows.map((r) => ({
+    languages: languageRows.filter(titled).map((r) => ({
       Skill: propText(r.properties["Skill"] ?? r.properties["Name"]),
       Level: propText(r.properties["Level"]),
+      Proficiency: propText(r.properties["Proficiency"]),
     })),
+    resumeFiles: findResumeFiles(top),
   };
 
   return rawResumeSchema.parse(raw);
