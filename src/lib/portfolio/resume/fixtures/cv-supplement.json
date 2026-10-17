@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "source": "cv-pdf",
+    "file": "Yasser_Zaky_-_Senior_Frontend_Engineer.pdf",
+    "note": "Fills gaps the Notion page does not have yet (Swissli role, role bullets, working skills, GitHub). Delete entries once they exist in Notion."
+  },
+  "github": "https://github.com/yasserzakywafaa",
+  "linkedin": "https://www.linkedin.com/in/yasserzakywafaa",
+  "website": "https://yasserzaky.com",
+  "extraWork": [
+    {
+      "id": "cv-swissli",
+      "Name": "Swiss Lab of Intelligence (Swissli)",
+      "Job Title": "Technical Co-Founder / Tech Lead",
+      "Location": [
+        "Luzern, Switzerland (Remote)"
+      ],
+      "Start Date": {
+        "start": "2023-06-01",
+        "end": null
+      },
+      "URL": null,
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "NextJS",
+        "MUI",
+        "NodeJS",
+        "OpenAI API"
+      ]
+    }
+  ],
+  "highlights": {
+    "Shiji Portugal": [
+      "Built and maintained micro-frontend modules for enterprise hospitality platforms using React and TypeScript.",
+      "Maintained internal NPM packages and reusable design-system components across multiple product teams.",
+      "Led code reviews focused on scalability, maintainability, SOLID principles, and production reliability.",
+      "Collaborated with product, QA, and backend teams to deliver complex hospitality workflows."
+    ],
+    "Swiss Lab of Intelligence (Swissli)": [
+      "Built AI-powered web applications: talepod.com, blogz.ai, aodit.ai, pi-training.info.",
+      "Architected DevOps, AI workflow automation, UI/UX, SEO, planning and market research.",
+      "Led architecture and operations for AI-powered SaaS products using React, TypeScript, Next.js, MUI, and API-driven workflows."
+    ],
+    "RemotePlatz": [
+      "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
+      "Enhanced a complex LMS (Learning Management System) for Porsche, BMW and others."
+    ],
+    "Kick Start Interactive": [
+      "Modernised a financial dashboard with a complete legacy-to-React refactor, focused on secure data rendering.",
+      "Improved dashboard load performance by 35% through asset optimisation.",
+      "Refactored legacy web interfaces using SASS."
+    ],
+    "Enterprise Solutions": [
+      "Created and maintained corporate web portals and internal business tools.",
+      "Built an internal company chat application using .NET/C# and web technologies.",
+      "Developed REST API endpoints for an ERP product delivered to company clients."
+    ],
+    "Creativity Echo for Information Tech.": [
+      "Built responsive web layouts.",
+      "Cross-platform testing and refined CSS architectures for creative agency clients."
+    ],
+    "Limkokwing University(CCC)": [
+      "Maintained and updated web assets with consistent rendering and performance across pages."
+    ],
+    "Malaysian Global Innovation Center": [
+      "Maintained and updated web assets with consistent rendering and performance across pages."
+    ]
+  },
+  "workingSkills": [
+    "Leadership",
+    "Mentoring & Coaching",
+    "Code Review & Architecture",
+    "Cross-functional Collaboration",
+    "Performance Optimization",
+    "Agile/Scrum Delivery",
+    "Technical Decision-Making"
+  ],
+  "languageLabels": {
+    "English": "Native",
+    "Arabic": "Native",
+    "Portuguese": "Basic"
+  }
+}

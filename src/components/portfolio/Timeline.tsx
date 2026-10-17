@@ -1,0 +1,112 @@
+import { Box, Link, Typography } from "@mui/material";
+import TechChips from "./TechChips";
+import { hostOf, initials } from "./format";
+
+export interface TimelineEntry {
+  id: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  location?: string;
+  url?: string | null;
+  bullets?: string[];
+  tech?: string[];
+  tag?: string;
+}
+
+/** Magic UI "resume card": logo circle, name/role, dates; expands (native <details>, no JS) to show highlights. */
+const Timeline = ({ items }: { items: TimelineEntry[] }) => (
+  <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
+    {items.map((it) => {
+      const expandable = Boolean(it.bullets?.length || it.tech?.length);
+      const host = hostOf(it.url ?? null);
+      const header = (
+        <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", py: 1.25 }}>
+          <Box
+            aria-hidden
+            sx={{
+              flex: "none",
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
+              border: "1px solid",
+              borderColor: "divider",
+              bgcolor: "background.paper",
+              display: "grid",
+              placeItems: "center",
+              fontWeight: 700,
+              fontSize: "0.75rem",
+              letterSpacing: "0.02em",
+            }}
+          >
+            {initials(it.title)}
+          </Box>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography component="h3" sx={{ fontWeight: 600, fontSize: "0.9375rem", lineHeight: 1.3, "& > span": { ml: 0.75, verticalAlign: "1px" } }}>
+              {it.title}
+              {it.tag && (
+                <Box component="span" sx={{ display: "inline-block", fontSize: "0.65rem", fontWeight: 600, px: 0.75, py: 0.25, borderRadius: "4px", color: "primary.main", bgcolor: "rgba(var(--mui-palette-primary-mainChannel) / 0.1)" }}>
+                  {it.tag}
+                </Box>
+              )}
+              {expandable && (
+                <Box component="span" className="chev" aria-hidden sx={{ display: "inline-block", color: "text.secondary", fontSize: "0.8rem", transition: "transform 160ms ease" }}>
+                  ›
+                </Box>
+              )}
+            </Typography>
+            <Typography sx={{ color: "text.secondary", fontSize: "0.8125rem", lineHeight: 1.4, mt: 0.25 }}>
+              {it.subtitle}
+            </Typography>
+          </Box>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.75rem", whiteSpace: "nowrap", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+            {it.period}
+          </Typography>
+        </Box>
+      );
+
+      return (
+        <Box component="li" key={it.id} data-reveal="" sx={{ borderBottom: "1px solid", borderColor: "divider" }}>
+          {expandable ? (
+            <Box
+              component="details"
+              sx={{
+                "& > summary": { listStyle: "none", cursor: "pointer", borderRadius: "8px" },
+                "& > summary::-webkit-details-marker": { display: "none" },
+                "& > summary:hover h3": { color: "primary.main" },
+                "&[open] .chev": { transform: "rotate(90deg)" },
+              }}
+            >
+              <Box component="summary">{header}</Box>
+              <Box sx={{ pl: { xs: 0, sm: 6.5 }, pb: 2 }}>
+                {(it.location || host) && (
+                  <Typography sx={{ fontSize: "0.75rem", color: "text.secondary", mb: 1 }}>
+                    {it.location}
+                    {it.location && host ? " · " : ""}
+                    {host && it.url && (
+                      <Link href={it.url} target="_blank" rel="noopener noreferrer" sx={{ color: "text.secondary" }}>
+                        {host} ↗
+                      </Link>
+                    )}
+                  </Typography>
+                )}
+                {it.bullets && it.bullets.length > 0 && (
+                  <Box component="ul" sx={{ m: 0, mb: 1.5, pl: 2.25, color: "text.secondary", fontSize: "0.875rem", lineHeight: 1.6, "& li": { mb: 0.5 } }}>
+                    {it.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </Box>
+                )}
+                {it.tech && <TechChips items={it.tech} />}
+              </Box>
+            </Box>
+          ) : (
+            header
+          )}
+        </Box>
+      );
+    })}
+  </Box>
+);
+
+export default Timeline;

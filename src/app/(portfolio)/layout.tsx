@@ -1,0 +1,24 @@
+import "./portfolio.css";
+
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+
+import PortfolioThemeProvider, {
+  PORTFOLIO_THEME_STORAGE_KEY,
+} from "@/src/components/portfolio/PortfolioThemeProvider";
+
+/**
+ * Portfolio shell: no auth store, no spinner, no client-only gate, so pages here are
+ * fully server-rendered. Theme is resolved by a blocking inline script before paint.
+ */
+const PortfolioLayout = ({ children }: { children: React.ReactNode }) => (
+  <>
+    <InitColorSchemeScript
+      attribute="class"
+      defaultMode="system"
+      modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY}
+    />
+    <PortfolioThemeProvider>{children}</PortfolioThemeProvider>
+  </>
+);
+
+export default PortfolioLayout;

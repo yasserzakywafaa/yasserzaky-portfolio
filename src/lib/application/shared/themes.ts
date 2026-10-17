@@ -49,7 +49,7 @@ export const dataGridStyle = () => ({
 export const fontFamily =
   'var(--font-geist), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
-const baseTypography = {
+export const baseTypography = {
   fontFamily,
   h1: {
     fontSize: "3rem",

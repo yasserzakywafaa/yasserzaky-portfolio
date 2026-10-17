@@ -1,26 +1,34 @@
-import AppContentClient from "@/src/lib/application/AppContentClient";
-import AppContextProviders from "@/src/lib/application/AppContextProviders";
-import LoaderSpinner from "@/src/components/Loader/LoaderSpinner";
-import { LoaderVariantEnum } from "@/src/lib/application/shared/types";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Suspense } from "react";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { geistFont } from "@/src/lib/utils/fonts";
+import { SITE } from "@/src/lib/portfolio/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Next.js API Boilerplate",
-    template: "%s | Next.js API Boilerplate",
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "A neutral Next.js starter with MUI, server actions, and OpenRouter-powered AI requests.",
+  description: SITE.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export interface RootLayoutProps {
   children: React.ReactNode;
 }
 
+/**
+ * Root layout stays thin so the portfolio route group can render fully on the server.
+ * The boilerplate's client providers (auth store, spinner, cookie banner) now live in
+ * `(app)/layout.tsx` and only wrap the boilerplate routes.
+ */
 const RootLayout = (props: Readonly<RootLayoutProps>) => {
   const { children } = props;
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
@@ -28,10 +36,7 @@ const RootLayout = (props: Readonly<RootLayoutProps>) => {
     process.env.NEXT_PUBLIC_ENV === "production" && Boolean(gaId);
 
   return (
-    <html lang="en" dir="ltr">
-      <head>
-        <meta name="theme-color" id="theme-color" content="#000000" />
-      </head>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <body className={`${geistFont.variable} antialiased`}>
         {shouldLoadGa && gaId && (
           <>
@@ -57,13 +62,7 @@ const RootLayout = (props: Readonly<RootLayoutProps>) => {
           </>
         )}
 
-        <AppRouterCacheProvider>
-          <AppContextProviders>
-            <Suspense fallback={<LoaderSpinner variant={LoaderVariantEnum.Dots} />}>
-              <AppContentClient>{children}</AppContentClient>
-            </Suspense>
-          </AppContextProviders>
-        </AppRouterCacheProvider>
+        <AppRouterCacheProvider>{children}</AppRouterCacheProvider>
       </body>
     </html>
   );

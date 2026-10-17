@@ -1,0 +1,503 @@
+{
+  "_meta": {
+    "source": "notion",
+    "rootPageId": "226cb2cdbd3d4145bf0fb3eacdfab63d",
+    "pageLastEditedAt": "2026-06-14T13:54:15.906Z",
+    "snapshotAt": "2026-10-17T16:30:00.000Z",
+    "note": "Raw property values exactly as Notion returns them (emoji prefixes included). The mapper normalises them. Replace with a live @notionhq/client read when NOTION_TOKEN is set."
+  },
+  "page": {
+    "title": "Yasser Zaky - Resume",
+    "heading": "Senior Frontend Engineer",
+    "summary": "Senior Frontend Engineer with 9+ years of experience building React/TypeScript SaaS products, enterprise platforms, and AI-powered web applications. Strong background in frontend architecture, performance, UI systems, and cross-functional product delivery.",
+    "callouts": {
+      "email": "yasserzakywafaa@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/yasserzakyw/",
+      "location": "📌 Faro, Portugal"
+    },
+    "education": [
+      {
+        "degree": "Bachelor of Information and Communication Technology",
+        "school": "Limkokwing University of Creative Technology",
+        "start": "2013-02-01",
+        "end": "2016-12-01",
+        "location": "📍 Cyberjaya, Malaysia",
+        "notes": [
+          "CGPA: 3.4"
+        ]
+      },
+      {
+        "degree": "International General Certificate of Secondary Education (IGCSE)",
+        "school": "British Council",
+        "start": "2010-06-01",
+        "end": "2012-12-01",
+        "location": "📍 Riyadh, Saudi Arabia",
+        "notes": [
+          "(8) O Levels + (3) A Levels"
+        ]
+      }
+    ],
+    "skills": [
+      "Frontend: HTML & CSS, Modern JavaScript / ES6+, React.js, Next.js, TypeScript.",
+      "Backend & Data: Node.js, MongoDB, REST APIs, .NET / C# basics, API Development",
+      "AI & Automation: OpenAI API, Prompt Engineering<br>Architecture & Quality: OOP, Design Patterns, Testing",
+      "Design & UX: UI/UX, Design (Figma, Photoshop), SEO<br>DevOps & Tools: Docker, JIRA Task Management, Confluence, Documentation"
+    ]
+  },
+  "workExperiences": [
+    {
+      "id": "2e26ea0d37f241039308036f736ca759",
+      "Name": "🧳 Shiji Portugal",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Engineer",
+      "Location": [
+        "📍Faro - Portugal"
+      ],
+      "Start Date": {
+        "start": "2020-06-01",
+        "end": null
+      },
+      "URL": "🔗 https://shijigroup.com",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "b41f5991c2244f3098de453cb2cb3c77",
+      "Name": "🧳 RemotePlatz",
+      "Job Title": "🧑🏻‍💻 Frontend Developer (Freelance)",
+      "Location": [
+        "📍Vienna Austria"
+      ],
+      "Start Date": {
+        "start": "2020-06-01",
+        "end": "2022-09-01"
+      },
+      "URL": "🔗 https://remoteplatz.com",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "e0c8a54f318e4fea8aadc0f164f8c381",
+      "Name": "🧳 Kick Start Interactive",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Location": [
+        "📍Cairo - Egypt"
+      ],
+      "Start Date": {
+        "start": "2018-06-01",
+        "end": "2020-06-01"
+      },
+      "URL": "🔗 https://kickstartinteractive.net",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "React",
+        "REST"
+      ]
+    },
+    {
+      "id": "a915c9c472da4621911508e8335de725",
+      "Name": "🧳 Enterprise Solutions",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Location": [
+        "📍Cairo - Egypt"
+      ],
+      "Start Date": {
+        "start": "2017-06-01",
+        "end": "2018-06-01"
+      },
+      "URL": "🔗 http://es-egypt.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Angular",
+        "C#",
+        "OOP"
+      ]
+    },
+    {
+      "id": "00892e6279d741e592165f6506b06d71",
+      "Name": "🧳 Creativity Echo for Information Tech.",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Location": [
+        "📍Riyadh - Saudi Arabia"
+      ],
+      "Start Date": {
+        "start": "2017-01-01",
+        "end": "2017-06-01"
+      },
+      "URL": "🔗 http://sdaaa.net",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Javascript"
+      ]
+    },
+    {
+      "id": "c5b5687aa7c24e769a70abd5f2b5f523",
+      "Name": "🧳 Limkokwing University(CCC)",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Location": [
+        "📍Cyberjaya - Malaysia"
+      ],
+      "Start Date": {
+        "start": "2016-07-01",
+        "end": "2016-12-01"
+      },
+      "URL": "🔗 https://limkokwing.net",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Javascript",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "b53e5d84d8bf4e9ca97f2932b3b5e472",
+      "Name": "🧳 Malaysian Global Innovation Center",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Location": [
+        "📍Cyberjaya - Malaysia"
+      ],
+      "Start Date": {
+        "start": "2016-01-01",
+        "end": "2016-06-01"
+      },
+      "URL": "🔗 https://mranti.my",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Javascript",
+        "PHP"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "37c6f5d1e14580559149d3056c03cca9",
+      "Name": "🎯 PI Training",
+      "Job Title": "🧑🏻‍💻 Tech Lead",
+      "Description": "ℹ️ A Progressive Web application with AI coach to train users with PI Training.",
+      "URL": "🔗 https://pi-training.info",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "NodeJS",
+        "APIs",
+        "ChatGPT API",
+        "AWS",
+        "Railway"
+      ]
+    },
+    {
+      "id": "37c6f5d1e14580459d91f4bfe463d8b8",
+      "Name": "🎯 Aodit",
+      "Job Title": "🧑🏻‍💻 Technical Co-Founder / Tech Lead",
+      "Description": "ℹ️ A Progressive Web application to test AI Agents and evaluate their behavior.",
+      "URL": "🔗 https://aodit.ai",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "NodeJS",
+        "APIs",
+        "ChatGPT API",
+        "AWS",
+        "Railway"
+      ]
+    },
+    {
+      "id": "37c6f5d1e1458011b07bc80a669ab7f3",
+      "Name": "🎯 AI Recruiter",
+      "Job Title": "🧑🏻‍💻 Tech Lead",
+      "Description": "ℹ️ A Progressive Web application to handle Video Interviews with AI avatars.",
+      "URL": "🔗 https://ai-recruiter.com",
+      "Multi-select": [
+        "Typescript",
+        "NodeJS",
+        "APIs",
+        "ChatGPT API",
+        "AWS",
+        "Tavus",
+        "Railway",
+        "Docker",
+        "NextJS"
+      ]
+    },
+    {
+      "id": "a85fe91cf75a4bda8aea98f3ce4e666d",
+      "Name": "🎯 Blogz",
+      "Job Title": "🧑🏻‍💻 Technical Co-Founder / Tech Lead",
+      "Description": "ℹ️ A Progressive Web application to create personalised blogs using AI.",
+      "URL": "🔗 https://blogz.ai",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "NodeJS",
+        "APIs",
+        "ChatGPT API",
+        "AWS",
+        "Railway"
+      ]
+    },
+    {
+      "id": "1876f5d1e14580e3923fed5413eefa5b",
+      "Name": "🎯 TalePod",
+      "Job Title": "🧑🏻‍💻 Technical Co-Founder / Tech Lead",
+      "Description": "ℹ️ A Progressive Web application to create personalised bedtime stories using AI.",
+      "URL": "🔗 https://talepod.com",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "NodeJS",
+        "APIs",
+        "ChatGPT API",
+        "AWS",
+        "Railway"
+      ]
+    },
+    {
+      "id": "37c6f5d1e14580c0a2b7c99d25d6187e",
+      "Name": "🎯 cBook - CREATE",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Developer",
+      "Description": "ℹ️ Professional authoring tool with drag & drop, interactivity, Story/Book modes, discovery maps, and high accessibility (WCAG 2.2).",
+      "URL": "🔗 https://create.at/cbook/",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "37c6f5d1e14580a2acd6d3dc3cb006d0",
+      "Name": "🎯 ReviewPro Reputation",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Developer",
+      "Description": "ℹ️ Turn guest feedback into your secret weapon for smarter decisions, a glowing reputation, and boosted revenue.",
+      "URL": "🔗 https://shijigroup.com/reviewpro-reputation",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "37c6f5d1e14580dbbf70ca64c8865b68",
+      "Name": "🎯 Meridian Experiences",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Developer",
+      "Description": "ℹ️ Turn guest feedback into your secret weapon for smarter decisions, a glowing reputation, and boosted revenue.",
+      "URL": "🔗 https://www.shijigroup.com/meridian-experiences",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "fcd1f6ca8a9c4e16a951468a302e0324",
+      "Name": "🎯 Concept",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Developer",
+      "Description": "ℹ️ Concept provides golf and activity reservation management software solutions for enterprise hotels and resorts with locations around the world.",
+      "URL": "🔗 https://concept.shijigroup.com",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "e7046e419bd84dc78ae560ff00dd63de",
+      "Name": "🎯 Shiji Group",
+      "Job Title": "🧑🏻‍💻 Senior Frontend Engineer",
+      "Description": "ℹ️ Shijigroup provides the hospitality, food service, retail and entertainment industry with a complete and modern technology stack that is secure, scalable, and ready for the future.",
+      "URL": "🔗 https://shijigroup.com",
+      "Multi-select": [
+        "React",
+        "Typescript",
+        "Docker",
+        "REST",
+        "Jest"
+      ]
+    },
+    {
+      "id": "23355638c69e47e98101a16a0466aaa6",
+      "Name": "🎯 Zoof",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Zoof is a search service for offices, shops, warehouses in France and around the world. Zoof puts you in touch with the best brokers and commercial real estate agents.",
+      "URL": "🔗 https://zoof.fr",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "React",
+        "REST",
+        "PHP"
+      ]
+    },
+    {
+      "id": "3bc52c39a8c64cb7a92316265ccaafe0",
+      "Name": "🎯 Casita",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Casita offers a wide choice of student housings - in terms of buildings, rooms & locations - and then helps you book your chosen accommodation.",
+      "URL": "🔗 https://casita.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "React",
+        "REST"
+      ]
+    },
+    {
+      "id": "873dafb202b64fd993f4f86bf8c453bb",
+      "Name": "🎯 MaGIC",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ MaGIC supports the creativity and innovation development in Malaysia through dynamic programmes and capacity-building initiatives.",
+      "URL": "🔗 www.mymagic.my",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "React",
+        "REST"
+      ]
+    },
+    {
+      "id": "c696141c3cc54c55ba9c632450d9904f",
+      "Name": "🎯 Qabila",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ قبيلة هو موقع الكترونى يمثل نواة اولى مواقع التواصل الاجتماعى العربية القائمة على التفاعل والمشاركة ذات النتائج الملموسة على ارض الواقع بين ابناء القبيلة الواحدة",
+      "URL": "🔗 https://qabila-front.kickstartinteractive.net",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "React",
+        "REST",
+        "APIs"
+      ]
+    },
+    {
+      "id": "0e02eaefba8643a8a9c7b7036581d6a9",
+      "Name": "🎯 Property Turkey",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Property Turkey independent Turkish real estate agents. Finest selection of luxury properties 3,000 villas, apartments, houses for lifestyle & investment.",
+      "URL": "🔗 https://propertyturkey.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "e4b8e694d6604e2ea54d2fd7eab2f93b",
+      "Name": "🎯 Doctoorum",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Doctoorum is a curated medical tourism online marketplace, where patients can compare and book affordable treatments from trusted providers abroad.",
+      "URL": "🔗 https://doctoorum.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "fc439e94b24843d584eeed83a7948e1d",
+      "Name": "🎯 Pay Private",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Provide key payment services to individuals or busness clients. They benifit from: Online banking, Mobile services, Bank transfers, Multi currencies, and Segregated Accounts.",
+      "URL": "🔗 https://payprivate.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "2c1ede9f1f3e4d0b86aa1e09a5fcc36a",
+      "Name": "🎯 Kickstart Interactive",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Software house & pioneering technology company the provide a number of value added services that could add value to individuals and your business clients.",
+      "URL": "🔗 www.kickstartinteractive.net",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "jQuery",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "f208955b08354f87ab52dcf80972609e",
+      "Name": "🎯 Enterprise Solutions",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ ERP specialized company that provids business Solutions by maintaining 15% of market share across various business industries in Middle East & North Africa (MENA) region.",
+      "URL": "🔗 https://es-egypt.com",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "Angular",
+        "C#"
+      ]
+    },
+    {
+      "id": "69feb066582a46b690e47805bd1a398e",
+      "Name": "🎯 Echo Creativity",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Development and hosting company in Riyadh, Saudi Arabia specialized in design, Web Applications, Mobile application, and Odoo Development. Also offers reliable hosting and domain registrations.",
+      "URL": "🔗 https://echo.sa",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "Angular",
+        "C#"
+      ]
+    },
+    {
+      "id": "25c073367ba744ab9967c6f591457b72",
+      "Name": "🎯 Center for Content Creation",
+      "Job Title": "🧑🏻‍💻 Frontend Developer",
+      "Description": "ℹ️ Originally established in 1975 by Lim Kok Wing University, delivers a wide array of creative and innovative services to governments and specialized enterprises across the globe.",
+      "URL": "🔗 https://contentcreation.com.my",
+      "Multi-select": [
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "jQuery"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "Skill": "English",
+      "Level": "⭐⭐⭐⭐⭐"
+    },
+    {
+      "Skill": "Arabic",
+      "Level": "⭐⭐⭐⭐⭐"
+    },
+    {
+      "Skill": "Portuguese",
+      "Level": "⭐⭐"
+    }
+  ]
+}
