@@ -59,6 +59,8 @@ export interface WorkItem {
   url: string | null;
   tech: string[];
   highlights: string[];
+  /** Real company logo from Notion (row icon/cover) or the company favicon; null -> no avatar. */
+  logo: { src: string; alt: string } | null;
 }
 
 export interface ProjectItem {
@@ -69,6 +71,8 @@ export interface ProjectItem {
   url: string | null;
   tech: string[];
   featured: boolean;
+  /** Proxied logo (`/project-icon/<id>`), or null -> the card renders an initials monogram. */
+  icon: { src: string; alt: string } | null;
 }
 
 export interface SkillGroup {

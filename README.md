@@ -57,7 +57,8 @@ hardcoded resume text in code: anything missing in Notion is simply not rendered
 | Status pill, focus chips, contact note | 🟢 callout, 🏷️ callout (comma-separated), 💬 callout |
 | Resume buttons (`/resume`, `/resume/plain`) | 1st / 2nd PDF file block. Label = caption, else the wrapping callout text, else file name |
 | Work | "Work Experiences" DB: Name, Job Title, Location, Start Date (range), URL, Multi-select; **bullets in the row body** = highlights |
-| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number) |
+| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number). `Featured` = one large card, the rest = compact cards |
+| Logos (`/logo/<rowId>`) | Work + project rows: page icon (image) → cover → favicon/apple-touch-icon of the row URL. Projects without any → initials monogram; work rows without any → no avatar. Proxied: prerendered, ISR 1h, normalised to WebP (≤256px) with sharp, so `next/image` runs `unoptimized` (one cached request per logo) |
 | Skills | Bullets under the "Technical Skills" H2 (`Group: a, b, c`) |
 | Education | Callouts under "Education": text = degree, first child paragraph = school, date mention, 📍 location, bullets |
 | Languages | "Languages" DB: Skill, Level (⭐), optional `Proficiency` |

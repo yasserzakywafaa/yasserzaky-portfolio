@@ -416,7 +416,7 @@
      "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
     },
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "last_edited_time": "2026-10-17T18:43:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2442,7 +2442,7 @@
   "in_trash": false,
   "is_locked": true,
   "created_time": "2024-08-28T10:06:29.985+00:00",
-  "last_edited_time": "2026-10-17T18:03:03.136+00:00",
+  "last_edited_time": "2026-10-17T18:43:23.252+00:00",
   "data_sources": [
    {
     "id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
@@ -6885,6 +6885,294 @@
     "url": "https://app.notion.com/p/cBook-CREATE-37c6f5d1e14580c0a2b7c99d25d6187e",
     "public_url": "https://yasserzakywafaa.notion.site/cBook-CREATE-37c6f5d1e14580c0a2b7c99d25d6187e",
     "archived": false
+   },
+   {
+    "object": "page",
+    "id": "3fc6f5d1-e145-81b1-97ed-da7a276618c0",
+    "created_time": "2026-10-17T18:43:00.000Z",
+    "last_edited_time": "2026-10-17T18:43:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": {
+     "type": "external",
+     "external": {
+      "url": "https://hirivo.yasserzaky.com/icon.svg"
+     }
+    },
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
+     "database_id": "5c018198-978f-44fe-8563-29cf9515d021"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Description": {
+      "id": "QlG%60",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "ℹ️ AI recruiter that pre-screens, interviews over live video and ranks every applicant automatically, helping teams shortlist top talent up to 20x faster.",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "ℹ️ AI recruiter that pre-screens, interviews over live video and ranks every applicant automatically, helping teams shortlist top talent up to 20x faster.",
+        "href": null
+       }
+      ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
+     "Multi-select": {
+      "id": "tZsI",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "0a71aca4-b328-4598-9099-ce2e7c53339b",
+        "name": "NextJS",
+        "color": "default"
+       },
+       {
+        "id": "m?ae",
+        "name": "Typescript",
+        "color": "brown"
+       },
+       {
+        "id": "0372b142-02e5-4d21-a82c-51db33d2a048",
+        "name": "NodeJS",
+        "color": "orange"
+       },
+       {
+        "id": "1e0fa523-3f73-4621-9ab5-c06f8a15e2cc",
+        "name": "MUI",
+        "color": "blue"
+       },
+       {
+        "id": "e587a155-6ea2-461b-b883-558853703afb",
+        "name": "ChatGPT API",
+        "color": "gray"
+       }
+      ]
+     },
+     "URL": {
+      "id": "uef%3B",
+      "type": "url",
+      "url": "🔗 https://hirivo.yasserzaky.com"
+     },
+     "Job Title": {
+      "id": "yP%7BA",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧑🏻‍💻 Founder / Full-stack Developer",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧑🏻‍💻 Founder / Full-stack Developer",
+        "href": null
+       }
+      ]
+     },
+     "Name": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🎯 Hirivo",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🎯 Hirivo",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Hirivo-3fc6f5d1e14581b197edda7a276618c0",
+    "public_url": "https://yasserzakywafaa.notion.site/Hirivo-3fc6f5d1e14581b197edda7a276618c0",
+    "archived": false
+   },
+   {
+    "object": "page",
+    "id": "3fc6f5d1-e145-81c3-aa24-d9c26ab20da3",
+    "created_time": "2026-10-17T18:43:00.000Z",
+    "last_edited_time": "2026-10-17T18:43:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": {
+     "type": "external",
+     "external": {
+      "url": "https://halalharam.vercel.app/icons/apple_touch_icon.png"
+     }
+    },
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
+     "database_id": "5c018198-978f-44fe-8563-29cf9515d021"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Description": {
+      "id": "QlG%60",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "ℹ️ Instant halal, haram or unclear verdicts with cited sources: named scholars and fatwa bodies, with both sides shown when they disagree. Curated catalogue first, AI lookup via OpenRouter.",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "ℹ️ Instant halal, haram or unclear verdicts with cited sources: named scholars and fatwa bodies, with both sides shown when they disagree. Curated catalogue first, AI lookup via OpenRouter.",
+        "href": null
+       }
+      ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
+     "Multi-select": {
+      "id": "tZsI",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "0a71aca4-b328-4598-9099-ce2e7c53339b",
+        "name": "NextJS",
+        "color": "default"
+       },
+       {
+        "id": "m?ae",
+        "name": "Typescript",
+        "color": "brown"
+       },
+       {
+        "id": "g:Qg",
+        "name": "React",
+        "color": "purple"
+       },
+       {
+        "id": "1e0fa523-3f73-4621-9ab5-c06f8a15e2cc",
+        "name": "MUI",
+        "color": "blue"
+       },
+       {
+        "id": "f08ea1d3-7bcf-4a79-ba26-f7b61cc802a1",
+        "name": "OpenRouter",
+        "color": "green"
+       }
+      ]
+     },
+     "URL": {
+      "id": "uef%3B",
+      "type": "url",
+      "url": "🔗 https://halalharam.vercel.app"
+     },
+     "Job Title": {
+      "id": "yP%7BA",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧑🏻‍💻 Founder / Full-stack Developer",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧑🏻‍💻 Founder / Full-stack Developer",
+        "href": null
+       }
+      ]
+     },
+     "Name": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🎯 Halal Haram",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🎯 Halal Haram",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Halal-Haram-3fc6f5d1e14581c3aa24d9c26ab20da3",
+    "public_url": "https://yasserzakywafaa.notion.site/Halal-Haram-3fc6f5d1e14581c3aa24d9c26ab20da3",
+    "archived": false
    }
   ],
   "next_cursor": null,
@@ -7064,103 +7352,6 @@
         "color": "default"
        },
        "plain_text": "Collaborated with product, QA, and backend teams to deliver complex hospitality workflows.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"b41f5991-c224-4f30-98de-453cb2cb3c77\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "28e3bb9e-4ced-4eae-a9aa-8ba3fb6ef049",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "69b8e967-4702-4015-a450-2e399f3c4caf",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
        "href": null
       }
      ],
@@ -7359,15 +7550,15 @@
   "type": "block",
   "block": {}
  },
- "blocks.children.list {\"block_id\":\"a915c9c4-72da-4621-9115-08e8335de725\",\"page_size\":100}": {
+ "blocks.children.list {\"block_id\":\"b41f5991-c224-4f30-98de-453cb2cb3c77\",\"page_size\":100}": {
   "object": "list",
   "results": [
    {
     "object": "block",
-    "id": "620488e3-de24-4351-8da0-23fe74d8cfad",
+    "id": "28e3bb9e-4ced-4eae-a9aa-8ba3fb6ef049",
     "parent": {
      "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
     },
     "created_time": "2026-10-17T18:02:00.000Z",
     "last_edited_time": "2026-10-17T18:02:00.000Z",
@@ -7387,7 +7578,7 @@
       {
        "type": "text",
        "text": {
-        "content": "Created and maintained corporate web portals and internal business tools.",
+        "content": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
         "link": null
        },
        "annotations": {
@@ -7398,7 +7589,7 @@
         "code": false,
         "color": "default"
        },
-       "plain_text": "Created and maintained corporate web portals and internal business tools.",
+       "plain_text": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
        "href": null
       }
      ],
@@ -7408,10 +7599,10 @@
    },
    {
     "object": "block",
-    "id": "9d2cab9c-ddea-4b6e-8829-564e1bef62fb",
+    "id": "69b8e967-4702-4015-a450-2e399f3c4caf",
     "parent": {
      "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
     },
     "created_time": "2026-10-17T18:02:00.000Z",
     "last_edited_time": "2026-10-17T18:02:00.000Z",
@@ -7431,7 +7622,7 @@
       {
        "type": "text",
        "text": {
-        "content": "Built an internal company chat application using .NET/C# and web technologies.",
+        "content": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
         "link": null
        },
        "annotations": {
@@ -7442,95 +7633,7 @@
         "code": false,
         "color": "default"
        },
-       "plain_text": "Built an internal company chat application using .NET/C# and web technologies.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "aa9ee49c-d5d5-4c65-a4ea-8c620d5a02a2",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Developed REST API endpoints for an ERP product delivered to company clients.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Developed REST API endpoints for an ERP product delivered to company clients.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "af9ab199-282a-4279-aa41-dbddc6b51c5f",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+       "plain_text": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
        "href": null
       }
      ],
@@ -8107,6 +8210,191 @@
         "color": "default"
        },
        "plain_text": "Led architecture and operations for AI-powered SaaS products using React, TypeScript, Next.js, MUI, and API-driven workflows.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"a915c9c4-72da-4621-9115-08e8335de725\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "620488e3-de24-4351-8da0-23fe74d8cfad",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Created and maintained corporate web portals and internal business tools.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Created and maintained corporate web portals and internal business tools.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "9d2cab9c-ddea-4b6e-8829-564e1bef62fb",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built an internal company chat application using .NET/C# and web technologies.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built an internal company chat application using .NET/C# and web technologies.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "aa9ee49c-d5d5-4c65-a4ea-8c620d5a02a2",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Developed REST API endpoints for an ERP product delivered to company clients.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Developed REST API endpoints for an ERP product delivered to company clients.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "af9ab199-282a-4279-aa41-dbddc6b51c5f",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
        "href": null
       }
      ],

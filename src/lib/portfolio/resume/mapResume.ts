@@ -11,6 +11,8 @@ import {
 import type { RawResume, RawWork } from "./schema";
 
 /** Sentinel src the Hero uses for the Notion page icon (served by the /avatar route). */
+/** Cached logo proxy for a work or project row (Notion file URLs expire, so pages never link them). */
+export const logoRoute = (id: string) => `/logo/${id}`;
 export const AVATAR_ROUTE = "/avatar";
 
 /** First PDF on the page -> /resume, second -> /resume/plain (e.g. designed + ATS-friendly). */
@@ -28,6 +30,7 @@ const mapWork = (row: RawWork): WorkItem => ({
   url: normalizeUrl(row.URL),
   tech: normalizeTech(row["Multi-select"]),
   highlights: row.highlights.map(stripEmoji).filter(Boolean),
+  logo: row.iconSource ? { src: logoRoute(row.id), alt: `${stripEmoji(row.Name)} logo` } : null,
 });
 
 /** "Yasser Zaky - Resume" -> "Yasser Zaky" */
@@ -72,6 +75,7 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       url: normalizeUrl(p.URL),
       tech: normalizeTech(p["Multi-select"]),
       featured: hasFeatured ? Boolean(p.featured) : true,
+      icon: p.iconSource ? { src: logoRoute(p.id), alt: `${stripEmoji(p.Name)} logo` } : null,
     }));
 
   const education: EducationItem[] = raw.page.education.map((e) => ({

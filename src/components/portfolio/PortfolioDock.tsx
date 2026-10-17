@@ -8,12 +8,8 @@ import MailOutlined from "@mui/icons-material/MailOutlined";
 import GitHub from "@mui/icons-material/GitHub";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
-import ModeNightRounded from "@mui/icons-material/ModeNightRounded";
-import WbSunnyRounded from "@mui/icons-material/WbSunnyRounded";
 import { scrollToSection, scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useEffect, useState } from "react";
-
-import { usePortfolioColorMode } from "./usePortfolioColorMode";
 
 export interface PortfolioDockProps {
   github: string | null;
@@ -44,11 +40,11 @@ const itemSx = {
 /**
  * Magic UI-style floating dock, built from the boilerplate's nav pieces: the same outlined MUI
  * icons as ApplicationBarMobileView's drawer, and `scrollToSection` from @yasserzakywafaa/client-core.
+ * The theme toggle lives only in the top bar.
  */
 const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioDockProps) => {
   const items = SECTIONS.filter((s) => s.id === "top" || sections.includes(s.id));
   const [active, setActive] = useState<string>("top");
-  const { mode, toggle } = usePortfolioColorMode();
 
   useEffect(() => {
     const ids = ["top", ...sections];
@@ -141,14 +137,6 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
           </IconButton>
         </Tooltip>
       )}
-
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.25, my: 0.75 }} />
-
-      <Tooltip title="Theme" placement="top">
-        <IconButton aria-label="Toggle light or dark theme" onClick={toggle} sx={itemSx}>
-          {mode === "dark" ? <WbSunnyRounded fontSize="small" /> : <ModeNightRounded fontSize="small" />}
-        </IconButton>
-      </Tooltip>
     </Box>
   );
 };

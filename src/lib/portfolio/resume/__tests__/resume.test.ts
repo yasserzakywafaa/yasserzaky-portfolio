@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { faviconCandidates, resolveFavicons } from "../favicon";
 import { mapResume, nameFromTitle } from "../mapResume";
 import { normalizeLocation, normalizeUrl, parseSkillLines, starsToLevel, stripEmoji } from "../normalize";
 import { fetchRawResumeFromNotion } from "../notionSource";
+import type { RawResume } from "../schema";
 import recordingJson from "./fixtures/notion-recording.json";
 import { replayReader, sanitize, type Recording } from "./recording";
 
@@ -72,7 +74,15 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     // every job has its CV bullets in the Notion row body
     expect(r.work.every((w) => w.highlights.length >= 2)).toBe(true);
     expect(r.work[1]!.highlights[0]).toMatch(/^Built and maintained micro-frontend modules/);
-    expect(r.projects.length).toBe(21);
+    expect(r.projects.length).toBe(23);
+    expect(r.projects.slice(-2).map((p) => [p.name, p.url, p.featured])).toEqual([
+      ["Halal Haram", "https://halalharam.vercel.app", false],
+      ["Hirivo", "https://hirivo.yasserzaky.com", false],
+    ]);
+    // every project has a logo (row icon or cover), always via the cached proxy, never a Notion URL
+    expect(r.projects.every((p) => p.icon?.src === `/logo/${p.id}`)).toBe(true);
+    // work: cover logos; Swissli has no icon, cover or URL -> no avatar
+    expect(r.work.filter((w) => !w.logo).map((w) => w.company)).toEqual(["Swiss Lab of Intelligence (Swissli)"]);
     // Featured checkbox: only TalePod -> card; the rest -> "Earlier client work"
     expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
     expect(r.education.map((e) => e.school)).toEqual(["Limkokwing University of Creative Technology", "British Council"]);
@@ -164,5 +174,40 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     const rec = edited((k, res) => res);
     for (const k of Object.keys(rec)) if (k.startsWith("dataSources.query")) delete rec[k];
     await expect(read(rec)).rejects.toThrow(/No recorded response/);
+  });
+});
+
+describe("logos", () => {
+  it("picks the best favicon candidate and falls back to /favicon.ico", () => {
+    const html = `<link rel="icon" href="/f32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple.png"><link rel="icon" href="/f.svg" type="image/svg+xml">`;
+    expect(faviconCandidates(html, "https://ex.com/en")).toEqual([
+      "https://ex.com/apple.png",
+      "https://ex.com/f.svg",
+      "https://ex.com/f32.png",
+      "https://ex.com/favicon.ico",
+    ]);
+  });
+
+  it("resolves favicons only for rows without icon/cover and drops rows whose favicon is missing", async () => {
+    const res = (body: string, type: string, status = 200) => new Response(body, { status, headers: { "content-type": type } });
+    const fetcher = async (url: string) =>
+      url === "https://ok.example/" ? res(`<link rel="icon" href="/i.png">`, "text/html")
+        : url === "https://ok.example/i.png" ? res("png", "image/png")
+        : res("nope", "text/html", 404);
+    const base = { Name: "x", "Job Title": "", Location: [], "Start Date": null, "Multi-select": [], highlights: [] };
+    const raw = {
+      workExperiences: [
+        { ...base, id: "a", URL: "🔗 https://ok.example/", iconSource: "favicon", faviconUrl: null },
+        { ...base, id: "b", URL: "🔗 https://down.example/", iconSource: "favicon", faviconUrl: null },
+        { ...base, id: "c", URL: null, iconSource: "cover", faviconUrl: null },
+      ],
+      projects: [],
+    } as unknown as RawResume;
+    const out = await resolveFavicons(raw, fetcher as typeof fetch);
+    expect(out.workExperiences.map((w) => [w.id, w.iconSource, w.faviconUrl])).toEqual([
+      ["a", "favicon", "https://ok.example/i.png"],
+      ["b", null, null],
+      ["c", "cover", null],
+    ]);
   });
 });

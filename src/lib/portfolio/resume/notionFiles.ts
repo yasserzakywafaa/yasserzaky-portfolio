@@ -49,3 +49,20 @@ export const resumePdfResponse = async (request: Request, index: number) => {
     return new Response("Resume temporarily unavailable", { status: 502, headers: { "cache-control": "no-store" } });
   }
 };
+
+/** A work or project row that has a logo, from the cached Notion read (no signed URLs in there). */
+export const logoRows = async () => {
+  const raw = await getRawResume(notionEnv().pageId);
+  return [
+    ...raw.workExperiences.map((r) => ({ id: r.id, name: r.Name, kind: "work" as const, iconSource: r.iconSource, faviconUrl: r.faviconUrl })),
+    ...raw.projects.map((r) => ({ id: r.id, name: r.Name, kind: "project" as const, iconSource: r.iconSource, faviconUrl: r.faviconUrl })),
+  ].filter((r) => r.iconSource);
+};
+
+/** Fresh source URL of a row's logo: its page icon / cover (signed, re-read now) or its resolved favicon. */
+export const freshLogoUrl = async (row: Awaited<ReturnType<typeof logoRows>>[number]) => {
+  if (row.iconSource === "favicon") return row.faviconUrl ?? undefined;
+  const page = await notionClient().pages.retrieve({ page_id: row.id });
+  if (!("icon" in page)) return undefined;
+  return urlOf((row.iconSource === "icon" ? page.icon : page.cover) as FileLike);
+};
