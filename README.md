@@ -34,11 +34,42 @@ yarn dev                           # http://localhost:1601
 | --- | --- |
 | `GITHUB_PACKAGES_TOKEN` | Installing `@yasserzakywafaa/client-core` and `server-core` from GitHub Packages (`.npmrc`) |
 | `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata, sitemap, JSON-LD (defaults to `http://localhost:1601`) |
-| `NOTION_TOKEN` | *Planned.* Live Notion source for `getResume()`; until then the page reads the snapshot in `src/lib/portfolio/resume/fixtures/` |
+| `NOTION_TOKEN` | Notion internal-integration token (read-only, shared with the Resume page). Enables live content; without it the committed snapshot is served |
+| `NOTION_RESUME_PAGE_ID` | Optional. Root Resume page (default `226cb2cdbd3d4145bf0fb3eacdfab63d`) |
+| `NOTION_WORK_DB_ID` / `NOTION_PROJECTS_DB_ID` / `NOTION_LANGUAGES_DB_ID` | Optional overrides; by default the databases are discovered from the page's `child_database` blocks |
+| `REVALIDATE_SECRET` | Secret for `POST /api/revalidate` (on-demand refresh). Endpoint returns 503 when unset |
 
 Boilerplate routes (auth, dashboard, AI, email, n8n) use the variables in `.env.example`; the portfolio page does not need them.
 
 ## Content
+
+### Live Notion + ISR
+
+`getResume()` (server-only) reads Notion when `NOTION_TOKEN` is set:
+
+1. Fetches the Resume page blocks: heading + summary, contact callouts, **Education** callouts (degree, school, dates, 📍 location, notes) and the **Technical Skills** list.
+2. Discovers the `Work`, `Projects` and `Languages` databases from nested `child_database` blocks (Hobbies is ignored) and queries them (Notion API `2025-09-03`, data sources).
+3. Validates the raw shape with zod (`schema.ts`), the same shape as `notion-snapshot.json`, then maps it with `mapNotionSnapshot()`.
+
+The read is wrapped in `unstable_cache` (`revalidate: 3600`, tag `resume`); the page stays static (ISR 1h), no client polling.
+If the token is missing, the API call fails, or validation fails, it logs a warning and serves the committed snapshot. A failed read is never cached.
+The "How this site is built" panel shows `Notion (live)` vs `Notion snapshot` and when the page was last regenerated.
+Images from Notion are ignored; the avatar is the local `public/` file.
+
+On-demand refresh (e.g. from a Notion/n8n automation):
+
+```bash
+curl -X POST "https://<host>/api/revalidate?secret=$REVALIDATE_SECRET"   # or header x-revalidate-secret
+```
+
+### Tests
+
+```bash
+yarn typecheck && yarn test                 # mapper + Notion reader against a fake API
+NOTION_LIVE=1 NOTION_TOKEN=... yarn test    # also reads real Notion and checks it maps identically to the snapshot
+```
+
+### Data files
 
 Content comes from the Notion page "Yasser Zaky - Resume" (Work Experiences, Projects, Languages databases, education, skills).
 `notion-snapshot.json` stores raw Notion values; `mapNotionSnapshot.ts` strips emoji prefixes and normalises them.
