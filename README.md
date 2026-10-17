@@ -1,113 +1,45 @@
-# Next.js API Boilerplate
+# yasserzaky-portfolio
 
-A Vercel-ready Next.js App Router template with built-in API Route Handlers: MongoDB, Google OAuth + JWT cookies, OpenRouter AI (via `@yasserzakywafaa/server-core`), Resend email, n8n webhooks, and a monorepo-style `/dashboard`.
+Personal portfolio of **Yasser Zaky** (Senior Frontend Engineer). Built with the Next.js App Router on top of
+[`nextjs-api-boilerplate`](https://github.com/yasserzakywafaa/nextjs-api-boilerplate), with content from Notion.
 
-No separate Railway/Express server is required for this template.
+The site is meant to be its own proof of Next.js work: the home page is a static Server Component with ISR (1h),
+self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitemap and JSON-LD.
 
-## What's included
+## What's where
 
-- Next.js App Router + React + TypeScript + MUI + PWA shell
-- `src/app/api/v1/**` Route Handlers (Node.js runtime)
-- MongoDB via `@yasserzakywafaa/server-core` `createMongoDatabase`
-- Manual Google OAuth + phone OTP (Twilio Verify / DEV console fallback) + JWT httpOnly cookies (not Passport / Auth.js)
-- Axios + `setupAuthAxios` from `@yasserzakywafaa/client-core/web`
-- AppBar auth UI: Login/Register when logged out, `UserAccountButton` when logged in
-- Login/Register with Google + accordion phone OTP (same pattern as the Express apps)
-- OpenRouter AI (`src/actions/ai.ts` + `POST /api/v1/openai/create/data`)
-- Resend contact form (`POST /api/v1/contact-support`)
-- Inbound/outbound n8n webhooks
-- Dashboard at `/dashboard` (overview, profile, Admin → Users)
-- Admin users DataGrid at `/dashboard/admin/users` (+ per-user detail)
+| Path | What |
+| --- | --- |
+| `src/app/(portfolio)/` | Portfolio route group: `/` page, layout (theme script + provider), CSS, `opengraph-image` |
+| `src/components/portfolio/` | Sections (server components) + small client islands (app bar, dock, reveal-on-scroll, live vitals) |
+| `src/lib/portfolio/resume/` | Data layer: `getResume()` → typed `Resume`, normalisers, Notion snapshot + CV gap-fill fixtures |
+| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + teal accent `#0E7C86` / `#3CC6CF`) |
+| `src/app/(app)/` | Original boilerplate routes (home moved to `/home`, about, contact, login, register, dashboard) |
+| `src/app/api/v1/` | Original boilerplate API route handlers |
 
-## Explicitly out of scope
+Boilerplate docs: [`README-BOILERPLATE.md`](README-BOILERPLATE.md).
 
-Use the Express monorepo (`nextjs-nodejs-boilerplate`) when you need:
-
-- Stripe / subscriptions
-- Agenda / long-running workers
-- Handlebars email templates
-- Local filesystem pipelines / SSE
-- Passport middleware stack
-- Public API-key gated endpoints
-
-## Quick start
-
-1. Install dependencies (GitHub Packages token required for `@yasserzakywafaa/*`):
+## Develop
 
 ```bash
-export GITHUB_PACKAGES_TOKEN=...
+export GITHUB_PACKAGES_TOKEN=...   # read:packages, for @yasserzakywafaa/* packages
 yarn install
+yarn dev                           # http://localhost:1601
+# or: yarn build && yarn start -p 1601
 ```
 
-If you develop with a local checkout of `server-core` beside this repo, `package.json` may use `file:../server-core`.
+## Environment variables
 
-2. Copy env and fill keys:
+| Var | Needed for |
+| --- | --- |
+| `GITHUB_PACKAGES_TOKEN` | Installing `@yasserzakywafaa/client-core` and `server-core` from GitHub Packages (`.npmrc`) |
+| `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata, sitemap, JSON-LD (defaults to `http://localhost:1601`) |
+| `NOTION_TOKEN` | *Planned.* Live Notion source for `getResume()`; until then the page reads the snapshot in `src/lib/portfolio/resume/fixtures/` |
 
-```bash
-cp .env.example .env
-```
+Boilerplate routes (auth, dashboard, AI, email, n8n) use the variables in `.env.example`; the portfolio page does not need them.
 
-3. Run:
+## Content
 
-```bash
-yarn dev
-```
-
-Open [http://localhost:1601](http://localhost:1601) (see `package.json` port).
-
-### Minimal MVP env
-
-- `MONGODB_URI` (or `_DEV` / `_PROD`)
-- `OPENROUTER_API_KEY_DEV` / `_PROD`
-- `N8N_WEBHOOK_URL` (+ optional `N8N_WEBHOOK_SECRET`)
-
-### Full auth + dashboard env
-
-Also set `JWT_SECRET`, `GOOGLE_OAUTH_*`, `NEXT_PUBLIC_APP_URL`, and for email `GMAIL_SENDER`, `GMAIL_FORWARD_TO`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`.
-
-Google OAuth callback URL (Authorized redirect URI in Google Cloud Console):
-
-```text
-{NEXT_PUBLIC_APP_URL}/api/v1/auth/google/callback
-```
-
-## Auth model
-
-- Google: `GET /api/v1/auth/google` → callback sets `accessToken` / `refreshToken` cookies → redirects to `/dashboard`
-- Phone: accordion OTP on `/login` and `/register` (Twilio Verify, or DEV console OTP when Twilio is unset)
-- Middleware only checks cookie **presence** on `/dashboard/*` (Edge-safe; no Mongo)
-- Route Handlers use `requireUser` / `requireRole` for real authz
-- Browser dashboard calls use Axios + `setupAuthAxios` (401 → refresh → retry → logout)
-
-Passport is intentionally not used here. Keep Passport on the Express boilerplate.
-
-## Project structure (server)
-
-```text
-src/lib/server/          # server-only backend
-src/app/api/v1/          # HTTP API
-src/app/dashboard/       # App Router pages
-src/app/features/Dashboard/  # page modules + stores
-src/lib/application/shared/axiosConfig.ts
-docs/API.md
-```
-
-## Using AI
-
-```tsx
-import { generateChatCompletion } from "@/src/actions/ai";
-
-const result = await generateChatCompletion({
-  prompt: "Write a haiku about TypeScript.",
-});
-```
-
-Or authenticated HTTP:
-
-```http
-POST /api/v1/openai/create/data
-```
-
-## Docs
-
-See [docs/API.md](docs/API.md) for the full endpoint list.
+Content comes from the Notion page "Yasser Zaky - Resume" (Work Experiences, Projects, Languages databases, education, skills).
+`notion-snapshot.json` stores raw Notion values; `mapNotionSnapshot.ts` strips emoji prefixes and normalises them.
+`cv-supplement.json` fills gaps not yet in Notion (Swissli role, role highlights, working skills) — delete entries once Notion has them.

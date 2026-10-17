@@ -1,7 +1,7 @@
 {
-  "name": "@yasserzakywafaa/nextjs-api-boilerplate",
+  "name": "yasserzaky-portfolio",
   "version": "0.1.0",
-  "description": "Vercel-ready Next.js boilerplate with App Router APIs, MongoDB, Google OAuth, AI, Gmail contact, n8n, and a /dashboard.",
+  "description": "Personal portfolio of Yasser Zaky, Next.js App Router, content from Notion",
   "private": true,
   "author": "",
   "homepage": "/",
