@@ -17,34 +17,35 @@ import { formatPeriod } from "@/src/components/portfolio/format";
 import { getResume } from "@/src/lib/portfolio/resume/getResume";
 import { SITE } from "@/src/lib/portfolio/site";
 
-// ISR: re-read Notion at most once an hour (plus on-demand revalidateTag later).
+// ISR: re-read Notion at most once an hour (plus on-demand via POST /api/revalidate).
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: { absolute: SITE.title },
-  description: SITE.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "profile",
-    title: SITE.title,
-    description: SITE.description,
-    url: "/",
-    siteName: SITE.name,
-  },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
+export const generateMetadata = async (): Promise<Metadata> => {
+  const { profile } = await getResume();
+  const title = [profile.name, profile.headline].filter(Boolean).join(" · ");
+  const description = profile.summary || undefined;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { type: "profile", title, description, url: "/", siteName: profile.name },
+    twitter: { card: "summary_large_image", title, description },
+  };
 };
-
-const NAV = [
-  { id: "work", label: "Work" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
 
 const PortfolioPage = async () => {
   const resume = await getResume();
   const { profile } = resume;
+  const hasContact = Boolean(profile.email || profile.links.linkedin || profile.links.github || resume.resumes.length);
 
+  const nav = [
+    resume.work.length > 0 && { id: "work", label: "Work" },
+    resume.projects.length > 0 && { id: "projects", label: "Projects" },
+    resume.skills.length > 0 && { id: "skills", label: "Skills" },
+    hasContact && { id: "contact", label: "Contact" },
+  ].filter((x): x is { id: string; label: string } => Boolean(x));
+
+  const sameAs = [profile.links.linkedin, profile.links.github, profile.links.website].filter(Boolean);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -52,61 +53,67 @@ const PortfolioPage = async () => {
     mainEntity: {
       "@type": "Person",
       name: profile.name,
-      jobTitle: profile.headline,
-      email: `mailto:${profile.email}`,
-      address: { "@type": "PostalAddress", addressLocality: "Faro", addressCountry: "PT" },
+      ...(profile.headline && { jobTitle: profile.headline }),
+      ...(profile.email && { email: `mailto:${profile.email}` }),
+      ...(profile.location && { homeLocation: { "@type": "Place", name: profile.location } }),
       url: SITE.url,
-      image: new URL(profile.avatar?.src ?? "/avatar.webp", SITE.url).toString(),
-      sameAs: [profile.links.linkedin, profile.links.github],
+      ...(profile.avatar && { image: new URL(profile.avatar.src, SITE.url).toString() }),
+      ...(sameAs.length > 0 && { sameAs }),
       knowsAbout: resume.skills.flatMap((g) => g.items).slice(0, 20),
-      worksFor: resume.work.filter((w) => !w.period.end).map((w) => ({ "@type": "Organization", name: w.company })),
+      worksFor: resume.work
+        .filter((w) => w.period && !w.period.end)
+        .map((w) => ({ "@type": "Organization", name: w.company })),
     },
   };
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <PortfolioAppBar name={profile.name} navLinks={NAV} />
+      <PortfolioAppBar name={profile.name} navLinks={nav} />
 
       <Container component="main" id="main" maxWidth={false} sx={{ maxWidth: 720, pb: 16 }}>
-        <Hero profile={profile} />
+        <Hero profile={profile} resumes={resume.resumes} />
+        {profile.summary && <About summary={profile.summary} />}
+
+        {resume.work.length > 0 && (
+          <Section id="work" title="Work experience">
+            <Timeline
+              items={resume.work.map((w) => ({
+                id: w.id,
+                title: w.company,
+                subtitle: w.title,
+                period: w.period ? formatPeriod(w.period, "year") : "",
+                location: w.location,
+                url: w.url,
+                bullets: w.highlights,
+                tech: w.tech,
+                tag: w.period && w.period.end === null ? "Now" : undefined,
+              }))}
+            />
+          </Section>
+        )}
+
+        {resume.projects.length > 0 && <Projects projects={resume.projects} />}
+        {resume.skills.length > 0 && <Skills groups={resume.skills} />}
+
+        {resume.education.length > 0 && (
+          <Section id="education" title="Education">
+            <Timeline
+              items={resume.education.map((e, i) => ({
+                id: `edu-${i}`,
+                title: e.school || e.degree,
+                subtitle: e.school ? e.degree : "",
+                period: e.period ? formatPeriod(e.period, "year") : "",
+                location: e.location,
+                bullets: e.notes,
+              }))}
+            />
+          </Section>
+        )}
+
+        {resume.languages.length > 0 && <Languages languages={resume.languages} />}
         <BuildPanel meta={resume.meta} />
-        <About summary={profile.summary} />
-
-        <Section id="work" title="Work experience">
-          <Timeline
-            items={resume.work.map((w) => ({
-              id: w.id,
-              title: w.company,
-              subtitle: w.title,
-              period: formatPeriod(w.period, "year"),
-              location: w.location,
-              url: w.url,
-              bullets: w.highlights,
-              tech: w.tech,
-              tag: w.period.end === null ? "Now" : undefined,
-            }))}
-          />
-        </Section>
-
-        <Projects projects={resume.projects} />
-        <Skills groups={resume.skills} workingSkills={resume.workingSkills} />
-
-        <Section id="education" title="Education">
-          <Timeline
-            items={resume.education.map((e, i) => ({
-              id: `edu-${i}`,
-              title: e.school,
-              subtitle: e.degree,
-              period: formatPeriod(e.period, "year"),
-              location: e.location,
-              bullets: e.notes,
-            }))}
-          />
-        </Section>
-
-        <Languages languages={resume.languages} />
-        <Contact profile={profile} />
+        {hasContact && <Contact profile={profile} resumes={resume.resumes} />}
 
         <Box component="footer" sx={{ mt: 8, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
           <Typography sx={{ fontSize: "0.75rem", color: "text.secondary" }}>
@@ -116,7 +123,13 @@ const PortfolioPage = async () => {
         </Box>
       </Container>
 
-      <PortfolioDock github={profile.links.github} linkedin={profile.links.linkedin} email={profile.email} />
+      <PortfolioDock
+        github={profile.links.github}
+        linkedin={profile.links.linkedin}
+        email={profile.email}
+        resume={resume.resumes[0] ?? null}
+        sections={nav.filter((n) => n.id === "work" || n.id === "projects").map((n) => n.id)}
+      />
       <RevealOnScroll />
 
       <script

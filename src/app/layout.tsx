@@ -4,13 +4,9 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { geistFont } from "@/src/lib/utils/fonts";
 import { SITE } from "@/src/lib/portfolio/site";
 
+// Titles/descriptions come from Notion in the portfolio page's generateMetadata; no content here.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: SITE.title,
-    template: `%s | ${SITE.name}`,
-  },
-  description: SITE.description,
 };
 
 export const viewport: Viewport = {

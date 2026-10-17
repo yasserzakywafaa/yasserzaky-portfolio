@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { RESUME_CACHE_TAG } from "@/src/lib/portfolio/resume/getResume";
@@ -14,7 +14,9 @@ const safeEqual = (a: string, b: string) => {
 
 /**
  * On-demand refresh after a Notion edit: POST /api/revalidate?secret=REVALIDATE_SECRET
- * (or header `x-revalidate-secret`). Expires the "resume" data cache and the home page.
+ * (or header `x-revalidate-secret`). Marks the "resume" tag stale with stale-while-revalidate
+ * semantics ("max"): the next visit gets the current page and triggers a background re-read, and if
+ * Notion fails that re-read the last good page keeps being served (a hard expire would 500 instead).
  */
 export async function POST(request: NextRequest) {
   const expected = process.env.REVALIDATE_SECRET;
@@ -26,7 +28,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "invalid secret" }, { status: 401 });
   }
 
-  revalidateTag(RESUME_CACHE_TAG, { expire: 0 });
-  revalidatePath("/");
-  return NextResponse.json({ ok: true, revalidated: [RESUME_CACHE_TAG, "/"], at: new Date().toISOString() });
+  revalidateTag(RESUME_CACHE_TAG, "max");
+  return NextResponse.json({ ok: true, revalidated: [RESUME_CACHE_TAG], at: new Date().toISOString() });
 }
