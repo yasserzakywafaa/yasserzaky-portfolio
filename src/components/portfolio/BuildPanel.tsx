@@ -29,13 +29,16 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
         bgcolor: "background.paper",
         fontFamily: monoFamily,
         fontSize: "0.78rem",
-                "& b": { color: "primary.main", fontWeight: 600 },
+        "& b": { color: "primary.main", fontWeight: 600 },
       }}
     >
       <Row k="rendering">
         Server Components · static + <b>ISR {SITE.revalidateSeconds / 3600}h</b>
       </Row>
-      <Row k="content">Notion → getResume() → typed Resume</Row>
+      <Row k="content source">
+        <b>Notion (live)</b> → getResume() → typed Resume
+      </Row>
+      <Row k="content as of">{formatLisbon(meta.fetchedAt)}</Row>
       <Row k="last revalidated">
         <RelativeTime iso={meta.renderedAt} />
         {formatLisbon(meta.renderedAt)}

@@ -10,7 +10,9 @@
     "dev": "next dev --turbopack --port 1601",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
@@ -20,6 +22,7 @@
     "@mui/material-nextjs": "9.1.1",
     "@mui/styles": "^6.4.8",
     "@mui/x-data-grid": "^8.29.2",
+    "@notionhq/client": "^5.27.1",
     "@yasserzakywafaa/client-core": "0.4.1",
     "@yasserzakywafaa/server-core": "0.3.1",
     "axios": "^1.18.1",
@@ -52,6 +55,7 @@
     "eslint": "latest",
     "eslint-config-next": "^16.2.10",
     "sass": "^1.101.0",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "^3.2.4"
   }
 }
