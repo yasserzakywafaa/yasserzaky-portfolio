@@ -9,8 +9,16 @@ import { useEffect } from "react";
 const RevealOnScroll = () => {
   useEffect(() => {
     const root = document.documentElement;
+    const all = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    // Anything already on screen at hydration stays visible (no hide-then-fade): it was painted
+    // server-side, and re-hiding it would push LCP back to after hydration + the transition.
+    const fold = window.innerHeight;
+    const els = all.filter((el) => {
+      const onScreen = el.getBoundingClientRect().top < fold;
+      if (onScreen) el.dataset.revealed = "true";
+      return !onScreen;
+    });
     root.dataset.reveal = "ready";
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       els.forEach((el) => (el.dataset.revealed = "true"));
       return;

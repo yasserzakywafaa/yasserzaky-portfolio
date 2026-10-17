@@ -40,7 +40,7 @@ export const GET = async (_req: Request, { params }: { params: Promise<{ id: str
     try {
       const out = await sharp(bytes, { density: 384 })
         .resize({ width: BOX, height: BOX, fit: "inside", withoutEnlargement: !type.includes("svg") })
-        .webp({ quality: 90 })
+        .webp({ quality: 80, effort: 6 })
         .toBuffer();
       return image(new Uint8Array(out), "image/webp");
     } catch {

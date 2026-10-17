@@ -1,7 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 
+/**
+ * This repo started from nextjs-api-boilerplate, whose demo pages and APIs (auth, dashboard,
+ * OpenAI, email, n8n) still compile but are not part of the portfolio. They answer 404 with the
+ * portfolio's not-found page unless ENABLE_BOILERPLATE_ROUTES=1. The matcher keeps this proxy off
+ * every portfolio request (Vercel Hobby request budget).
+ */
+const boilerplateEnabled = process.env.ENABLE_BOILERPLATE_ROUTES === "1";
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (!boilerplateEnabled) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Not found" }, { status: 404, headers: { "x-robots-tag": "noindex" } });
+    }
+    // Rewrite to a path that matches no route so Next renders app/not-found.tsx with a 404 status.
+    return NextResponse.rewrite(new URL("/_not-found-boilerplate", request.url));
+  }
 
   if (!pathname.startsWith("/dashboard")) {
     return NextResponse.next();
@@ -18,5 +34,15 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/home",
+    "/login",
+    "/register",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms-and-conditions",
+    "/api/v1/:path*",
+  ],
 };
