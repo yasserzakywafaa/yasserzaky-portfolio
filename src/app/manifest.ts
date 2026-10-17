@@ -1,32 +1,25 @@
-import { MetadataRoute } from "next";
-import { black } from "../lib/application/shared/themes";
+import type { MetadataRoute } from "next";
 
-const manifest = async (): Promise<MetadataRoute.Manifest> => {
+import { SITE } from "@/src/lib/portfolio/site";
+
+// Site chrome only (resume content stays in Notion). Icons match app/icon.svg + apple-icon.png.
+const manifest = (): MetadataRoute.Manifest => {
+  const host = new URL(SITE.url).host;
   return {
-    dir: "ltr",
+    name: host,
+    short_name: "YZ",
     start_url: "/",
-    name: "Next.js API Boilerplate",
-    short_name: "Next Boilerplate",
-    description:
-      "A neutral Next.js starter with MUI, server actions, and OpenRouter-powered AI requests.",
-
-    display: "standalone",
-    orientation: "portrait",
-    lang: "en",
-    display_override: ["fullscreen"],
-
-    theme_color: black,
-    background_color: black,
-    icons: [
-      {
-        src: "/icons/favicon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-      },
-    ],
-    shortcuts: [],
-    related_applications: [],
     scope: "/",
+    display: "browser",
+    lang: "en",
+    dir: "ltr",
+    theme_color: SITE.themeColor.dark,
+    background_color: SITE.themeColor.dark,
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
   };
 };
 

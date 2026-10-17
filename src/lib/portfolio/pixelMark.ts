@@ -1,0 +1,2 @@
+/** The pixel "YZ" mark, identical to app/icon.svg (generated on a 16-cell grid). Inlined so the OG image never reads files at runtime. */
+export const PIXEL_MARK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="#FDB94D"/><path fill="#171717" d="M2 4h1v1h-1zM6 4h1v1h-1zM9 4h5v1h-5zM2 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM12 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM4 10h1v1h-1zM9 10h5v1h-5z"/></svg>';
