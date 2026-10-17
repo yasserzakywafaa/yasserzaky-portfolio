@@ -65,18 +65,23 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     expect(r.profile.contactNote).toBeNull();
     expect(r.profile.links.github).toBeNull();
 
-    expect(r.work.length).toBe(7);
-    expect(r.work[0]).toMatchObject({ company: "Shiji Portugal", period: { end: null } });
-    expect(r.work.some((w) => /swiss/i.test(w.company))).toBe(false);
+    expect(r.work.length).toBe(8);
+    expect(r.work.map((w) => w.company).slice(0, 2)).toEqual(["Swiss Lab of Intelligence (Swissli)", "Shiji Portugal"]);
+    expect(r.work[0]).toMatchObject({ title: "Technical Co-Founder / Tech Lead", location: "Luzern, Switzerland · Remote", period: { start: "2023-06-01", end: null } });
+    expect(r.work[1]).toMatchObject({ period: { start: "2020-06-01", end: null } });
+    // every job has its CV bullets in the Notion row body
+    expect(r.work.every((w) => w.highlights.length >= 2)).toBe(true);
+    expect(r.work[1]!.highlights[0]).toMatch(/^Built and maintained micro-frontend modules/);
     expect(r.projects.length).toBe(21);
-    expect(r.projects.every((p) => p.featured)).toBe(true); // no Featured checkbox in Notion
+    // Featured checkbox: only TalePod -> card; the rest -> "Earlier client work"
+    expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
     expect(r.education.map((e) => e.school)).toEqual(["Limkokwing University of Creative Technology", "British Council"]);
     expect(r.education[0]).toMatchObject({ location: "Cyberjaya, Malaysia", period: { start: "2013-02-01", end: "2016-12-01" } });
     expect(r.skills.length).toBeGreaterThan(3);
     expect([...r.languages].sort((a, b) => a.name.localeCompare(b.name))).toEqual([
-      { name: "Arabic", level: 5, label: "" },
-      { name: "English", level: 5, label: "" },
-      { name: "Portuguese", level: 2, label: "" },
+      { name: "Arabic", level: 5, label: "Native" },
+      { name: "English", level: 5, label: "Native" },
+      { name: "Portuguese", level: 2, label: "Basic" },
     ]);
     expect(r.resumes).toEqual([{ href: "/resume", label: "My Resume", fileName: expect.stringMatching(/\.pdf$/) }]);
 
@@ -127,7 +132,7 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     expect(r.profile.focus).toEqual(["Next.js", "Design Systems"]);
     expect(r.profile.contactNote).toBe("Email me.");
     expect(r.profile.links.github).toBe("https://github.com/someone");
-    expect(r.work[0]!.highlights).toEqual(["Built micro-frontends."]);
+    expect(r.work.find((w) => w.company === "Shiji Portugal")!.highlights).toEqual(["Built micro-frontends."]);
     expect(r.projects[0]).toMatchObject({ name: "TalePod", featured: true });
     expect(r.projects.filter((p) => p.featured).length).toBe(1);
     expect(r.languages[0]!.label).toBe("Native");
@@ -144,7 +149,7 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     expect(r.profile.email).toBeNull();
     expect(r.languages).toEqual([]);
     expect(r.education).toEqual([]);
-    expect(r.work.length).toBe(7);
+    expect(r.work.length).toBe(8);
   });
 
   it("throws when the page has no title (wrong page / no access)", async () => {

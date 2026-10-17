@@ -337,7 +337,7 @@
      "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
     },
     "created_time": "2024-08-28T09:32:00.000Z",
-    "last_edited_time": "2026-06-04T19:45:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -416,7 +416,7 @@
      "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
     },
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-06-11T13:07:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2254,7 +2254,7 @@
      "block_id": "dc4e27cb-324d-4ec1-bbba-9be975e529cb"
     },
     "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2026-06-14T13:50:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2397,7 +2397,7 @@
   "in_trash": false,
   "is_locked": false,
   "created_time": "2024-08-28T09:32:20.052+00:00",
-  "last_edited_time": "2026-06-04T19:45:30.536+00:00",
+  "last_edited_time": "2026-10-17T18:02:47.415+00:00",
   "data_sources": [
    {
     "id": "a6d753fe-b7c0-45eb-846f-412dbe8e73f4",
@@ -2442,7 +2442,7 @@
   "in_trash": false,
   "is_locked": true,
   "created_time": "2024-08-28T10:06:29.985+00:00",
-  "last_edited_time": "2026-06-11T13:07:13.906+00:00",
+  "last_edited_time": "2026-10-17T18:03:03.136+00:00",
   "data_sources": [
    {
     "id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
@@ -2487,7 +2487,7 @@
   "in_trash": false,
   "is_locked": false,
   "created_time": "2024-08-26T19:26:43.845+00:00",
-  "last_edited_time": "2026-06-14T13:50:57.217+00:00",
+  "last_edited_time": "2026-10-17T18:03:04.902+00:00",
   "data_sources": [
    {
     "id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
@@ -2507,7 +2507,7 @@
     "object": "page",
     "id": "2e26ea0d-37f2-4103-9308-036f736ca759",
     "created_time": "2024-08-28T09:32:00.000Z",
-    "last_edited_time": "2026-06-14T14:38:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2644,7 +2644,7 @@
     "object": "page",
     "id": "b41f5991-c224-4f30-98de-453cb2cb3c77",
     "created_time": "2024-08-28T09:45:00.000Z",
-    "last_edited_time": "2026-06-14T14:38:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2781,7 +2781,7 @@
     "object": "page",
     "id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381",
     "created_time": "2024-08-28T09:51:00.000Z",
-    "last_edited_time": "2026-06-14T14:38:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2918,7 +2918,7 @@
     "object": "page",
     "id": "a915c9c4-72da-4621-9115-08e8335de725",
     "created_time": "2024-08-28T09:53:00.000Z",
-    "last_edited_time": "2026-06-04T19:45:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3055,7 +3055,7 @@
     "object": "page",
     "id": "00892e62-79d7-41e5-9216-5f6506b06d71",
     "created_time": "2024-08-28T09:56:00.000Z",
-    "last_edited_time": "2026-06-04T19:45:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3182,7 +3182,7 @@
     "object": "page",
     "id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523",
     "created_time": "2024-08-28T09:58:00.000Z",
-    "last_edited_time": "2026-06-14T14:38:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3314,7 +3314,7 @@
     "object": "page",
     "id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472",
     "created_time": "2024-08-28T10:01:00.000Z",
-    "last_edited_time": "2026-06-04T19:45:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3441,6 +3441,137 @@
     "url": "https://app.notion.com/p/Malaysian-Global-Innovation-Center-b53e5d84d8bf4e9ca97f2932b3b5e472",
     "public_url": "https://yasserzakywafaa.notion.site/Malaysian-Global-Innovation-Center-b53e5d84d8bf4e9ca97f2932b3b5e472",
     "archived": false
+   },
+   {
+    "object": "page",
+    "id": "3fc6f5d1-e145-81b3-9ec0-c86511b68e90",
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": null,
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "a6d753fe-b7c0-45eb-846f-412dbe8e73f4",
+     "database_id": "13d4a481-0e28-444a-b33d-2ca40c4d997d"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Start Date": {
+      "id": "%3Ag%5B%3E",
+      "type": "date",
+      "date": {
+       "start": "2023-06-01",
+       "end": null,
+       "time_zone": null
+      }
+     },
+     "Location": {
+      "id": "L%3C%5BD",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "e582dba3-779f-44af-9e1a-18e742fd7cee",
+        "name": "📍Luzern - Switzerland",
+        "color": "purple"
+       },
+       {
+        "id": "54567dd1-f0d4-4e53-9c38-1c73115cd2e1",
+        "name": "📍 Remote",
+        "color": "default"
+       }
+      ]
+     },
+     "Multi-select": {
+      "id": "tZsI",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "g:Qg",
+        "name": "React",
+        "color": "purple"
+       },
+       {
+        "id": "m?ae",
+        "name": "Typescript",
+        "color": "brown"
+       },
+       {
+        "id": "cf1a361c-85e5-4ece-98c0-5a519f00284a",
+        "name": "NextJS",
+        "color": "gray"
+       },
+       {
+        "id": "836d41ec-93e8-4cac-9ce8-84235443f676",
+        "name": "MUI",
+        "color": "blue"
+       }
+      ]
+     },
+     "URL": {
+      "id": "uef%3B",
+      "type": "url",
+      "url": null
+     },
+     "Job Title": {
+      "id": "yP%7BA",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧑🏻‍💻 Technical Co-Founder / Tech Lead",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧑🏻‍💻 Technical Co-Founder / Tech Lead",
+        "href": null
+       }
+      ]
+     },
+     "Name": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧳 Swiss Lab of Intelligence (Swissli)",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧳 Swiss Lab of Intelligence (Swissli)",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Swiss-Lab-of-Intelligence-Swissli-3fc6f5d1e14581b39ec0c86511b68e90",
+    "public_url": "https://yasserzakywafaa.notion.site/Swiss-Lab-of-Intelligence-Swissli-3fc6f5d1e14581b39ec0c86511b68e90",
+    "archived": false
    }
   ],
   "next_cursor": null,
@@ -3455,7 +3586,7 @@
     "object": "page",
     "id": "2b7cd54e-c0f7-4e8e-ac9c-46d6189706c8",
     "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2024-08-27T20:10:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3475,6 +3606,15 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
+       "name": "Native",
+       "color": "green"
+      }
+     },
      "Level": {
       "id": "fyEG",
       "type": "select",
@@ -3516,7 +3656,7 @@
     "object": "page",
     "id": "b1694888-1be1-4986-b449-9a610a548322",
     "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2024-08-27T20:09:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3536,6 +3676,15 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "bddb4d3e-f6a5-4caf-835a-3fe6eebd7c4f",
+       "name": "Basic",
+       "color": "yellow"
+      }
+     },
      "Level": {
       "id": "fyEG",
       "type": "select",
@@ -3577,7 +3726,7 @@
     "object": "page",
     "id": "7226b881-a26a-48a9-9180-b113159e95ae",
     "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2024-08-27T20:09:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3597,6 +3746,15 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
+       "name": "Native",
+       "color": "green"
+      }
+     },
      "Level": {
       "id": "fyEG",
       "type": "select",
@@ -3695,6 +3853,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -3846,6 +4009,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -3991,6 +4159,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -4130,6 +4303,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -4271,6 +4449,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -4410,6 +4593,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -4551,6 +4739,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -4691,6 +4884,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -4825,6 +5023,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -4961,6 +5164,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -5096,6 +5304,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -5230,6 +5443,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -5371,6 +5589,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -5511,6 +5734,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -5597,7 +5825,7 @@
     "object": "page",
     "id": "1876f5d1-e145-80e3-923f-ed5413eefa5b",
     "created_time": "2025-01-26T08:17:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5645,6 +5873,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": true
      },
      "Multi-select": {
       "id": "tZsI",
@@ -5796,6 +6029,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -5945,6 +6183,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -6106,6 +6349,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -6256,6 +6504,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -6395,6 +6648,11 @@
         "href": null
        }
       ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
      },
      "Multi-select": {
       "id": "tZsI",
@@ -6536,6 +6794,11 @@
        }
       ]
      },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
      "Multi-select": {
       "id": "tZsI",
       "type": "multi_select",
@@ -6631,15 +6894,184 @@
  },
  "blocks.children.list {\"block_id\":\"2e26ea0d-37f2-4103-9308-036f736ca759\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"e0c8a54f-318e-4fea-8aad-c0f164f8c381\",\"page_size\":100}": {
-  "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "953547b6-f4ae-4b58-9c16-a4bcc200c7be",
+    "parent": {
+     "type": "page_id",
+     "page_id": "2e26ea0d-37f2-4103-9308-036f736ca759"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built and maintained micro-frontend modules for enterprise hospitality platforms using React and TypeScript.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built and maintained micro-frontend modules for enterprise hospitality platforms using React and TypeScript.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "15c03bc8-f74c-4cc6-a1ea-18c7b35e027b",
+    "parent": {
+     "type": "page_id",
+     "page_id": "2e26ea0d-37f2-4103-9308-036f736ca759"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Maintained internal NPM packages and reusable design-system components across multiple product teams.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Maintained internal NPM packages and reusable design-system components across multiple product teams.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "52b32477-2e9a-4b3c-8000-2f3b397a6ce3",
+    "parent": {
+     "type": "page_id",
+     "page_id": "2e26ea0d-37f2-4103-9308-036f736ca759"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Led code reviews focused on scalability, maintainability, SOLID principles, and production reliability.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Led code reviews focused on scalability, maintainability, SOLID principles, and production reliability.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "b10be7e9-4ee2-44ee-a8be-1ad22b4ed103",
+    "parent": {
+     "type": "page_id",
+     "page_id": "2e26ea0d-37f2-4103-9308-036f736ca759"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Collaborated with product, QA, and backend teams to deliver complex hospitality workflows.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Collaborated with product, QA, and backend teams to deliver complex hospitality workflows.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
@@ -6647,7 +7079,281 @@
  },
  "blocks.children.list {\"block_id\":\"b41f5991-c224-4f30-98de-453cb2cb3c77\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "28e3bb9e-4ced-4eae-a9aa-8ba3fb6ef049",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "69b8e967-4702-4015-a450-2e399f3c4caf",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"e0c8a54f-318e-4fea-8aad-c0f164f8c381\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "763971c7-3866-4158-b901-84e51073abd6",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Refactored legacy web interfaces using SASS",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Refactored legacy web interfaces using SASS",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "a30df46d-28b6-4e43-b969-2ae807f480d6",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Optimised asset delivery",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Optimised asset delivery",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "423b04c3-e61d-4466-82d6-c72687d5010f",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "933e2f33-32b5-4bea-bd47-84fcb4895c58",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Improved dashboard load performance by 35% through asset optimisation.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Improved dashboard load performance by 35% through asset optimisation.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
@@ -6655,7 +7361,184 @@
  },
  "blocks.children.list {\"block_id\":\"a915c9c4-72da-4621-9115-08e8335de725\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "620488e3-de24-4351-8da0-23fe74d8cfad",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Created and maintained corporate web portals and internal business tools.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Created and maintained corporate web portals and internal business tools.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "9d2cab9c-ddea-4b6e-8829-564e1bef62fb",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built an internal company chat application using .NET/C# and web technologies.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built an internal company chat application using .NET/C# and web technologies.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "aa9ee49c-d5d5-4c65-a4ea-8c620d5a02a2",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Developed REST API endpoints for an ERP product delivered to company clients.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Developed REST API endpoints for an ERP product delivered to company clients.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "af9ab199-282a-4279-aa41-dbddc6b51c5f",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
@@ -6663,7 +7546,96 @@
  },
  "blocks.children.list {\"block_id\":\"b53e5d84-d8bf-4e9c-a97f-2932b3b5e472\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "685b63a1-249c-486d-b54d-16a63ebcf046",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Maintained and updated web assets.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Maintained and updated web assets.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "e43e242a-4307-426e-8b90-736799482173",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
@@ -6671,7 +7643,96 @@
  },
  "blocks.children.list {\"block_id\":\"00892e62-79d7-41e5-9216-5f6506b06d71\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "758c111b-7bda-4f88-8714-7e58a6ab7ef4",
+    "parent": {
+     "type": "page_id",
+     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built responsive web layouts.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built responsive web layouts.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "45f7c4b9-83c7-4037-9445-e67c3227b7d1",
+    "parent": {
+     "type": "page_id",
+     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
@@ -6679,7 +7740,381 @@
  },
  "blocks.children.list {\"block_id\":\"c5b5687a-a7c2-4e76-9a70-abd5f2b5f523\",\"page_size\":100}": {
   "object": "list",
-  "results": [],
+  "results": [
+   {
+    "object": "block",
+    "id": "f678d476-fe47-4254-9a8a-075bc3bbe4e5",
+    "parent": {
+     "type": "page_id",
+     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Maintained and updated web assets.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Maintained and updated web assets.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "98e753d5-3ced-4cb2-bf03-1a1f8cb045ee",
+    "parent": {
+     "type": "page_id",
+     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"3fc6f5d1-e145-81b3-9ec0-c86511b68e90\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "243b8557-5dbe-49b1-ac2e-9eca675afe37",
+    "parent": {
+     "type": "page_id",
+     "page_id": "3fc6f5d1-e145-81b3-9ec0-c86511b68e90"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built AI-powered web applications; ",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built AI-powered web applications; ",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "talepod.com",
+        "link": {
+         "url": "http://talepod.com/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "talepod.com",
+       "href": "http://talepod.com/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": ", ",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": ", ",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "blogz.ai",
+        "link": {
+         "url": "http://blogz.ai/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "blogz.ai",
+       "href": "http://blogz.ai/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": ", ",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": ", ",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "aodit.ai",
+        "link": {
+         "url": "http://aodit.ai/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "aodit.ai",
+       "href": "http://aodit.ai/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": ", ",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": ", ",
+       "href": null
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": "pi-training.info",
+        "link": {
+         "url": "http://pi-training.info/"
+        }
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "pi-training.info",
+       "href": "http://pi-training.info/"
+      },
+      {
+       "type": "text",
+       "text": {
+        "content": ".",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": ".",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "51d87dbf-9f62-43a7-b6af-93ec0ff4168b",
+    "parent": {
+     "type": "page_id",
+     "page_id": "3fc6f5d1-e145-81b3-9ec0-c86511b68e90"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Architected DevOps, AI workflow automation, UI/UX, SEO, Planning, Market Research.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Architected DevOps, AI workflow automation, UI/UX, SEO, Planning, Market Research.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "321677d6-7f23-4d0e-b481-ccc8e936b099",
+    "parent": {
+     "type": "page_id",
+     "page_id": "3fc6f5d1-e145-81b3-9ec0-c86511b68e90"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Led architecture and operations for AI-powered SaaS products using React, TypeScript, Next.js, MUI, and API-driven workflows.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Led architecture and operations for AI-powered SaaS products using React, TypeScript, Next.js, MUI, and API-driven workflows.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
   "next_cursor": null,
   "has_more": false,
   "type": "block",
