@@ -23,12 +23,30 @@ const cardSx = {
 
 const stretched = { "&::after": { content: '""', position: "absolute", inset: 0, borderRadius: "14px" } } as const;
 
+/**
+ * Screen-reader-only text. Sizes must be explicit px strings: in MUI `sx`, numeric
+ * width/height <= 1 mean a fraction of the parent (width: 1 === "100%"), which made each
+ * hidden span as wide as the card and pushed the page into horizontal scroll on mobile.
+ */
+const srOnly = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  padding: 0,
+  margin: "-1px",
+  border: 0,
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+} as const;
+
 const Title = ({ p, size }: { p: ProjectItem; size: string }) => (
   <Typography component="h3" sx={{ fontWeight: 600, fontSize: size, lineHeight: 1.3, minWidth: 0 }}>
     {p.url ? (
       <Link href={p.url} target="_blank" rel="noopener noreferrer" underline="none" color="text.primary" sx={stretched}>
         {p.name}
-        <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+        <Box component="span" sx={srOnly}>
           {" "}
           (opens in a new tab)
         </Box>
