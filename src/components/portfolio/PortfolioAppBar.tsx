@@ -3,7 +3,6 @@
 import { AppBar, Box, Container, Toolbar, Typography } from "@mui/material";
 import { scrollToTop } from "@yasserzakywafaa/client-core/web";
 
-import Logo, { LogoComponentEnum } from "@/src/components/Logo";
 import ToggleColorMode from "@/src/components/ToggleColorMode";
 import { usePortfolioColorMode } from "./usePortfolioColorMode";
 
@@ -14,7 +13,7 @@ export interface PortfolioAppBarProps {
 
 /**
  * Adapted from the boilerplate's ApplicationBar (sticky, blurred, hairline border, dense
- * Toolbar, Logo + text nav on the left, ToggleColorMode on the right). Auth/settings menus
+ * Toolbar, name + text nav on the left (no logo mark), ToggleColorMode on the right). Auth/settings menus
  * are dropped; theme comes from MUI CSS variables instead of the auth store.
  */
 const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
@@ -57,7 +56,6 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: 1.25,
                 background: "none",
                 border: 0,
                 p: 0,
@@ -65,7 +63,6 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
                 cursor: "pointer",
               }}
             >
-              <Logo component={LogoComponentEnum.IMAGE} style={{ width: "18px" }} onClick={() => {}} />
               <Typography component="span" sx={{ fontWeight: 600, fontSize: "0.9375rem", letterSpacing: "-0.01em" }}>
                 {name}
               </Typography>

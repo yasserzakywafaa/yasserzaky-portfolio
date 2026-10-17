@@ -5,23 +5,23 @@ import LogoTile from "./LogoTile";
 import Section from "./Section";
 import TechChips from "./TechChips";
 import { hostOf } from "./format";
+import { pixel, pixelHover } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 /** Card chrome shared by both sizes: one stretched link makes the whole card clickable. */
 const cardSx = {
   position: "relative",
   display: "flex",
   border: "1px solid",
-  borderColor: "divider",
-  borderRadius: "14px",
+  borderColor: pixel.line,
+  borderRadius: 0,
   bgcolor: "background.paper",
-  transition: "border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease",
-  "&:hover": { borderColor: "primary.main", transform: "translateY(-2px)", boxShadow: "0 6px 24px rgba(0,0,0,.06)" },
-  "&:has(a:focus-visible)": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: "2px" },
+  boxShadow: pixel.shadow,
+  ...pixelHover,
+  "&:has(a:focus-visible)": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: "4px" },
   "& a:focus-visible": { outline: "none" },
-  "@media (prefers-reduced-motion: reduce)": { "&:hover": { transform: "none" } },
 } as const;
 
-const stretched = { "&::after": { content: '""', position: "absolute", inset: 0, borderRadius: "14px" } } as const;
+const stretched = { "&::after": { content: '""', position: "absolute", inset: 0 } } as const;
 
 /**
  * Screen-reader-only text. Sizes must be explicit px strings: in MUI `sx`, numeric

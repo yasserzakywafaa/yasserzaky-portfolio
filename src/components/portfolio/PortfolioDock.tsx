@@ -11,6 +11,8 @@ import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import { scrollToSection, scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useEffect, useState } from "react";
 
+import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
+
 export interface PortfolioDockProps {
   github: string | null;
   linkedin: string | null;
@@ -30,10 +32,10 @@ const SECTIONS = [
 const itemSx = {
   width: { xs: 36, sm: 40 },
   height: { xs: 36, sm: 40 },
-  borderRadius: "12px",
+  borderRadius: 0,
   color: "text.secondary",
-  transition: "transform 160ms cubic-bezier(.2,.7,.2,1), color 120ms ease, background-color 120ms ease",
-  "&:hover": { color: "text.primary", transform: "translateY(-2px) scale(1.08)" },
+  transition: "transform 120ms steps(2, end), color 120ms ease, background-color 120ms ease",
+  "&:hover": { color: "text.primary", transform: "translate(-1px, -1px)" },
   "@media (prefers-reduced-motion: reduce)": { "&:hover": { transform: "none" } },
 } as const;
 
@@ -80,12 +82,12 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
         gap: 0.5,
         p: 0.75,
         border: "1px solid",
-        borderColor: "divider",
-        borderRadius: "18px",
+        borderColor: pixel.line,
+        borderRadius: 0,
         backgroundColor: "color-mix(in srgb, var(--mui-palette-background-default) 80%, transparent)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        boxShadow: "0 8px 30px rgba(0,0,0,.12)",
+        boxShadow: pixel.shadow,
       }}
     >
       {items.map(({ id, label, Icon }) => (
@@ -97,8 +99,10 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
             sx={{
               ...itemSx,
               ...(active === id && {
-                color: "primary.main",
-                backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.12)",
+                color: pixel.onFill,
+                backgroundColor: pixel.fill,
+                boxShadow: pixel.shadowSm,
+                "&:hover": { ...itemSx["&:hover"], color: pixel.onFill, backgroundColor: pixel.fill },
               }),
             }}
           >

@@ -38,26 +38,26 @@ const Illustration = () => (
     <style>{css}</style>
     {/* browser window */}
     <g className="mt-float">
-      <rect x="24" y="60" width="210" height="150" rx="14" fill="var(--mui-palette-background-paper)" stroke="var(--mui-palette-divider)" strokeWidth="2" />
+      <rect x="24" y="60" width="210" height="150" fill="var(--mui-palette-background-paper)" stroke="var(--mui-palette-divider)" strokeWidth="2" />
       <path d="M24 86h210" stroke="var(--mui-palette-divider)" strokeWidth="2" />
       {[42, 56, 70].map((x) => (
         <circle key={x} cx={x} cy="73" r="4" fill="var(--mui-palette-divider)" />
       ))}
       {/* page skeleton */}
-      <rect x="44" y="104" width="96" height="10" rx="5" fill="currentColor" opacity=".85" />
-      <rect x="44" y="122" width="150" height="6" rx="3" fill="currentColor" opacity=".18" />
-      <rect x="44" y="134" width="128" height="6" rx="3" fill="currentColor" opacity=".18" />
+      <rect x="44" y="104" width="96" height="10" fill="currentColor" opacity=".85" />
+      <rect x="44" y="122" width="150" height="6" fill="currentColor" opacity=".18" />
+      <rect x="44" y="134" width="128" height="6" fill="currentColor" opacity=".18" />
       {/* stacked blocks */}
-      <rect x="44" y="160" width="40" height="30" rx="6" fill="var(--mui-palette-primary-main)" />
-      <rect x="90" y="160" width="40" height="30" rx="6" fill="var(--mui-palette-primary-main)" opacity=".55" />
-      <rect x="136" y="160" width="40" height="30" rx="6" fill="none" stroke="var(--mui-palette-primary-main)" strokeWidth="2" strokeDasharray="5 4" />
+      <rect x="44" y="160" width="40" height="30" fill="var(--mui-palette-primary-main)" />
+      <rect x="90" y="160" width="40" height="30" fill="var(--mui-palette-primary-main)" opacity=".55" />
+      <rect x="136" y="160" width="40" height="30" fill="none" stroke="var(--mui-palette-primary-main)" strokeWidth="2" strokeDasharray="5 4" />
     </g>
     {/* crane */}
     <path d="M300 214V30M300 30H150M300 30l-34 34M300 62h-30" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" opacity=".75" />
-    <rect x="286" y="206" width="28" height="10" rx="3" fill="currentColor" opacity=".75" />
+    <rect x="286" y="206" width="28" height="10" fill="currentColor" opacity=".75" />
     <g className="mt-swing">
       <path d="M196 30v50" stroke="currentColor" strokeWidth="1.5" opacity=".6" />
-      <rect x="176" y="80" width="40" height="30" rx="6" fill="var(--mui-palette-primary-main)" />
+      <rect x="176" y="80" width="40" height="30" fill="var(--mui-palette-primary-main)" />
       <path d="M186 95h20" stroke="var(--mui-palette-primary-contrastText)" strokeWidth="2.5" strokeLinecap="round" />
     </g>
     {/* gears */}
@@ -105,7 +105,7 @@ const Maintenance = ({ email, onRetry }: MaintenanceProps) => (
         )}
       </Typography>
       {onRetry && (
-        <Button variant="outlined" onClick={onRetry} sx={{ mt: 1, borderRadius: 999 }}>
+        <Button variant="contained" disableElevation onClick={onRetry} sx={{ mt: 1 }}>
           Try again
         </Button>
       )}

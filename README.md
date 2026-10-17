@@ -13,7 +13,7 @@ self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitem
 | `src/app/(portfolio)/` | Portfolio route group: `/` page, layout (theme script + provider), CSS, `opengraph-image` |
 | `src/components/portfolio/` | Sections (server components) + small client islands (app bar, dock, reveal-on-scroll, live vitals) |
 | `src/lib/portfolio/resume/` | Data layer: Notion reader → zod → `mapResume()` → typed `Resume` (`getResume()`), plus Notion file proxies |
-| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + teal accent `#0E7C86` / `#3CC6CF`) |
+| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + CV yellow accent `#FDB94D` / ink `#975D02`, pixel-art 0-radius + hard shadows) |
 | `src/app/(app)/` | Original boilerplate routes (home moved to `/home`, about, contact, login, register, dashboard) |
 | `src/app/api/v1/` | Original boilerplate API route handlers |
 

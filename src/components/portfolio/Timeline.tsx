@@ -3,6 +3,7 @@ import { Box, Link, Typography } from "@mui/material";
 import LogoTile from "./LogoTile";
 import TechChips from "./TechChips";
 import { hostOf, initials } from "./format";
+import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 export interface TimelineEntry {
   id: string;
@@ -62,9 +63,10 @@ const Timeline = ({
                   flex: "none",
                   width: 40,
                   height: 40,
-                  borderRadius: "50%",
+                  borderRadius: 0,
                   border: "1px solid",
-                  borderColor: "divider",
+                  borderColor: pixel.line,
+                  boxShadow: pixel.shadowSm,
                   bgcolor: "background.paper",
                   display: "grid",
                   placeItems: "center",
@@ -96,10 +98,12 @@ const Timeline = ({
                       fontWeight: 600,
                       px: 0.75,
                       py: 0.25,
-                      borderRadius: "4px",
-                      color: "primary.main",
-                      bgcolor:
-                        "rgba(var(--mui-palette-primary-mainChannel) / 0.1)",
+                      borderRadius: 0,
+                      color: pixel.onFill,
+                      bgcolor: pixel.fill,
+                      border: "1px solid",
+                      borderColor: pixel.line,
+                      boxShadow: pixel.shadowSm,
                     }}
                   >
                     {it.tag}
@@ -160,7 +164,7 @@ const Timeline = ({
                   "& > summary": {
                     listStyle: "none",
                     cursor: "pointer",
-                    borderRadius: "8px",
+                    borderRadius: 0,
                   },
                   "& > summary::-webkit-details-marker": { display: "none" },
                   "& > summary:hover h3": { color: "primary.main" },

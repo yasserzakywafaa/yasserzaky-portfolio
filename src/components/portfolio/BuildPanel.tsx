@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 
 import type { ResumeMeta } from "@/src/lib/portfolio/resume/types";
 import { SITE } from "@/src/lib/portfolio/site";
-import { monoFamily } from "@/src/lib/portfolio/theme/portfolioTheme";
+import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { formatLisbon } from "./format";
 import LiveVitals from "./LiveVitals";
 import RelativeTime from "./RelativeTime";
@@ -24,8 +24,9 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
         m: 0,
         p: 2,
         border: "1px solid",
-        borderColor: "divider",
-        borderRadius: "12px",
+        borderColor: pixel.line,
+        borderRadius: 0,
+        boxShadow: pixel.shadow,
         bgcolor: "background.paper",
         fontFamily: monoFamily,
         fontSize: "0.78rem",

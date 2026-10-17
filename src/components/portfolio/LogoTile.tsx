@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 
 import { initials } from "./format";
+import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 export interface LogoTileProps {
   logo: { src: string; alt: string } | null;
@@ -27,12 +28,13 @@ const LogoTile = ({ logo, name, width, height, fallback = "monogram" }: LogoTile
         flex: "none",
         width,
         height,
-        borderRadius: "10px",
+        borderRadius: 0,
         border: "1px solid",
-        borderColor: "divider",
+        borderColor: pixel.line,
+        boxShadow: height >= 60 ? pixel.shadow : pixel.shadowSm,
         overflow: "hidden",
-        bgcolor: logo ? "#fff" : "primary.main",
-        color: "#fff",
+        bgcolor: logo ? "#fff" : pixel.fill,
+        color: pixel.onFill,
         display: "grid",
         placeItems: "center",
         fontWeight: 700,

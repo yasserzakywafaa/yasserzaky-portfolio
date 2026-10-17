@@ -20,7 +20,7 @@ const BOX = 256;
 const TRANSPARENT_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
 
 const monogram = (name: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${BOX}" height="${BOX}" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E7C86"/><text x="32" y="41" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">${initials(name.replace(/[^\p{L}\p{N}\s()]/gu, "")) || "•"}</text></svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${BOX}" height="${BOX}" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FDB94D"/><text x="32" y="41" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="24" font-weight="700" fill="#171717">${initials(name.replace(/[^\p{L}\p{N}\s()]/gu, "")) || "•"}</text></svg>`;
 
 const image = (body: BodyInit, type: string) =>
   new Response(body, { headers: { "content-type": type, "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'" } });

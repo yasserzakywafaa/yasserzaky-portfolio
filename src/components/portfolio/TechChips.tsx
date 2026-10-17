@@ -1,11 +1,11 @@
 import { Box } from "@mui/material";
-import { monoFamily } from "@/src/lib/portfolio/theme/portfolioTheme";
+import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 const TechChips = ({ items, max }: { items: string[]; max?: number }) => {
   const shown = max ? items.slice(0, max) : items;
   const rest = max ? items.length - shown.length : 0;
   return (
-    <Box component="ul" sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, listStyle: "none", p: 0, m: 0 }}>
+    <Box component="ul" sx={{ display: "flex", flexWrap: "wrap", columnGap: 1, rowGap: 1, listStyle: "none", p: 0, m: 0 }}>
       {shown.map((t) => (
         <Box
           component="li"
@@ -17,8 +17,10 @@ const TechChips = ({ items, max }: { items: string[]; max?: number }) => {
             px: 1,
             py: 0.6,
             border: "1px solid",
-            borderColor: "divider",
-            borderRadius: "6px",
+            borderColor: pixel.line,
+            borderRadius: 0,
+            boxShadow: pixel.shadowSm,
+            bgcolor: "background.default",
             color: "text.secondary",
             whiteSpace: "nowrap",
           }}

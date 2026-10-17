@@ -15,8 +15,8 @@ const OgImage = async () => {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#000", color: "#ededed" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#3CC6CF" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#3CC6CF" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#FDB94D" }}>
+          <div style={{ width: 14, height: 14, background: "#FDB94D" }} />
           {profile.status ?? profile.location}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
