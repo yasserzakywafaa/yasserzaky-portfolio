@@ -35,7 +35,10 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
       <Row k="rendering">
         Server Components · static + <b>ISR {SITE.revalidateSeconds / 3600}h</b>
       </Row>
-      <Row k="content">Notion → getResume() → typed Resume</Row>
+      <Row k="content source">
+        {meta.source === "notion-live" ? <b>Notion (live)</b> : <span>Notion snapshot</span>} → getResume() → typed Resume
+      </Row>
+      <Row k="content as of">{formatLisbon(meta.fetchedAt)}</Row>
       <Row k="last revalidated">
         <RelativeTime iso={meta.renderedAt} />
         {formatLisbon(meta.renderedAt)}
