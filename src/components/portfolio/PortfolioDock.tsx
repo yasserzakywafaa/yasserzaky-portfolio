@@ -8,12 +8,10 @@ import MailOutlined from "@mui/icons-material/MailOutlined";
 import GitHub from "@mui/icons-material/GitHub";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
-import ModeNightRounded from "@mui/icons-material/ModeNightRounded";
-import WbSunnyRounded from "@mui/icons-material/WbSunnyRounded";
 import { scrollToSection, scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useEffect, useState } from "react";
 
-import { usePortfolioColorMode } from "./usePortfolioColorMode";
+import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 export interface PortfolioDockProps {
   github: string | null;
@@ -34,21 +32,21 @@ const SECTIONS = [
 const itemSx = {
   width: { xs: 36, sm: 40 },
   height: { xs: 36, sm: 40 },
-  borderRadius: "12px",
+  borderRadius: 0,
   color: "text.secondary",
-  transition: "transform 160ms cubic-bezier(.2,.7,.2,1), color 120ms ease, background-color 120ms ease",
-  "&:hover": { color: "text.primary", transform: "translateY(-2px) scale(1.08)" },
+  transition: "transform 120ms steps(2, end), color 120ms ease, background-color 120ms ease",
+  "&:hover": { color: "text.primary", transform: "translate(-1px, -1px)" },
   "@media (prefers-reduced-motion: reduce)": { "&:hover": { transform: "none" } },
 } as const;
 
 /**
  * Magic UI-style floating dock, built from the boilerplate's nav pieces: the same outlined MUI
  * icons as ApplicationBarMobileView's drawer, and `scrollToSection` from @yasserzakywafaa/client-core.
+ * The theme toggle lives only in the top bar.
  */
 const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioDockProps) => {
   const items = SECTIONS.filter((s) => s.id === "top" || sections.includes(s.id));
   const [active, setActive] = useState<string>("top");
-  const { mode, toggle } = usePortfolioColorMode();
 
   useEffect(() => {
     const ids = ["top", ...sections];
@@ -84,12 +82,12 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
         gap: 0.5,
         p: 0.75,
         border: "1px solid",
-        borderColor: "divider",
-        borderRadius: "18px",
+        borderColor: pixel.line,
+        borderRadius: 0,
         backgroundColor: "color-mix(in srgb, var(--mui-palette-background-default) 80%, transparent)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        boxShadow: "0 8px 30px rgba(0,0,0,.12)",
+        boxShadow: pixel.shadow,
       }}
     >
       {items.map(({ id, label, Icon }) => (
@@ -101,8 +99,10 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
             sx={{
               ...itemSx,
               ...(active === id && {
-                color: "primary.main",
-                backgroundColor: "rgba(var(--mui-palette-primary-mainChannel) / 0.12)",
+                color: pixel.onFill,
+                backgroundColor: pixel.fill,
+                boxShadow: pixel.shadowSm,
+                "&:hover": { ...itemSx["&:hover"], color: pixel.onFill, backgroundColor: pixel.fill },
               }),
             }}
           >
@@ -141,14 +141,6 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
           </IconButton>
         </Tooltip>
       )}
-
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.25, my: 0.75 }} />
-
-      <Tooltip title="Theme" placement="top">
-        <IconButton aria-label="Toggle light or dark theme" onClick={toggle} sx={itemSx}>
-          {mode === "dark" ? <WbSunnyRounded fontSize="small" /> : <ModeNightRounded fontSize="small" />}
-        </IconButton>
-      </Tooltip>
     </Box>
   );
 };

@@ -4,15 +4,23 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { geistFont } from "@/src/lib/utils/fonts";
 import { SITE } from "@/src/lib/portfolio/site";
 
-// Titles/descriptions come from Notion in the portfolio page's generateMetadata; no content here.
+const host = new URL(SITE.url).host;
+
+// Titles/descriptions come from Notion in the portfolio page's generateMetadata; only site chrome here.
+// Icons come from the file conventions (app/icon.svg, app/favicon.ico, app/apple-icon.png).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  title: { default: host, template: `%s · ${host}` },
+  applicationName: host,
+  formatDetection: { telephone: false },
+  robots: SITE.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: SITE.themeColor.light },
+    { media: "(prefers-color-scheme: dark)", color: SITE.themeColor.dark },
   ],
 };
 

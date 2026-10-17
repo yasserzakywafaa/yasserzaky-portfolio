@@ -1,3 +1,22 @@
+/* Pixel-art design tokens (referenced via `pixel` in portfolioTheme.ts). One hard shadow layer, no blur. */
+:root, .light {
+  --pf-accent-fill: #FDB94D;   /* CV yellow */
+  --pf-on-accent: #171717;     /* 10.4:1 on the yellow */
+  --pf-shadow-color: #171717;  /* dark ink on white */
+  --pf-line: #171717;
+}
+.dark {
+  --pf-accent-fill: #FDB94D;
+  --pf-on-accent: #000000;
+  --pf-shadow-color: rgba(253, 185, 77, 0.42); /* accent at low opacity so it reads on black */
+  --pf-line: rgba(255, 255, 255, 0.24);
+}
+:root {
+  --pf-shadow: 4px 4px 0 0 var(--pf-shadow-color);
+  --pf-shadow-sm: 2px 2px 0 0 var(--pf-shadow-color);
+  --pf-shadow-hover: 5px 5px 0 0 var(--pf-shadow-color);
+}
+
 /* Magic UI-style blur fade. Hidden only once JS has marked the document ready, so no-JS still shows everything. */
 html[data-reveal="ready"] [data-reveal] {
   opacity: 0;
@@ -21,12 +40,12 @@ html[data-reveal="ready"] [data-reveal][data-revealed="true"] {
 }
 .hero-in { animation: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+/* Pixel blink for the status square (sits on the yellow pill). */
 @keyframes status-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(var(--mui-palette-primary-mainChannel) / 0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(var(--mui-palette-primary-mainChannel) / 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--mui-palette-primary-mainChannel) / 0); }
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
 }
-.status-dot { animation: status-pulse 2.4s ease-out infinite; }
+.status-dot { animation: status-pulse 1.6s steps(1, end) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-reveal="ready"] [data-reveal] { transform: none; filter: none; transition: opacity 200ms linear; }
@@ -35,12 +54,22 @@ html[data-reveal="ready"] [data-reveal][data-revealed="true"] {
 
 html { scroll-behavior: smooth; }
 ::selection { background: rgba(var(--mui-palette-primary-mainChannel) / 0.25); }
-:focus-visible { outline: 2px solid var(--mui-palette-primary-main); outline-offset: 2px; border-radius: 6px; }
+:focus-visible,
+/* MUI ButtonBase resets outline on its focus class; two classes outrank that reset. */
+.MuiButtonBase-root.Mui-focusVisible { outline: 2px solid var(--mui-palette-primary-main); outline-offset: 2px; border-radius: 0; }
 
 .skip-link {
   position: absolute; left: 12px; top: -48px; z-index: 2000;
-  padding: 8px 12px; border-radius: 6px;
-  background: var(--mui-palette-primary-main); color: var(--mui-palette-primary-contrastText);
+  padding: 8px 12px; border-radius: 0;
+  background: var(--pf-accent-fill); color: var(--pf-on-accent);
+  border: 1px solid var(--pf-line); box-shadow: var(--pf-shadow-sm);
   font-weight: 600; text-decoration: none;
 }
 .skip-link:focus { top: 12px; }
+
+/* Belt-and-braces against stray horizontal overflow on mobile. `clip` (unlike `hidden`)
+   does not create a scroll container, so the sticky app bar keeps working. The real fixes
+   live in the components (e.g. Projects' srOnly span). */
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+}

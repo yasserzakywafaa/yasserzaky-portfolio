@@ -88,7 +88,9 @@ const PortfolioPage = async () => {
                 bullets: w.highlights,
                 tech: w.tech,
                 tag: w.period && w.period.end === null ? "Now" : undefined,
+                logo: w.logo,
               }))}
+              avatar="logo"
             />
           </Section>
         )}
@@ -117,8 +119,7 @@ const PortfolioPage = async () => {
 
         <Box component="footer" sx={{ mt: 8, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
           <Typography sx={{ fontSize: "0.75rem", color: "text.secondary" }}>
-            © {new Date(resume.meta.renderedAt).getFullYear()} {profile.name} · Built with Next.js App Router on
-            nextjs-api-boilerplate · Content from Notion
+            © {new Date(resume.meta.renderedAt).getFullYear()} {profile.name}
           </Typography>
         </Box>
       </Container>

@@ -18,6 +18,9 @@ export const rawWorkSchema = z.object({
   "Multi-select": z.array(z.string()).default([]),
   /** Bulleted list items in the row's page body. */
   highlights: z.array(z.string()).default([]),
+  iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
+  /** Resolved favicon URL (public, stable) when iconSource is "favicon". */
+  faviconUrl: z.string().nullable().default(null),
 });
 
 export const rawProjectSchema = z.object({
@@ -32,6 +35,12 @@ export const rawProjectSchema = z.object({
   /** `Order` number; null when absent. */
   order: z.number().nullable(),
   createdAt: z.string(),
+  /**
+   * Where the card logo comes from: the row's page icon (file/external), else its cover, else the
+   * favicon of the project URL, else null (monogram). Only the source kind is cached, never a signed URL.
+   */
+  iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
+  faviconUrl: z.string().nullable().default(null),
 });
 
 export const rawLanguageSchema = z.object({

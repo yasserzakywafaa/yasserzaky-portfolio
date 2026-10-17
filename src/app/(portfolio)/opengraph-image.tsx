@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
 import { getResume } from "@/src/lib/portfolio/resume/getResume";
+import { PIXEL_MARK_SVG } from "@/src/lib/portfolio/pixelMark";
 import { SITE } from "@/src/lib/portfolio/site";
 
 export const alt = "Portfolio preview card";
@@ -12,11 +13,18 @@ export const revalidate = 3600;
 const OgImage = async () => {
   const { profile } = await getResume();
   const host = new URL(SITE.url).host;
+  // Same pixel "YZ" mark as the favicon (app/icon.svg), drawn crisp at 8x.
+  const iconSrc = `data:image/svg+xml;base64,${Buffer.from(PIXEL_MARK_SVG).toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#000", color: "#ededed" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#3CC6CF" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#3CC6CF" }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#000", color: "#ededed", position: "relative", borderBottom: "16px solid #FDB94D" }}>
+        <div style={{ position: "absolute", top: 72, right: 72, display: "flex" }}>
+          <div style={{ position: "absolute", top: 10, left: 10, width: 128, height: 128, background: "rgba(253, 185, 77, 0.42)" }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={iconSrc} width={128} height={128} alt="" style={{ position: "relative" }} />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#FDB94D" }}>
+          <div style={{ width: 14, height: 14, background: "#FDB94D" }} />
           {profile.status ?? profile.location}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

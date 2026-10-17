@@ -171,6 +171,17 @@ const bulletsOf = (blocks: Block[]) =>
  * Reads the Resume page with the official Notion API and returns the raw shape validated by zod.
  * Throws on API errors or an invalid page; missing optional content just comes back empty.
  */
+/** Image-backed page icon or cover (emoji icons don't count), else the row URL's favicon -> logo source. */
+const isImage = (f: unknown) => {
+  const t = (f as { type?: string } | null | undefined)?.type;
+  return t === "file" || t === "external";
+};
+export const rowLogoSource = (r: PageObjectResponse): "icon" | "cover" | "favicon" | null => {
+  if (isImage(r.icon)) return "icon";
+  if (isImage(r.cover)) return "cover";
+  return propText(r.properties["URL"]) ? "favicon" : null;
+};
+
 export const fetchRawResumeFromNotion = async (
   notion: NotionReader,
   { pageId, databaseIds = {} }: NotionSourceOptions,
@@ -270,6 +281,8 @@ export const fetchRawResumeFromNotion = async (
       URL: propText(r.properties["URL"]) || null,
       "Multi-select": propList(r.properties["Multi-select"] ?? r.properties["Tech"]),
       highlights: bulletsOf(await listChildren(notion, r.id, 2)),
+      iconSource: rowLogoSource(r),
+      faviconUrl: null,
     })),
   );
 
@@ -287,6 +300,8 @@ export const fetchRawResumeFromNotion = async (
       featured: propCheckbox(r.properties["Featured"]),
       order: propNumber(r.properties["Order"]),
       createdAt: r.created_time,
+      iconSource: rowLogoSource(r),
+      faviconUrl: null,
     })),
     languages: languageRows.filter(titled).map((r) => ({
       Skill: propText(r.properties["Skill"] ?? r.properties["Name"]),

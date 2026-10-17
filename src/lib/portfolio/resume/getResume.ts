@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
+import { resolveFavicons } from "./favicon";
 import { mapResume } from "./mapResume";
 import { notionClient, notionEnv } from "./notionEnv";
 import { fetchRawResumeFromNotion } from "./notionSource";
@@ -20,9 +21,10 @@ export const RESUME_REVALIDATE_SECONDS = SITE.revalidateSeconds;
 export const getRawResume = unstable_cache(
   async (pageId: string): Promise<RawResume> => {
     const { databaseIds } = notionEnv();
-    return fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds });
+    const raw = await fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds });
+    return resolveFavicons(raw);
   },
-  ["resume-notion-v2"],
+  ["resume-notion-v3"],
   { revalidate: RESUME_REVALIDATE_SECONDS, tags: [RESUME_CACHE_TAG] },
 );
 

@@ -13,7 +13,7 @@ self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitem
 | `src/app/(portfolio)/` | Portfolio route group: `/` page, layout (theme script + provider), CSS, `opengraph-image` |
 | `src/components/portfolio/` | Sections (server components) + small client islands (app bar, dock, reveal-on-scroll, live vitals) |
 | `src/lib/portfolio/resume/` | Data layer: Notion reader → zod → `mapResume()` → typed `Resume` (`getResume()`), plus Notion file proxies |
-| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + teal accent `#0E7C86` / `#3CC6CF`) |
+| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + CV yellow accent `#FDB94D` / ink `#975D02`, pixel-art 0-radius + hard shadows) |
 | `src/app/(app)/` | Original boilerplate routes (home moved to `/home`, about, contact, login, register, dashboard) |
 | `src/app/api/v1/` | Original boilerplate API route handlers |
 
@@ -57,7 +57,8 @@ hardcoded resume text in code: anything missing in Notion is simply not rendered
 | Status pill, focus chips, contact note | 🟢 callout, 🏷️ callout (comma-separated), 💬 callout |
 | Resume buttons (`/resume`, `/resume/plain`) | 1st / 2nd PDF file block. Label = caption, else the wrapping callout text, else file name |
 | Work | "Work Experiences" DB: Name, Job Title, Location, Start Date (range), URL, Multi-select; **bullets in the row body** = highlights |
-| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number) |
+| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number). `Featured` = one large card, the rest = compact cards |
+| Logos (`/logo/<rowId>`) | Work + project rows: page icon (image) → cover → favicon/apple-touch-icon of the row URL. Projects without any → initials monogram; work rows without any → no avatar. Proxied: prerendered, ISR 1h, normalised to WebP (≤256px) with sharp, so `next/image` runs `unoptimized` (one cached request per logo) |
 | Skills | Bullets under the "Technical Skills" H2 (`Group: a, b, c`) |
 | Education | Callouts under "Education": text = degree, first child paragraph = school, date mention, 📍 location, bullets |
 | Languages | "Languages" DB: Skill, Level (⭐), optional `Proficiency` |

@@ -416,7 +416,7 @@
      "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
     },
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -2365,96 +2365,6 @@
   "type": "block",
   "block": {}
  },
- "databases.retrieve {\"database_id\":\"13d4a481-0e28-444a-b33d-2ca40c4d997d\"}": {
-  "object": "database",
-  "id": "13d4a481-0e28-444a-b33d-2ca40c4d997d",
-  "title": [
-   {
-    "type": "text",
-    "text": {
-     "content": "Work Experiences Gallery View",
-     "link": null
-    },
-    "annotations": {
-     "bold": false,
-     "italic": false,
-     "strikethrough": false,
-     "underline": false,
-     "code": false,
-     "color": "default"
-    },
-    "plain_text": "Work Experiences Gallery View",
-    "href": null
-   }
-  ],
-  "description": [],
-  "parent": {
-   "type": "page_id",
-   "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
-  },
-  "is_inline": true,
-  "database_type": null,
-  "in_trash": false,
-  "is_locked": false,
-  "created_time": "2024-08-28T09:32:20.052+00:00",
-  "last_edited_time": "2026-10-17T18:02:47.415+00:00",
-  "data_sources": [
-   {
-    "id": "a6d753fe-b7c0-45eb-846f-412dbe8e73f4",
-    "name": "Work Experiences Gallery View"
-   }
-  ],
-  "icon": null,
-  "cover": null,
-  "url": "https://app.notion.com/p/13d4a4810e28444ab33d2ca40c4d997d",
-  "public_url": "https://yasserzakywafaa.notion.site/13d4a4810e28444ab33d2ca40c4d997d",
-  "archived": false
- },
- "databases.retrieve {\"database_id\":\"5c018198-978f-44fe-8563-29cf9515d021\"}": {
-  "object": "database",
-  "id": "5c018198-978f-44fe-8563-29cf9515d021",
-  "title": [
-   {
-    "type": "text",
-    "text": {
-     "content": "Projects Gallery View",
-     "link": null
-    },
-    "annotations": {
-     "bold": false,
-     "italic": false,
-     "strikethrough": false,
-     "underline": false,
-     "code": false,
-     "color": "default"
-    },
-    "plain_text": "Projects Gallery View",
-    "href": null
-   }
-  ],
-  "description": [],
-  "parent": {
-   "type": "page_id",
-   "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
-  },
-  "is_inline": true,
-  "database_type": null,
-  "in_trash": false,
-  "is_locked": true,
-  "created_time": "2024-08-28T10:06:29.985+00:00",
-  "last_edited_time": "2026-10-17T18:03:03.136+00:00",
-  "data_sources": [
-   {
-    "id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
-    "name": "Projects Gallery View"
-   }
-  ],
-  "icon": null,
-  "cover": null,
-  "url": "https://app.notion.com/p/5c018198978f44fe856329cf9515d021",
-  "public_url": "https://yasserzakywafaa.notion.site/5c018198978f44fe856329cf9515d021",
-  "archived": false
- },
  "databases.retrieve {\"database_id\":\"83e618eb-f225-4abb-8762-bb7db4477ca4\"}": {
   "object": "database",
   "id": "83e618eb-f225-4abb-8762-bb7db4477ca4",
@@ -2498,6 +2408,315 @@
   "cover": null,
   "url": "https://app.notion.com/p/83e618ebf2254abb8762bb7db4477ca4",
   "public_url": "https://yasserzakywafaa.notion.site/83e618ebf2254abb8762bb7db4477ca4",
+  "archived": false
+ },
+ "databases.retrieve {\"database_id\":\"5c018198-978f-44fe-8563-29cf9515d021\"}": {
+  "object": "database",
+  "id": "5c018198-978f-44fe-8563-29cf9515d021",
+  "title": [
+   {
+    "type": "text",
+    "text": {
+     "content": "Projects Gallery View",
+     "link": null
+    },
+    "annotations": {
+     "bold": false,
+     "italic": false,
+     "strikethrough": false,
+     "underline": false,
+     "code": false,
+     "color": "default"
+    },
+    "plain_text": "Projects Gallery View",
+    "href": null
+   }
+  ],
+  "description": [],
+  "parent": {
+   "type": "page_id",
+   "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
+  },
+  "is_inline": true,
+  "database_type": null,
+  "in_trash": false,
+  "is_locked": true,
+  "created_time": "2024-08-28T10:06:29.985+00:00",
+  "last_edited_time": "2026-10-17T19:17:29.512+00:00",
+  "data_sources": [
+   {
+    "id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
+    "name": "Projects Gallery View"
+   }
+  ],
+  "icon": null,
+  "cover": null,
+  "url": "https://app.notion.com/p/5c018198978f44fe856329cf9515d021",
+  "public_url": "https://yasserzakywafaa.notion.site/5c018198978f44fe856329cf9515d021",
+  "archived": false
+ },
+ "dataSources.query {\"data_source_id\":\"73c7de9f-5421-4263-9d2b-61c27b48b9ef\",\"page_size\":100,\"sorts\":[{}]}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "page",
+    "id": "2b7cd54e-c0f7-4e8e-ac9c-46d6189706c8",
+    "created_time": "2024-08-26T19:26:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": null,
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
+     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
+       "name": "Native",
+       "color": "green"
+      }
+     },
+     "Level": {
+      "id": "fyEG",
+      "type": "select",
+      "select": {
+       "id": "6cfffaac-f7e6-4d3e-843a-1fc8916ccf0d",
+       "name": "⭐⭐⭐⭐⭐",
+       "color": "default"
+      }
+     },
+     "Skill": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "Arabic",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "Arabic",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Arabic-2b7cd54ec0f74e8eac9c46d6189706c8",
+    "public_url": "https://yasserzakywafaa.notion.site/Arabic-2b7cd54ec0f74e8eac9c46d6189706c8",
+    "archived": false
+   },
+   {
+    "object": "page",
+    "id": "b1694888-1be1-4986-b449-9a610a548322",
+    "created_time": "2024-08-26T19:26:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": null,
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
+     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "bddb4d3e-f6a5-4caf-835a-3fe6eebd7c4f",
+       "name": "Basic",
+       "color": "yellow"
+      }
+     },
+     "Level": {
+      "id": "fyEG",
+      "type": "select",
+      "select": {
+       "id": "65ce813e-8306-452c-b70f-5c992d0d64ed",
+       "name": "⭐⭐",
+       "color": "default"
+      }
+     },
+     "Skill": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "Portuguese",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "Portuguese",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Portuguese-b16948881be14986b4499a610a548322",
+    "public_url": "https://yasserzakywafaa.notion.site/Portuguese-b16948881be14986b4499a610a548322",
+    "archived": false
+   },
+   {
+    "object": "page",
+    "id": "7226b881-a26a-48a9-9180-b113159e95ae",
+    "created_time": "2024-08-26T19:26:00.000Z",
+    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": null,
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
+     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Proficiency": {
+      "id": "%5CR%3AS",
+      "type": "select",
+      "select": {
+       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
+       "name": "Native",
+       "color": "green"
+      }
+     },
+     "Level": {
+      "id": "fyEG",
+      "type": "select",
+      "select": {
+       "id": "6cfffaac-f7e6-4d3e-843a-1fc8916ccf0d",
+       "name": "⭐⭐⭐⭐⭐",
+       "color": "default"
+      }
+     },
+     "Skill": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "English",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "English",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/English-7226b881a26a48a99180b113159e95ae",
+    "public_url": "https://yasserzakywafaa.notion.site/English-7226b881a26a48a99180b113159e95ae",
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "page_or_data_source",
+  "page_or_data_source": {}
+ },
+ "databases.retrieve {\"database_id\":\"13d4a481-0e28-444a-b33d-2ca40c4d997d\"}": {
+  "object": "database",
+  "id": "13d4a481-0e28-444a-b33d-2ca40c4d997d",
+  "title": [
+   {
+    "type": "text",
+    "text": {
+     "content": "Work Experiences Gallery View",
+     "link": null
+    },
+    "annotations": {
+     "bold": false,
+     "italic": false,
+     "strikethrough": false,
+     "underline": false,
+     "code": false,
+     "color": "default"
+    },
+    "plain_text": "Work Experiences Gallery View",
+    "href": null
+   }
+  ],
+  "description": [],
+  "parent": {
+   "type": "page_id",
+   "page_id": "226cb2cd-bd3d-4145-bf0f-b3eacdfab63d"
+  },
+  "is_inline": true,
+  "database_type": null,
+  "in_trash": false,
+  "is_locked": false,
+  "created_time": "2024-08-28T09:32:20.052+00:00",
+  "last_edited_time": "2026-10-17T18:02:47.415+00:00",
+  "data_sources": [
+   {
+    "id": "a6d753fe-b7c0-45eb-846f-412dbe8e73f4",
+    "name": "Work Experiences Gallery View"
+   }
+  ],
+  "icon": null,
+  "cover": null,
+  "url": "https://app.notion.com/p/13d4a4810e28444ab33d2ca40c4d997d",
+  "public_url": "https://yasserzakywafaa.notion.site/13d4a4810e28444ab33d2ca40c4d997d",
   "archived": false
  },
  "dataSources.query {\"data_source_id\":\"a6d753fe-b7c0-45eb-846f-412dbe8e73f4\",\"page_size\":100,\"sorts\":[{}]}": {
@@ -3446,7 +3665,7 @@
     "object": "page",
     "id": "3fc6f5d1-e145-81b3-9ec0-c86511b68e90",
     "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3456,7 +3675,12 @@
      "id": "00000000-0000-0000-0000-000000000000"
     },
     "cover": null,
-    "icon": null,
+    "icon": {
+     "type": "external",
+     "external": {
+      "url": "https://swissli.vercel.app/favicon.ico"
+     }
+    },
     "parent": {
      "type": "data_source_id",
      "data_source_id": "a6d753fe-b7c0-45eb-846f-412dbe8e73f4",
@@ -3520,7 +3744,7 @@
      "URL": {
       "id": "uef%3B",
       "type": "url",
-      "url": null
+      "url": "🔗 https://swissli.vercel.app"
      },
      "Job Title": {
       "id": "yP%7BA",
@@ -3579,225 +3803,6 @@
   "type": "page_or_data_source",
   "page_or_data_source": {}
  },
- "dataSources.query {\"data_source_id\":\"73c7de9f-5421-4263-9d2b-61c27b48b9ef\",\"page_size\":100,\"sorts\":[{}]}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "page",
-    "id": "2b7cd54e-c0f7-4e8e-ac9c-46d6189706c8",
-    "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "cover": null,
-    "icon": null,
-    "parent": {
-     "type": "data_source_id",
-     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
-     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
-    },
-    "in_trash": false,
-    "is_archived": false,
-    "is_locked": false,
-    "properties": {
-     "Proficiency": {
-      "id": "%5CR%3AS",
-      "type": "select",
-      "select": {
-       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
-       "name": "Native",
-       "color": "green"
-      }
-     },
-     "Level": {
-      "id": "fyEG",
-      "type": "select",
-      "select": {
-       "id": "6cfffaac-f7e6-4d3e-843a-1fc8916ccf0d",
-       "name": "⭐⭐⭐⭐⭐",
-       "color": "default"
-      }
-     },
-     "Skill": {
-      "id": "title",
-      "type": "title",
-      "title": [
-       {
-        "type": "text",
-        "text": {
-         "content": "Arabic",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "Arabic",
-        "href": null
-       }
-      ]
-     }
-    },
-    "url": "https://app.notion.com/p/Arabic-2b7cd54ec0f74e8eac9c46d6189706c8",
-    "public_url": "https://yasserzakywafaa.notion.site/Arabic-2b7cd54ec0f74e8eac9c46d6189706c8",
-    "archived": false
-   },
-   {
-    "object": "page",
-    "id": "b1694888-1be1-4986-b449-9a610a548322",
-    "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "cover": null,
-    "icon": null,
-    "parent": {
-     "type": "data_source_id",
-     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
-     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
-    },
-    "in_trash": false,
-    "is_archived": false,
-    "is_locked": false,
-    "properties": {
-     "Proficiency": {
-      "id": "%5CR%3AS",
-      "type": "select",
-      "select": {
-       "id": "bddb4d3e-f6a5-4caf-835a-3fe6eebd7c4f",
-       "name": "Basic",
-       "color": "yellow"
-      }
-     },
-     "Level": {
-      "id": "fyEG",
-      "type": "select",
-      "select": {
-       "id": "65ce813e-8306-452c-b70f-5c992d0d64ed",
-       "name": "⭐⭐",
-       "color": "default"
-      }
-     },
-     "Skill": {
-      "id": "title",
-      "type": "title",
-      "title": [
-       {
-        "type": "text",
-        "text": {
-         "content": "Portuguese",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "Portuguese",
-        "href": null
-       }
-      ]
-     }
-    },
-    "url": "https://app.notion.com/p/Portuguese-b16948881be14986b4499a610a548322",
-    "public_url": "https://yasserzakywafaa.notion.site/Portuguese-b16948881be14986b4499a610a548322",
-    "archived": false
-   },
-   {
-    "object": "page",
-    "id": "7226b881-a26a-48a9-9180-b113159e95ae",
-    "created_time": "2024-08-26T19:26:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "cover": null,
-    "icon": null,
-    "parent": {
-     "type": "data_source_id",
-     "data_source_id": "73c7de9f-5421-4263-9d2b-61c27b48b9ef",
-     "database_id": "83e618eb-f225-4abb-8762-bb7db4477ca4"
-    },
-    "in_trash": false,
-    "is_archived": false,
-    "is_locked": false,
-    "properties": {
-     "Proficiency": {
-      "id": "%5CR%3AS",
-      "type": "select",
-      "select": {
-       "id": "d0853c69-acba-487e-acaf-31722a28b3a2",
-       "name": "Native",
-       "color": "green"
-      }
-     },
-     "Level": {
-      "id": "fyEG",
-      "type": "select",
-      "select": {
-       "id": "6cfffaac-f7e6-4d3e-843a-1fc8916ccf0d",
-       "name": "⭐⭐⭐⭐⭐",
-       "color": "default"
-      }
-     },
-     "Skill": {
-      "id": "title",
-      "type": "title",
-      "title": [
-       {
-        "type": "text",
-        "text": {
-         "content": "English",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "English",
-        "href": null
-       }
-      ]
-     }
-    },
-    "url": "https://app.notion.com/p/English-7226b881a26a48a99180b113159e95ae",
-    "public_url": "https://yasserzakywafaa.notion.site/English-7226b881a26a48a99180b113159e95ae",
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "page_or_data_source",
-  "page_or_data_source": {}
- },
  "dataSources.query {\"data_source_id\":\"d725d151-8ac0-416d-8aa3-5c277b550d49\",\"page_size\":100,\"sorts\":[{}]}": {
   "object": "list",
   "results": [
@@ -3805,7 +3810,7 @@
     "object": "page",
     "id": "a85fe91c-f75a-4bda-8aea-98f3ce4e666d",
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3831,6 +3836,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 40
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -3960,7 +3970,7 @@
     "object": "page",
     "id": "23355638-c69e-47e9-8101-a16a0466aaa6",
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-06-14T14:39:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -3986,6 +3996,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 120
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4110,7 +4125,7 @@
     "object": "page",
     "id": "e7046e41-9bd8-4dc7-8ae5-60ff00dd63de",
     "created_time": "2024-08-28T10:06:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4136,6 +4151,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 110
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4255,7 +4275,7 @@
     "object": "page",
     "id": "fcd1f6ca-8a9c-4e16-a951-468a302e0324",
     "created_time": "2024-08-28T10:29:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4281,6 +4301,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 100
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4400,7 +4425,7 @@
     "object": "page",
     "id": "3bc52c39-a8c6-4cb7-a923-16265ccaafe0",
     "created_time": "2024-08-28T10:43:00.000Z",
-    "last_edited_time": "2026-06-14T14:39:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4426,6 +4451,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 130
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4545,7 +4575,7 @@
     "object": "page",
     "id": "873dafb2-02b6-4fd9-93f4-f86bf8c453bb",
     "created_time": "2024-08-28T10:44:00.000Z",
-    "last_edited_time": "2026-06-04T19:47:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4571,6 +4601,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 140
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4690,7 +4725,7 @@
     "object": "page",
     "id": "c696141c-3cc5-4c55-ba9c-632450d9904f",
     "created_time": "2024-08-28T10:45:00.000Z",
-    "last_edited_time": "2026-06-14T14:41:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4716,6 +4751,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 150
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4835,7 +4875,7 @@
     "object": "page",
     "id": "0e02eaef-ba86-43a8-a9c7-b7036581d6a9",
     "created_time": "2024-08-28T10:48:00.000Z",
-    "last_edited_time": "2026-06-14T14:41:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -4861,6 +4901,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 160
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -4975,7 +5020,7 @@
     "object": "page",
     "id": "e4b8e694-d660-4e2e-a54d-2fd7eab2f93b",
     "created_time": "2024-08-28T10:49:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5001,6 +5046,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 170
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5115,7 +5165,7 @@
     "object": "page",
     "id": "fc439e94-b248-43d5-84ee-ed83a7948e1d",
     "created_time": "2024-08-28T10:50:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5141,6 +5191,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 180
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5255,7 +5310,7 @@
     "object": "page",
     "id": "2c1ede9f-1f3e-4d0b-86aa-1e09a5fcc36a",
     "created_time": "2024-08-28T10:50:00.000Z",
-    "last_edited_time": "2026-06-04T19:47:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5281,6 +5336,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 190
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5395,7 +5455,7 @@
     "object": "page",
     "id": "f208955b-0835-4f87-ab52-dcf80972609e",
     "created_time": "2024-08-28T10:51:00.000Z",
-    "last_edited_time": "2026-06-14T14:41:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5421,6 +5481,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 200
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5540,7 +5605,7 @@
     "object": "page",
     "id": "69feb066-582a-46b6-90e4-7805bd1a398e",
     "created_time": "2024-08-28T10:52:00.000Z",
-    "last_edited_time": "2026-06-14T14:41:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5566,6 +5631,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 210
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5685,7 +5755,7 @@
     "object": "page",
     "id": "25c07336-7ba7-44ab-9967-c6f591457b72",
     "created_time": "2024-08-28T10:53:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
+    "last_edited_time": "2026-10-17T19:18:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5711,6 +5781,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 220
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5825,7 +5900,7 @@
     "object": "page",
     "id": "1876f5d1-e145-80e3-923f-ed5413eefa5b",
     "created_time": "2025-01-26T08:17:00.000Z",
-    "last_edited_time": "2026-10-17T18:03:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -5851,6 +5926,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 50
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -5980,7 +6060,7 @@
     "object": "page",
     "id": "37c6f5d1-e145-8045-9d91-f4bfe463d8b8",
     "created_time": "2026-06-11T12:30:00.000Z",
-    "last_edited_time": "2026-06-14T14:39:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -6006,6 +6086,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 20
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -6133,174 +6218,9 @@
    },
    {
     "object": "page",
-    "id": "37c6f5d1-e145-8011-b07b-c80a669ab7f3",
-    "created_time": "2026-06-11T12:32:00.000Z",
-    "last_edited_time": "2026-06-14T14:40:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "cover": {
-     "type": "file",
-     "file": {
-      "url": "https://files.example.invalid/ai_recruiter_logo_921x219.png",
-      "expiry_time": "2099-01-01T00:00:00.000Z"
-     }
-    },
-    "icon": null,
-    "parent": {
-     "type": "data_source_id",
-     "data_source_id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
-     "database_id": "5c018198-978f-44fe-8563-29cf9515d021"
-    },
-    "in_trash": false,
-    "is_archived": false,
-    "is_locked": false,
-    "properties": {
-     "Description": {
-      "id": "QlG%60",
-      "type": "rich_text",
-      "rich_text": [
-       {
-        "type": "text",
-        "text": {
-         "content": "ℹ️ A Progressive Web application to handle Video Interviews with AI avatars.",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "ℹ️ A Progressive Web application to handle Video Interviews with AI avatars.",
-        "href": null
-       }
-      ]
-     },
-     "Featured": {
-      "id": "fhmP",
-      "type": "checkbox",
-      "checkbox": false
-     },
-     "Multi-select": {
-      "id": "tZsI",
-      "type": "multi_select",
-      "multi_select": [
-       {
-        "id": "m?ae",
-        "name": "Typescript",
-        "color": "brown"
-       },
-       {
-        "id": "0372b142-02e5-4d21-a82c-51db33d2a048",
-        "name": "NodeJS",
-        "color": "orange"
-       },
-       {
-        "id": "c3e04470-3bed-4a58-87d2-caae37c4f390",
-        "name": "APIs",
-        "color": "purple"
-       },
-       {
-        "id": "e587a155-6ea2-461b-b883-558853703afb",
-        "name": "ChatGPT API",
-        "color": "gray"
-       },
-       {
-        "id": "236ce065-7b85-481e-9dfc-69490491d3a0",
-        "name": "AWS",
-        "color": "yellow"
-       },
-       {
-        "id": "1926a4b4-2ce2-4588-b309-dbc7ee25bf79",
-        "name": "Tavus",
-        "color": "default"
-       },
-       {
-        "id": "a11f36a1-31fb-4146-9483-4db9dc4099be",
-        "name": "Railway",
-        "color": "blue"
-       },
-       {
-        "id": "e_wT",
-        "name": "Docker",
-        "color": "yellow"
-       },
-       {
-        "id": "0a71aca4-b328-4598-9099-ce2e7c53339b",
-        "name": "NextJS",
-        "color": "default"
-       }
-      ]
-     },
-     "URL": {
-      "id": "uef%3B",
-      "type": "url",
-      "url": "🔗 https://ai-recruiter.com"
-     },
-     "Job Title": {
-      "id": "yP%7BA",
-      "type": "rich_text",
-      "rich_text": [
-       {
-        "type": "text",
-        "text": {
-         "content": "🧑🏻‍💻 Tech Lead",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "🧑🏻‍💻 Tech Lead",
-        "href": null
-       }
-      ]
-     },
-     "Name": {
-      "id": "title",
-      "type": "title",
-      "title": [
-       {
-        "type": "text",
-        "text": {
-         "content": "🎯 AI Recruiter",
-         "link": null
-        },
-        "annotations": {
-         "bold": false,
-         "italic": false,
-         "strikethrough": false,
-         "underline": false,
-         "code": false,
-         "color": "default"
-        },
-        "plain_text": "🎯 AI Recruiter",
-        "href": null
-       }
-      ]
-     }
-    },
-    "url": "https://app.notion.com/p/AI-Recruiter-37c6f5d1e1458011b07bc80a669ab7f3",
-    "public_url": "https://yasserzakywafaa.notion.site/AI-Recruiter-37c6f5d1e1458011b07bc80a669ab7f3",
-    "archived": false
-   },
-   {
-    "object": "page",
     "id": "37c6f5d1-e145-8055-9149-d3056c03cca9",
     "created_time": "2026-06-11T12:34:00.000Z",
-    "last_edited_time": "2026-06-14T14:38:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -6326,6 +6246,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 10
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -6455,7 +6380,7 @@
     "object": "page",
     "id": "37c6f5d1-e145-80a2-acd6-d3dc3cb006d0",
     "created_time": "2026-06-11T12:46:00.000Z",
-    "last_edited_time": "2026-06-14T14:39:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -6481,6 +6406,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 80
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -6600,7 +6530,7 @@
     "object": "page",
     "id": "37c6f5d1-e145-80db-bf70-ca64c8865b68",
     "created_time": "2026-06-11T12:55:00.000Z",
-    "last_edited_time": "2026-06-11T12:56:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -6626,6 +6556,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 90
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -6745,7 +6680,7 @@
     "object": "page",
     "id": "37c6f5d1-e145-80c0-a2b7-c99d25d6187e",
     "created_time": "2026-06-11T12:59:00.000Z",
-    "last_edited_time": "2026-06-14T14:39:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
     "created_by": {
      "object": "user",
      "id": "00000000-0000-0000-0000-000000000000"
@@ -6771,6 +6706,11 @@
     "is_archived": false,
     "is_locked": false,
     "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 70
+     },
      "Description": {
       "id": "QlG%60",
       "type": "rich_text",
@@ -6885,12 +6825,407 @@
     "url": "https://app.notion.com/p/cBook-CREATE-37c6f5d1e14580c0a2b7c99d25d6187e",
     "public_url": "https://yasserzakywafaa.notion.site/cBook-CREATE-37c6f5d1e14580c0a2b7c99d25d6187e",
     "archived": false
+   },
+   {
+    "object": "page",
+    "id": "3fc6f5d1-e145-81b1-97ed-da7a276618c0",
+    "created_time": "2026-10-17T18:43:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": {
+     "type": "external",
+     "external": {
+      "url": "https://hirivo.yasserzaky.com/icon.svg"
+     }
+    },
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
+     "database_id": "5c018198-978f-44fe-8563-29cf9515d021"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 30
+     },
+     "Description": {
+      "id": "QlG%60",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "ℹ️ AI recruiter that pre-screens, interviews over live video and ranks every applicant automatically, helping teams shortlist top talent up to 20x faster.",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "ℹ️ AI recruiter that pre-screens, interviews over live video and ranks every applicant automatically, helping teams shortlist top talent up to 20x faster.",
+        "href": null
+       }
+      ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
+     "Multi-select": {
+      "id": "tZsI",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "0a71aca4-b328-4598-9099-ce2e7c53339b",
+        "name": "NextJS",
+        "color": "default"
+       },
+       {
+        "id": "m?ae",
+        "name": "Typescript",
+        "color": "brown"
+       },
+       {
+        "id": "0372b142-02e5-4d21-a82c-51db33d2a048",
+        "name": "NodeJS",
+        "color": "orange"
+       },
+       {
+        "id": "1e0fa523-3f73-4621-9ab5-c06f8a15e2cc",
+        "name": "MUI",
+        "color": "blue"
+       },
+       {
+        "id": "e587a155-6ea2-461b-b883-558853703afb",
+        "name": "ChatGPT API",
+        "color": "gray"
+       }
+      ]
+     },
+     "URL": {
+      "id": "uef%3B",
+      "type": "url",
+      "url": "🔗 https://hirivo.yasserzaky.com"
+     },
+     "Job Title": {
+      "id": "yP%7BA",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧑🏻‍💻 Founder / Full-stack Developer",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧑🏻‍💻 Founder / Full-stack Developer",
+        "href": null
+       }
+      ]
+     },
+     "Name": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🎯 Hirivo",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🎯 Hirivo",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Hirivo-3fc6f5d1e14581b197edda7a276618c0",
+    "public_url": "https://yasserzakywafaa.notion.site/Hirivo-3fc6f5d1e14581b197edda7a276618c0",
+    "archived": false
+   },
+   {
+    "object": "page",
+    "id": "3fc6f5d1-e145-81c3-aa24-d9c26ab20da3",
+    "created_time": "2026-10-17T18:43:00.000Z",
+    "last_edited_time": "2026-10-17T19:17:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "cover": null,
+    "icon": {
+     "type": "external",
+     "external": {
+      "url": "https://halalharam.vercel.app/icons/apple_touch_icon.png"
+     }
+    },
+    "parent": {
+     "type": "data_source_id",
+     "data_source_id": "d725d151-8ac0-416d-8aa3-5c277b550d49",
+     "database_id": "5c018198-978f-44fe-8563-29cf9515d021"
+    },
+    "in_trash": false,
+    "is_archived": false,
+    "is_locked": false,
+    "properties": {
+     "Order": {
+      "id": "JB%40Y",
+      "type": "number",
+      "number": 60
+     },
+     "Description": {
+      "id": "QlG%60",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "ℹ️ Instant halal, haram or unclear verdicts with cited sources: named scholars and fatwa bodies, with both sides shown when they disagree. Curated catalogue first, AI lookup via OpenRouter.",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "ℹ️ Instant halal, haram or unclear verdicts with cited sources: named scholars and fatwa bodies, with both sides shown when they disagree. Curated catalogue first, AI lookup via OpenRouter.",
+        "href": null
+       }
+      ]
+     },
+     "Featured": {
+      "id": "fhmP",
+      "type": "checkbox",
+      "checkbox": false
+     },
+     "Multi-select": {
+      "id": "tZsI",
+      "type": "multi_select",
+      "multi_select": [
+       {
+        "id": "0a71aca4-b328-4598-9099-ce2e7c53339b",
+        "name": "NextJS",
+        "color": "default"
+       },
+       {
+        "id": "m?ae",
+        "name": "Typescript",
+        "color": "brown"
+       },
+       {
+        "id": "g:Qg",
+        "name": "React",
+        "color": "purple"
+       },
+       {
+        "id": "1e0fa523-3f73-4621-9ab5-c06f8a15e2cc",
+        "name": "MUI",
+        "color": "blue"
+       },
+       {
+        "id": "f08ea1d3-7bcf-4a79-ba26-f7b61cc802a1",
+        "name": "OpenRouter",
+        "color": "green"
+       }
+      ]
+     },
+     "URL": {
+      "id": "uef%3B",
+      "type": "url",
+      "url": "🔗 https://halalharam.vercel.app"
+     },
+     "Job Title": {
+      "id": "yP%7BA",
+      "type": "rich_text",
+      "rich_text": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🧑🏻‍💻 Founder / Full-stack Developer",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🧑🏻‍💻 Founder / Full-stack Developer",
+        "href": null
+       }
+      ]
+     },
+     "Name": {
+      "id": "title",
+      "type": "title",
+      "title": [
+       {
+        "type": "text",
+        "text": {
+         "content": "🎯 Halal Haram",
+         "link": null
+        },
+        "annotations": {
+         "bold": false,
+         "italic": false,
+         "strikethrough": false,
+         "underline": false,
+         "code": false,
+         "color": "default"
+        },
+        "plain_text": "🎯 Halal Haram",
+        "href": null
+       }
+      ]
+     }
+    },
+    "url": "https://app.notion.com/p/Halal-Haram-3fc6f5d1e14581c3aa24d9c26ab20da3",
+    "public_url": "https://yasserzakywafaa.notion.site/Halal-Haram-3fc6f5d1e14581c3aa24d9c26ab20da3",
+    "archived": false
    }
   ],
   "next_cursor": null,
   "has_more": false,
   "type": "page_or_data_source",
   "page_or_data_source": {}
+ },
+ "blocks.children.list {\"block_id\":\"b41f5991-c224-4f30-98de-453cb2cb3c77\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "28e3bb9e-4ced-4eae-a9aa-8ba3fb6ef049",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "69b8e967-4702-4015-a450-2e399f3c4caf",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
  },
  "blocks.children.list {\"block_id\":\"2e26ea0d-37f2-4103-9308-036f736ca759\",\"page_size\":100}": {
   "object": "list",
@@ -7064,764 +7399,6 @@
         "color": "default"
        },
        "plain_text": "Collaborated with product, QA, and backend teams to deliver complex hospitality workflows.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"b41f5991-c224-4f30-98de-453cb2cb3c77\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "28e3bb9e-4ced-4eae-a9aa-8ba3fb6ef049",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Transformed complex UI/UX designs into reusable React components and established robust API integration layers.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "69b8e967-4702-4015-a450-2e399f3c4caf",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b41f5991-c224-4f30-98de-453cb2cb3c77"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Enhanced complex LMS (Learning Management System) for Porsche, BMW, etc.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"e0c8a54f-318e-4fea-8aad-c0f164f8c381\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "763971c7-3866-4158-b901-84e51073abd6",
-    "parent": {
-     "type": "page_id",
-     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Refactored legacy web interfaces using SASS",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Refactored legacy web interfaces using SASS",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "a30df46d-28b6-4e43-b969-2ae807f480d6",
-    "parent": {
-     "type": "page_id",
-     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Optimised asset delivery",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Optimised asset delivery",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "423b04c3-e61d-4466-82d6-c72687d5010f",
-    "parent": {
-     "type": "page_id",
-     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "933e2f33-32b5-4bea-bd47-84fcb4895c58",
-    "parent": {
-     "type": "page_id",
-     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Improved dashboard load performance by 35% through asset optimisation.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Improved dashboard load performance by 35% through asset optimisation.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"a915c9c4-72da-4621-9115-08e8335de725\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "620488e3-de24-4351-8da0-23fe74d8cfad",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Created and maintained corporate web portals and internal business tools.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Created and maintained corporate web portals and internal business tools.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "9d2cab9c-ddea-4b6e-8829-564e1bef62fb",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Built an internal company chat application using .NET/C# and web technologies.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Built an internal company chat application using .NET/C# and web technologies.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "aa9ee49c-d5d5-4c65-a4ea-8c620d5a02a2",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Developed REST API endpoints for an ERP product delivered to company clients.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Developed REST API endpoints for an ERP product delivered to company clients.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "af9ab199-282a-4279-aa41-dbddc6b51c5f",
-    "parent": {
-     "type": "page_id",
-     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"b53e5d84-d8bf-4e9c-a97f-2932b3b5e472\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "685b63a1-249c-486d-b54d-16a63ebcf046",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Maintained and updated web assets.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Maintained and updated web assets.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "e43e242a-4307-426e-8b90-736799482173",
-    "parent": {
-     "type": "page_id",
-     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"00892e62-79d7-41e5-9216-5f6506b06d71\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "758c111b-7bda-4f88-8714-7e58a6ab7ef4",
-    "parent": {
-     "type": "page_id",
-     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Built responsive web layouts.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Built responsive web layouts.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "45f7c4b9-83c7-4037-9445-e67c3227b7d1",
-    "parent": {
-     "type": "page_id",
-     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   }
-  ],
-  "next_cursor": null,
-  "has_more": false,
-  "type": "block",
-  "block": {}
- },
- "blocks.children.list {\"block_id\":\"c5b5687a-a7c2-4e76-9a70-abd5f2b5f523\",\"page_size\":100}": {
-  "object": "list",
-  "results": [
-   {
-    "object": "block",
-    "id": "f678d476-fe47-4254-9a8a-075bc3bbe4e5",
-    "parent": {
-     "type": "page_id",
-     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Maintained and updated web assets.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Maintained and updated web assets.",
-       "href": null
-      }
-     ],
-     "color": "default"
-    },
-    "archived": false
-   },
-   {
-    "object": "block",
-    "id": "98e753d5-3ced-4cb2-bf03-1a1f8cb045ee",
-    "parent": {
-     "type": "page_id",
-     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
-    },
-    "created_time": "2026-10-17T18:02:00.000Z",
-    "last_edited_time": "2026-10-17T18:02:00.000Z",
-    "created_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "last_edited_by": {
-     "object": "user",
-     "id": "00000000-0000-0000-0000-000000000000"
-    },
-    "has_children": false,
-    "in_trash": false,
-    "type": "bulleted_list_item",
-    "bulleted_list_item": {
-     "rich_text": [
-      {
-       "type": "text",
-       "text": {
-        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
-        "link": null
-       },
-       "annotations": {
-        "bold": false,
-        "italic": false,
-        "strikethrough": false,
-        "underline": false,
-        "code": false,
-        "color": "default"
-       },
-       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
        "href": null
       }
      ],
@@ -8107,6 +7684,667 @@
         "color": "default"
        },
        "plain_text": "Led architecture and operations for AI-powered SaaS products using React, TypeScript, Next.js, MUI, and API-driven workflows.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"a915c9c4-72da-4621-9115-08e8335de725\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "620488e3-de24-4351-8da0-23fe74d8cfad",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Created and maintained corporate web portals and internal business tools.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Created and maintained corporate web portals and internal business tools.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "9d2cab9c-ddea-4b6e-8829-564e1bef62fb",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built an internal company chat application using .NET/C# and web technologies.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built an internal company chat application using .NET/C# and web technologies.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "aa9ee49c-d5d5-4c65-a4ea-8c620d5a02a2",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Developed REST API endpoints for an ERP product delivered to company clients.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Developed REST API endpoints for an ERP product delivered to company clients.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "af9ab199-282a-4279-aa41-dbddc6b51c5f",
+    "parent": {
+     "type": "page_id",
+     "page_id": "a915c9c4-72da-4621-9115-08e8335de725"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Used jQuery for dynamic content manipulation and custom UI behaviours.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"00892e62-79d7-41e5-9216-5f6506b06d71\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "758c111b-7bda-4f88-8714-7e58a6ab7ef4",
+    "parent": {
+     "type": "page_id",
+     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Built responsive web layouts.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Built responsive web layouts.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "45f7c4b9-83c7-4037-9445-e67c3227b7d1",
+    "parent": {
+     "type": "page_id",
+     "page_id": "00892e62-79d7-41e5-9216-5f6506b06d71"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Specialised in cross-platform testing and refining CSS architectures for creative agency clients.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"b53e5d84-d8bf-4e9c-a97f-2932b3b5e472\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "685b63a1-249c-486d-b54d-16a63ebcf046",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Maintained and updated web assets.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Maintained and updated web assets.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "e43e242a-4307-426e-8b90-736799482173",
+    "parent": {
+     "type": "page_id",
+     "page_id": "b53e5d84-d8bf-4e9c-a97f-2932b3b5e472"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"e0c8a54f-318e-4fea-8aad-c0f164f8c381\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "763971c7-3866-4158-b901-84e51073abd6",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Refactored legacy web interfaces using SASS",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Refactored legacy web interfaces using SASS",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "a30df46d-28b6-4e43-b969-2ae807f480d6",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Optimised asset delivery",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Optimised asset delivery",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "423b04c3-e61d-4466-82d6-c72687d5010f",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Modernised the financial dashboard interface; focused on secure data rendering, a complete legacy-to-React refactor",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "933e2f33-32b5-4bea-bd47-84fcb4895c58",
+    "parent": {
+     "type": "page_id",
+     "page_id": "e0c8a54f-318e-4fea-8aad-c0f164f8c381"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Improved dashboard load performance by 35% through asset optimisation.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Improved dashboard load performance by 35% through asset optimisation.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "type": "block",
+  "block": {}
+ },
+ "blocks.children.list {\"block_id\":\"c5b5687a-a7c2-4e76-9a70-abd5f2b5f523\",\"page_size\":100}": {
+  "object": "list",
+  "results": [
+   {
+    "object": "block",
+    "id": "f678d476-fe47-4254-9a8a-075bc3bbe4e5",
+    "parent": {
+     "type": "page_id",
+     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Maintained and updated web assets.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Maintained and updated web assets.",
+       "href": null
+      }
+     ],
+     "color": "default"
+    },
+    "archived": false
+   },
+   {
+    "object": "block",
+    "id": "98e753d5-3ced-4cb2-bf03-1a1f8cb045ee",
+    "parent": {
+     "type": "page_id",
+     "page_id": "c5b5687a-a7c2-4e76-9a70-abd5f2b5f523"
+    },
+    "created_time": "2026-10-17T18:02:00.000Z",
+    "last_edited_time": "2026-10-17T18:02:00.000Z",
+    "created_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "last_edited_by": {
+     "object": "user",
+     "id": "00000000-0000-0000-0000-000000000000"
+    },
+    "has_children": false,
+    "in_trash": false,
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+     "rich_text": [
+      {
+       "type": "text",
+       "text": {
+        "content": "Ensured high-quality visual rendering and consistent performance across all pages.",
+        "link": null
+       },
+       "annotations": {
+        "bold": false,
+        "italic": false,
+        "strikethrough": false,
+        "underline": false,
+        "code": false,
+        "color": "default"
+       },
+       "plain_text": "Ensured high-quality visual rendering and consistent performance across all pages.",
        "href": null
       }
      ],
