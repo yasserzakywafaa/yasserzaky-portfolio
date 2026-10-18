@@ -4,8 +4,8 @@ Personal portfolio site. Built with the Next.js App Router on top of
 [`nextjs-api-boilerplate`](https://github.com/yasserzakywafaa/nextjs-api-boilerplate); **all content comes from Notion**
 (no names, text, photos, logos or PDFs live in this repo).
 
-The site is meant to be its own proof of Next.js work: the home page is a Server Component rendered per request from
-live Notion data, self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitemap and JSON-LD.
+The site is meant to be its own proof of Next.js work: the home page is a Server Component rendered from
+Notion data with ISR (60 s), self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitemap and JSON-LD.
 
 ## What's where
 
@@ -35,7 +35,7 @@ yarn dev                           # http://localhost:1601
 | --- | --- |
 | `GITHUB_PACKAGES_TOKEN` | Installing `@yasserzakywafaa/client-core` and `server-core` from GitHub Packages (`.npmrc`) |
 | `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata, sitemap, JSON-LD (defaults to `http://localhost:1601`) |
-| `NOTION_TOKEN` | **Required at runtime.** Notion internal-integration token (read-only, shared with the Resume page). Notion is the only content source; the build does not need it (pages are dynamic) |
+| `NOTION_TOKEN` | **Required at runtime.** Notion internal-integration token (read-only, shared with the Resume page). Notion is the only content source; a failed read at build does not fail the build |
 | `NOTION_RESUME_PAGE_ID` | Optional. Root Resume page (default `226cb2cdbd3d4145bf0fb3eacdfab63d`) |
 | `NOTION_WORK_DB_ID` / `NOTION_PROJECTS_DB_ID` / `NOTION_LANGUAGES_DB_ID` | Optional overrides; by default the databases are discovered from the page's `child_database` blocks |
 
@@ -66,23 +66,30 @@ anything missing in Notion is simply not rendered. Fix gaps in Notion, not here.
 
 The 📞 phone callout and the Hobbies DB are never read.
 
-### Live rendering, caching and failure handling
+### ISR (60 s), caching and failure handling
 
-`getResume()` (server-only) reads Notion with `@notionhq/client` on **every request** (no ISR, no data cache;
-`connection()` makes the page dynamic), validates with zod (`schema.ts`) and maps with `mapResume()`. React `cache`
-dedupes the read between `generateMetadata` and the page. An edit in Notion is live on the next page load.
+`getResume()` (server-only) reads Notion with `@notionhq/client`, validates with zod (`schema.ts`) and maps with
+`mapResume()`. The raw read is kept in the Next data cache (`unstable_cache`, 60 s, tag `resume`, one entry shared
+by the page, OG image and file proxies), and the page is ISR with `revalidate = 60`: visitors get the cached page
+from the edge, and the first visit after 60 s regenerates it in the background. An edit in Notion is live within
+about a minute.
 
-- **Timeouts**: 2.5 s per Notion call (one retry on 429/5xx), one retry of the whole read on a timeout or 5xx, and an 8 s ceiling overall.
-- **Notion down / too slow**: the page redirects to `/maintenance`, which `src/proxy.ts` serves with
-  `503` + `Retry-After: 120` + `noindex` + `no-store`, so search engines keep the last indexed page.
-- **Build**: does not touch Notion, so a Notion outage can't fail a deploy.
+- **Notion down during a regeneration**: the data cache returns the last good read (stale-if-error); if even that
+  is missing, the render throws and Next keeps serving the last good page. Visitors never see an error.
+- **Notion down at build** (no copy yet): the build does not fail; `/` is prerendered as a redirect to
+  `/maintenance` (served by `src/proxy.ts` with `503` + `Retry-After: 120` + `noindex` + `no-store`) and
+  regenerates from Notion on the first visit 60 s later.
+- **Timeouts**: 2.5 s per Notion call (one retry on 429/5xx), one retry of the whole read on a transient error,
+  8 s ceiling overall. Concurrent reads in one instance share a single in-flight request.
+- Favicons for rows without a Notion icon/cover are discovered inside the cached read; a row without any real
+  logo shows no avatar.
 
 Notion file proxies (`/avatar`, `/logo/<id>`, `/resume`, `/resume/plain`): Notion's signed file URLs expire, so
 the page never links them. It links `?v=<version>`, a short hash of the file's identity (Notion file path without the
-signature, or the external URL / row URL). A request whose `v` matches the current file is served
-`public, max-age=31536000, immutable`; replacing a file in Notion changes `v` on the next render, so updates are
-instant and visitors almost never reach Notion for images. Requests without `v` (or with a stale one) get the
-current file with `s-maxage=60`. `?download=1` on the resume routes forces a download.
+signature, or the external/favicon URL). The proxy takes the source URL from the cached read (no Notion call) and
+falls back to a fresh lookup if it has expired. A request whose `v` matches is served
+`public, max-age=31536000, immutable`, so the last good file keeps being served from the CDN and a change in
+Notion simply produces a new URL. Requests without `v` (or with a stale one) get `s-maxage=60`.
 
 ### Tests
 
