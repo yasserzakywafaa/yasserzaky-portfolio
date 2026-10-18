@@ -24,10 +24,30 @@ const withDeadline = <T,>(work: Promise<T>, ms: number): Promise<T> => {
   return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
 };
 
+/**
+ * In-flight read shared by everything that asks while it is running: generateMetadata and the page
+ * (which Next may render in separate passes, so React `cache` alone doesn't dedupe them) and visitors
+ * arriving at the same moment. Cleared as soon as it settles, so it never serves anything older than the
+ * read itself: every new request after that reads Notion again. Halves Notion calls per visit, which
+ * matters with Notion's ~3 requests/second limit (a full read is ~30 calls).
+ */
+let inflight: Promise<RawResume> | null = null;
+
 /** One uncached Notion read, validated by zod. Throws on any Notion error, invalid page or timeout. */
 export const fetchRawResume = (): Promise<RawResume> => {
+  if (inflight) return inflight;
   const { pageId, databaseIds } = notionEnv();
-  return withDeadline(fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds }), NOTION_DEADLINE_MS);
+  const started = Date.now();
+  const read = withDeadline(fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds }), NOTION_DEADLINE_MS)
+    .then((raw) => {
+      console.info(`[resume] Notion read ok in ${Date.now() - started}ms`);
+      return raw;
+    })
+    .finally(() => {
+      if (inflight === read) inflight = null;
+    });
+  inflight = read;
+  return read;
 };
 
 /**
