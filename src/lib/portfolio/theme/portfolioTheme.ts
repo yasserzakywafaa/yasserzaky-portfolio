@@ -106,6 +106,18 @@ export const portfolioTheme = createTheme({
                 "&:hover": { ...pixelHover["&:hover"], backgroundColor: pixel.fill, boxShadow: pixel.shadow },
               },
             },
+            {
+              // Secondary (outlined) buttons: same pixel chrome on the page surface.
+              props: { variant: "outlined" },
+              style: {
+                color: "var(--mui-palette-text-primary)",
+                backgroundColor: "var(--mui-palette-background-paper)",
+                border: `1px solid ${pixel.line}`,
+                boxShadow: pixel.shadowSm,
+                ...pixelHover,
+                "&:hover": { ...pixelHover["&:hover"], backgroundColor: "var(--mui-palette-background-paper)", borderColor: pixel.line, boxShadow: pixel.shadow },
+              },
+            },
           ],
         },
       },

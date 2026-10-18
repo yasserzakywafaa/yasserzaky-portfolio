@@ -72,7 +72,7 @@ const PortfolioPage = async () => {
       <PortfolioAppBar name={profile.name} navLinks={nav} />
 
       <Container component="main" id="main" maxWidth={false} sx={{ maxWidth: 720, pb: 16 }}>
-        <Hero profile={profile} resumes={resume.resumes} />
+        <Hero profile={profile} resumes={resume.resumes} hasContact={hasContact} />
         {profile.summary && <About summary={profile.summary} />}
 
         {resume.work.length > 0 && (

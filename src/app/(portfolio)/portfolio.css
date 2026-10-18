@@ -53,6 +53,7 @@ html[data-reveal="ready"] [data-reveal][data-revealed="true"] {
 }
 
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 ::selection { background: rgba(var(--mui-palette-primary-mainChannel) / 0.25); }
 :focus-visible,
 /* MUI ButtonBase resets outline on its focus class; two classes outrank that reset. */

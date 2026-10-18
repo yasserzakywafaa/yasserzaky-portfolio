@@ -1,13 +1,20 @@
 import Image from "next/image";
 import { Box, Button, Typography } from "@mui/material";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
+import MailOutlined from "@mui/icons-material/MailOutlined";
 
 import type { Profile, ResumeLink } from "@/src/lib/portfolio/resume/types";
 import TechChips from "./TechChips";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
-const Hero = ({ profile, resumes }: { profile: Profile; resumes: ResumeLink[] }) => {
-  const tagline = [profile.headline, profile.location].filter(Boolean).join(" · ");
+export interface HeroProps {
+  profile: Profile;
+  resumes: ResumeLink[];
+  /** Whether the page has a #contact section for the secondary "Contact" button to jump to. */
+  hasContact: boolean;
+}
+
+const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
   const [primary, ...more] = resumes;
   return (
     <Box component="section" id="top" aria-label="Introduction" sx={{ pt: { xs: 5, md: 8 }, scrollMarginTop: 80 }}>
@@ -16,9 +23,9 @@ const Hero = ({ profile, resumes }: { profile: Profile; resumes: ResumeLink[] })
           <Typography variant="h1" sx={{ mb: 1.25 }}>
             Hi, I&apos;m {profile.firstName}
           </Typography>
-          {tagline && (
-            <Typography sx={{ color: "text.secondary", fontSize: { xs: "1rem", md: "1.0625rem" }, lineHeight: 1.55, maxWidth: 480 }}>
-              {tagline}
+          {profile.headline && (
+            <Typography component="p" sx={{ color: "primary.main", fontWeight: 600, fontSize: { xs: "1.0625rem", md: "1.125rem" }, lineHeight: 1.45, maxWidth: 480 }}>
+              {profile.headline}
             </Typography>
           )}
 
@@ -46,26 +53,6 @@ const Hero = ({ profile, resumes }: { profile: Profile; resumes: ResumeLink[] })
             </Box>
           )}
 
-          {primary && (
-            <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5, mt: 2.5 }}>
-              <Button
-                variant="contained"
-                disableElevation
-                href={primary.href}
-                target="_blank"
-                rel="noopener"
-                startIcon={<DescriptionOutlined />}
-                sx={{ px: 2.25 }}
-              >
-                {primary.label}
-              </Button>
-              {more.map((r) => (
-                <Button key={r.href} variant="text" href={r.href} target="_blank" rel="noopener">
-                  {r.label}
-                </Button>
-              ))}
-            </Box>
-          )}
         </Box>
 
         {profile.avatar ? (
@@ -91,6 +78,35 @@ const Hero = ({ profile, resumes }: { profile: Profile; resumes: ResumeLink[] })
           )
         )}
       </Box>
+
+      {(primary || hasContact) && (
+        <Box className="hero-in" sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5, mt: 2.5, animationDelay: "40ms" }}>
+          {primary && (
+            <Button
+              variant="contained"
+              disableElevation
+              href={primary.href}
+              target="_blank"
+              rel="noopener"
+              startIcon={<DescriptionOutlined />}
+              sx={{ px: 2.25 }}
+            >
+              {primary.label}
+            </Button>
+          )}
+          {/* Plain in-page anchor: works without JS; smooth scrolling comes from CSS and is off for reduced motion. */}
+          {hasContact && (
+            <Button variant="outlined" href="#contact" startIcon={<MailOutlined />} sx={{ px: 2.25 }}>
+              Contact
+            </Button>
+          )}
+          {more.map((r) => (
+            <Button key={r.href} variant="text" href={r.href} target="_blank" rel="noopener">
+              {r.label}
+            </Button>
+          ))}
+        </Box>
+      )}
 
       {profile.focus.length > 0 && (
         <Box className="hero-in" sx={{ mt: 2.75, animationDelay: "80ms" }}>
