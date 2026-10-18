@@ -25,16 +25,24 @@ export const GET = async (request: Request, { params }: { params: Promise<{ id: 
   if (!ROW_ID.test(id)) return notFound();
 
   const raw = await cachedRaw();
-  const row = raw ? [...raw.workExperiences, ...raw.projects].find((r) => r.id === id) : undefined;
-  if (raw && (!row || !row.iconSource)) return notFound();
+  const v = new URL(request.url).searchParams.get("v");
+  const cachedRow = raw ? [...raw.workExperiences, ...raw.projects].find((r) => r.id === id) : undefined;
+  // The proxies' copy can be up to 45 min old: a row or logo it doesn't know yet (new row, changed
+  // logo -> new `v`) is looked up fresh instead of 404ing.
+  const row = cachedRow?.iconSource && (!v || v === cachedRow.logoVersion) ? cachedRow : undefined;
 
   let version = row?.logoVersion ?? null;
+  let missing = false;
   try {
     const res = await fetchFromSources(
       [
         async () => row?.logoUrl,
         async () => {
-          const fresh = await freshRowLogo(id);
+          const fresh = await freshRowLogo(id).catch((error: { code?: string }) => {
+            if (error?.code === "object_not_found" || error?.code === "validation_error") return null;
+            throw error;
+          });
+          if (!fresh?.url) missing = true;
           version = fresh?.version ?? version;
           return fresh?.url;
         },
@@ -55,6 +63,7 @@ export const GET = async (request: Request, { params }: { params: Promise<{ id: 
       return image(new Uint8Array(bytes), type, cacheControl);
     }
   } catch (error) {
+    if (missing) return notFound(); // not a resume row, or a row without a logo
     // Notion and the image host both unreachable and nothing cached at the edge: uncached 503, so the
     // next request retries (a previously served version stays cached at the CDN).
     console.error(`[logo] ${id}:`, error instanceof Error ? error.message : error);

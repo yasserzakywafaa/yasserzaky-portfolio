@@ -247,6 +247,40 @@ describe("favicon logos", () => {
   });
 });
 
+describe("rows are never dropped for a broken link or a missing logo", () => {
+  it("renders a project and a work row whose URL is unreachable: card kept, link as-is, no icon", async () => {
+    const unreachable = async () => {
+      throw new TypeError("fetch failed: getaddrinfo ENOTFOUND");
+    };
+    const raw = {
+      _meta: { rootPageId: "x", pageLastEditedAt: "2026-01-01T00:00:00Z", fetchedAt: "2026-01-01T00:00:00Z" },
+      page: { title: "Jane Doe - Resume", hasAvatar: false, heading: "", summary: "", callouts: {}, education: [], skills: [] },
+      workExperiences: [
+        { id: "w1", Name: "🧳 Old Agency", "Job Title": "Dev", Location: [], "Start Date": { start: "2016-01-01", end: "2017-01-01" }, URL: "🔗 http://old-agency.invalid", "Multi-select": [], highlights: ["Built things."], iconSource: "favicon", logoUrl: null, logoVersion: null },
+      ],
+      projects: [
+        { id: "p1", Name: "🎯 Old Project", "Job Title": "Frontend Developer", Description: "Gone since 2017.", URL: "🔗 www.old-project.invalid", "Multi-select": ["HTML"], featured: false, order: 140, createdAt: "2017-01-01T00:00:00Z", iconSource: "favicon", logoUrl: null, logoVersion: null },
+        { id: "p2", Name: "🎯 No URL", "Job Title": "", Description: "", URL: null, "Multi-select": [], featured: false, order: 150, createdAt: "2017-01-01T00:00:00Z", iconSource: null, logoUrl: null, logoVersion: null },
+      ],
+      languages: [],
+      resumeFiles: [],
+    } as unknown as RawResume;
+    const resolved = await resolveFavicons(raw, unreachable as unknown as typeof fetch);
+    const r = mapResume(resolved, { renderedAt });
+    expect(r.projects.map((p) => p.name)).toEqual(["Old Project", "No URL"]);
+    expect(r.projects[0]).toMatchObject({ url: "https://www.old-project.invalid", icon: null });
+    expect(r.projects[1]).toMatchObject({ url: null, icon: null });
+    expect(r.work).toHaveLength(1);
+    expect(r.work[0]).toMatchObject({ company: "Old Agency", url: "http://old-agency.invalid", logo: null });
+  });
+
+  it("keeps MaGIC (old project, URL now 404) from the recorded Notion page", async () => {
+    const r = mapResume(await read(recording), { renderedAt });
+    expect(r.projects.map((p) => p.name)).toContain("MaGIC");
+    expect(r.projects.find((p) => p.name === "MaGIC")).toMatchObject({ url: "https://www.mymagic.my" });
+  });
+});
+
 describe("file versions (cache-busting keys)", () => {
   it("ignores Notion's per-read signature but changes when the file is replaced", () => {
     const f = (url: string) => ({ type: "file", file: { url } });

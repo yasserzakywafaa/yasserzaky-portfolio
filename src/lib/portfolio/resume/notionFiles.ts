@@ -3,7 +3,7 @@ import "server-only";
 import type { PageObjectResponse } from "@notionhq/client";
 
 import { faviconForRowUrl } from "./favicon";
-import { getRawResume } from "./getResume";
+import { getRawResumeForFiles } from "./getResume";
 import { notionClient, notionEnv } from "./notionEnv";
 import { fileVersion, findResumeFiles, listChildren, propText, rowLogoSource, rowLogoVersion, versionOf } from "./notionSource";
 
@@ -23,8 +23,8 @@ export const fileCacheControl = (request: Request, current: string | null) => {
 
 export const NO_STORE = "no-store";
 
-/** The shared cached Notion read (data cache, 60 s), or null if there is none and Notion is down. */
-export const cachedRaw = () => getRawResume().catch(() => null);
+/** The file proxies' cached Notion read (data cache, 45 min), or null if there is none and Notion is down. */
+export const cachedRaw = () => getRawResumeForFiles().catch(() => null);
 
 type Source = () => Promise<string | null | undefined>;
 
@@ -72,13 +72,21 @@ export const freshResumeFile = async (index: number) => {
 export const resumePdfResponse = async (request: Request, index: number) => {
   try {
     const raw = await cachedRaw();
-    const cached = raw ? raw.resumeFiles[index] : undefined;
-    if (raw && !cached) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
+    const v = new URL(request.url).searchParams.get("v");
+    // The proxies' copy can be up to 45 min old: a replaced PDF (new `v`) is looked up fresh.
+    const candidate = raw ? raw.resumeFiles[index] : undefined;
+    const cached = candidate && (!v || v === candidate.version) ? candidate : undefined;
     let fresh: Awaited<ReturnType<typeof freshResumeFile>> | undefined;
-    const upstream = await fetchFromSources(
-      [async () => cached?.url, async () => (fresh = await freshResumeFile(index))?.url],
-      (res) => res.ok && !!res.body,
-    );
+    let upstream: Response;
+    try {
+      upstream = await fetchFromSources(
+        [async () => cached?.url, async () => (fresh = await freshResumeFile(index))?.url],
+        (res) => res.ok && !!res.body,
+      );
+    } catch (error) {
+      if (fresh === null) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
+      throw error;
+    }
     const fileName = cached?.fileName ?? fresh?.fileName ?? "resume.pdf";
     const version = cached?.version ?? fresh?.version ?? null;
     const download = new URL(request.url).searchParams.get("download") === "1";

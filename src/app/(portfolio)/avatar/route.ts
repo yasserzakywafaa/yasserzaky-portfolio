@@ -40,11 +40,13 @@ export const GET = async (request: Request) => {
   let type: string;
   try {
     const raw = await cachedRaw();
-    if (raw && !raw.page.hasAvatar) return new Response("No avatar in Notion", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
-    version = raw?.page.avatarVersion ?? null;
+    const v = new URL(request.url).searchParams.get("v");
+    // The proxies' copy can be up to 45 min old: a new photo (new `v`) is looked up fresh.
+    const cached = raw && (!v || v === raw.page.avatarVersion) ? raw.page : null;
+    version = cached?.avatarVersion ?? null;
     const res = await fetchFromSources(
       [
-        async () => raw?.page.avatarUrl,
+        async () => cached?.avatarUrl,
         async () => {
           const fresh = await freshAvatar();
           version = fresh.version;

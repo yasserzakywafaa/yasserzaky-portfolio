@@ -97,6 +97,18 @@ export const getRawResume = unstable_cache(
 );
 
 /**
+ * Copy of the same read for the file proxies (/avatar, /logo, /resume), refreshed every 45 min instead of
+ * 60 s. In a route handler a stale entry is refreshed in the background by *every* request that sees it,
+ * across function instances; with a 60 s window, a page's 30+ logo requests would each start a full
+ * Notion read (~30 calls) and trip the rate limit. The proxies only need file URLs, and Notion's signed
+ * URLs live ~1 h; an expired one falls back to a fresh lookup of just that file.
+ */
+export const getRawResumeForFiles = unstable_cache(readResume, ["resume-raw-files-v5"], {
+  revalidate: 45 * 60,
+  tags: [RESUME_CACHE_TAG],
+});
+
+/**
  * Single entry point for resume content (server-only, Notion is the only source). The page is ISR with
  * a 60 s window (page.tsx); React `cache` dedupes within one render.
  */
