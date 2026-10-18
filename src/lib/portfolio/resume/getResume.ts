@@ -27,8 +27,12 @@ const withDeadline = <T,>(work: Promise<T>, ms: number): Promise<T> => {
 /** Leave this much of the deadline for the retry of a failed first attempt. */
 const RETRY_HEADROOM_MS = 3000;
 
-/** Notion errors worth one retry: timeouts, rate limits, 5xx, network errors. Not auth, not-found or bad data. */
-const PERMANENT = new Set(["unauthorized", "restricted_resource", "object_not_found", "validation_error", "invalid_request", "invalid_json"]);
+/**
+ * Notion errors worth one whole-read retry: timeouts, 5xx, network errors. Not auth, not-found or bad
+ * data, and not rate limits: the client already retried those once, and another ~30 calls into an
+ * exhausted rate-limit bucket only makes the next visitor fail too.
+ */
+const PERMANENT = new Set(["unauthorized", "restricted_resource", "object_not_found", "validation_error", "invalid_request", "invalid_json", "rate_limited"]);
 const isTransient = (error: unknown) => {
   if (error instanceof Error && error.name === "ZodError") return false;
   const code = (error as { code?: string } | null)?.code;
@@ -54,7 +58,7 @@ export const fetchRawResume = (): Promise<RawResume> => {
     try {
       return await attempt();
     } catch (error) {
-      // One whole-read retry for a transient failure (a single slow call, a 429/5xx burst) while the
+      // One whole-read retry for a transient failure (a single slow call, a 5xx) while the
       // deadline still leaves room for a typical ~1.5 s read.
       if (!isTransient(error) || Date.now() - started > NOTION_DEADLINE_MS - RETRY_HEADROOM_MS) throw error;
       console.warn("[resume] retrying Notion read:", error instanceof Error ? error.message : error);

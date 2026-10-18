@@ -72,7 +72,7 @@ The 📞 phone callout and the Hobbies DB are never read.
 `connection()` makes the page dynamic), validates with zod (`schema.ts`) and maps with `mapResume()`. React `cache`
 dedupes the read between `generateMetadata` and the page. An edit in Notion is live on the next page load.
 
-- **Timeouts**: 2.5 s per Notion call (one retry on 429/5xx), one retry of the whole read on a transient error, and an 8 s ceiling overall.
+- **Timeouts**: 2.5 s per Notion call (one retry on 429/5xx), one retry of the whole read on a timeout or 5xx, and an 8 s ceiling overall.
 - **Notion down / too slow**: the page redirects to `/maintenance`, which `src/proxy.ts` serves with
   `503` + `Retry-After: 120` + `noindex` + `no-store`, so search engines keep the last indexed page.
 - **Build**: does not touch Notion, so a Notion outage can't fail a deploy.
