@@ -75,7 +75,7 @@ const FeaturedCard = ({ p }: { p: ProjectItem }) => (
     data-reveal=""
     sx={{ ...cardSx, flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "flex-start", sm: "center" }, gap: { xs: 1.75, sm: 2.5 }, p: { xs: 2, sm: 2.5 } }}
   >
-    <LogoTile logo={p.icon} name={p.name} width={132} height={88} />
+    <LogoTile logo={p.icon} width={132} height={88} />
     <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 0.75, width: "100%" }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 1 }}>
         <Title p={p} size="1.125rem" />
@@ -97,7 +97,7 @@ const FeaturedCard = ({ p }: { p: ProjectItem }) => (
 const CompactCard = ({ p }: { p: ProjectItem }) => (
   <Box component="article" data-reveal="" sx={{ ...cardSx, flexDirection: "column", gap: 1, p: 1.75, height: "100%" }}>
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-      <LogoTile logo={p.icon} name={p.name} width={54} height={36} />
+      <LogoTile logo={p.icon} width={54} height={36} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Title p={p} size="0.9375rem" />
         {p.role && (

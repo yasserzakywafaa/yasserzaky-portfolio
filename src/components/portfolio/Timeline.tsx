@@ -2,7 +2,7 @@ import { Box, Link, Typography } from "@mui/material";
 
 import LogoTile from "./LogoTile";
 import TechChips from "./TechChips";
-import { hostOf, initials } from "./format";
+import { hostOf } from "./format";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
 export interface TimelineEntry {
@@ -22,18 +22,12 @@ const LOGO = { width: 56, height: 40 };
 
 /**
  * Magic UI "resume card": avatar, name/role, dates; expands (native <details>, no JS) to show highlights.
- * avatar="logo": real logos only. A row without one shows no avatar, but keeps the text column aligned
- * with its siblings (empty gutter) when any row in the list has a logo. avatar="initials": circle monogram.
+ * Real logos only: a row without one shows no avatar (never an initials tile). It keeps the text column
+ * aligned with its siblings (empty gutter) when any row in the list has a logo; with no logos at all,
+ * the text starts flush left.
  */
-const Timeline = ({
-  items,
-  avatar = "initials",
-}: {
-  items: TimelineEntry[];
-  avatar?: "initials" | "logo";
-}) => {
-  const gutter =
-    avatar === "initials" ? 40 : items.some((it) => it.logo) ? LOGO.width : 0;
+const Timeline = ({ items }: { items: TimelineEntry[] }) => {
+  const gutter = items.some((it) => it.logo) ? LOGO.width : 0;
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
       {items.map((it) => {
@@ -43,40 +37,12 @@ const Timeline = ({
           <Box
             sx={{ display: "flex", gap: 1.5, alignItems: "center", py: 1.25 }}
           >
-            {avatar === "logo" ? (
-              it.logo ? (
-                <LogoTile
-                  logo={it.logo}
-                  name={it.title}
-                  {...LOGO}
-                  fallback="none"
-                />
-              ) : (
-                gutter > 0 && (
-                  <Box aria-hidden sx={{ flex: "none", width: gutter }} />
-                )
-              )
+            {it.logo ? (
+              <LogoTile logo={it.logo} {...LOGO} />
             ) : (
-              <Box
-                aria-hidden
-                sx={{
-                  flex: "none",
-                  width: 40,
-                  height: 40,
-                  borderRadius: 0,
-                  border: "1px solid",
-                  borderColor: pixel.line,
-                  boxShadow: pixel.shadowSm,
-                  bgcolor: "background.paper",
-                  display: "grid",
-                  placeItems: "center",
-                  fontWeight: 700,
-                  fontSize: "0.75rem",
-                  letterSpacing: "0.02em",
-                }}
-              >
-                {initials(it.title)}
-              </Box>
+              gutter > 0 && (
+                <Box aria-hidden sx={{ flex: "none", width: gutter }} />
+              )
             )}
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Typography

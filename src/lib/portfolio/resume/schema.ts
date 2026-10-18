@@ -39,7 +39,7 @@ export const rawProjectSchema = z.object({
   createdAt: z.string(),
   /**
    * Where the card logo comes from: the row's page icon (file/external), else its cover, else the
-   * favicon of the project URL (discovered by the /logo proxy), else null (monogram). Never a signed URL.
+   * favicon of the project URL (discovered by the /logo proxy), else null (no logo tile). Never a signed URL.
    */
   iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
   logoVersion: z.string().nullable().default(null),

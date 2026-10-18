@@ -1,6 +1,5 @@
 import type { EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
 import {
-  initialsOf,
   normalizeLocation,
   normalizeTech,
   normalizeUrl,
@@ -97,7 +96,6 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
     profile: {
       name,
       firstName: name.split(/\s+/)[0] ?? name,
-      initials: initialsOf(name),
       headline: stripEmoji(raw.page.heading),
       summary: raw.page.summary.trim(),
       location: stripEmoji(c.location),

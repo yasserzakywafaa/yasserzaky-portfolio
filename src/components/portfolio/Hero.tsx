@@ -55,7 +55,7 @@ const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
 
         </Box>
 
-        {profile.avatar ? (
+        {profile.avatar && (
           <Box
             sx={{
               flex: "none",
@@ -70,12 +70,6 @@ const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
           >
             <Image src={profile.avatar.src} alt={profile.avatar.alt} width={232} height={232} priority unoptimized style={{ width: "100%", height: "100%", objectFit: "cover", maxWidth: "none" }} />
           </Box>
-        ) : (
-          profile.initials && (
-            <Box aria-hidden sx={{ flex: "none", width: { xs: 84, sm: 116 }, height: { xs: 84, sm: 116 }, borderRadius: 0, border: "1px solid", borderColor: pixel.line, boxShadow: pixel.shadow, display: "grid", placeItems: "center", bgcolor: pixel.fill, color: pixel.onFill, fontWeight: 700, fontSize: 30 }}>
-              {profile.initials}
-            </Box>
-          )
         )}
       </Box>
 

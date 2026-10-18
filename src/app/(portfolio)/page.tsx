@@ -110,7 +110,6 @@ const PortfolioPage = async () => {
                 tag: w.period && w.period.end === null ? "Now" : undefined,
                 logo: w.logo,
               }))}
-              avatar="logo"
             />
           </Section>
         )}

@@ -34,12 +34,3 @@ export const hostOf = (url: string | null) => {
     return null;
   }
 };
-
-export const initials = (name: string) =>
-  name
-    .replace(/\(.*?\)/g, "")
-    .split(/\s+/)
-    .filter((w) => /^[A-Za-z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");

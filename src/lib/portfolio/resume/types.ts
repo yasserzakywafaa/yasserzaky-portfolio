@@ -26,7 +26,6 @@ export interface ResumeLink {
 export interface Profile {
   name: string;
   firstName: string;
-  initials: string;
   headline: string;
   summary: string;
   location: string;
@@ -73,7 +72,7 @@ export interface ProjectItem {
   url: string | null;
   tech: string[];
   featured: boolean;
-  /** Proxied logo (`/project-icon/<id>`), or null -> the card renders an initials monogram. */
+  /** Proxied logo (`/project-icon/<id>`), or null -> no logo tile (never an initials monogram). */
   icon: { src: string; alt: string } | null;
 }
 

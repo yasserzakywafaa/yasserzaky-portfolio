@@ -51,6 +51,10 @@ describe("Notion reader + mapper (recorded API responses)", () => {
     const raw = await read(recording, calls);
     const r = mapResume(raw, { renderedAt });
 
+    // No initials anywhere in the model: rows/profile get a real logo/photo or nothing.
+    expect(r.profile).not.toHaveProperty("initials");
+    for (const e of r.education) expect(Object.keys(e).sort()).toEqual(["degree", "location", "notes", "period", "school"]);
+
     expect(r.profile).toMatchObject({
       name: "Yasser Zaky",
       firstName: "Yasser",
