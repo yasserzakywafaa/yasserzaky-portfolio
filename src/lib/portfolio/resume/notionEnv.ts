@@ -18,6 +18,7 @@ export const notionEnv = () => ({
 export const notionClient = () => {
   const { token } = notionEnv();
   if (!token) throw new Error("NOTION_TOKEN is not set; the portfolio has no content without Notion.");
-  // Per-call timeout + one quick retry (429/5xx); the whole read is also capped (getResume.ts).
-  return new Client({ auth: token, timeoutMs: 5_000, retry: { maxRetries: 1, initialRetryDelayMs: 300, maxRetryDelayMs: 1_000 } });
+  // Per-call timeout (typical call ~200-400 ms; a stuck one fails fast so the whole read can be retried)
+  // + one quick retry on 429/5xx; the whole read is capped at 8 s (getResume.ts).
+  return new Client({ auth: token, timeoutMs: 2_500, retry: { maxRetries: 1, initialRetryDelayMs: 300, maxRetryDelayMs: 1_000 } });
 };

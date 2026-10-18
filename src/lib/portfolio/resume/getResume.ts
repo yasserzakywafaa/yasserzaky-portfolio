@@ -10,9 +10,9 @@ import type { RawResume } from "./schema";
 import type { Resume } from "./types";
 
 /**
- * Hard ceiling for one full Notion read (all page blocks + databases). Each Notion HTTP call also has
- * its own timeout and at most one retry (notionEnv.ts); past this deadline the visitor gets the
- * maintenance page instead of waiting.
+ * Hard ceiling for one full Notion read (all page blocks + databases), including one retry of the whole
+ * read on a transient error. Each Notion HTTP call also has its own short timeout and one 429/5xx retry
+ * (notionEnv.ts). Past this deadline the visitor gets the maintenance page instead of waiting.
  */
 export const NOTION_DEADLINE_MS = 8000;
 
@@ -22,6 +22,17 @@ const withDeadline = <T,>(work: Promise<T>, ms: number): Promise<T> => {
     timer = setTimeout(() => reject(new Error(`Notion read exceeded ${ms}ms`)), ms);
   });
   return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
+};
+
+/** Leave this much of the deadline for the retry of a failed first attempt. */
+const RETRY_HEADROOM_MS = 3000;
+
+/** Notion errors worth one retry: timeouts, rate limits, 5xx, network errors. Not auth, not-found or bad data. */
+const PERMANENT = new Set(["unauthorized", "restricted_resource", "object_not_found", "validation_error", "invalid_request", "invalid_json"]);
+const isTransient = (error: unknown) => {
+  if (error instanceof Error && error.name === "ZodError") return false;
+  const code = (error as { code?: string } | null)?.code;
+  return !code || !PERMANENT.has(code);
 };
 
 /**
@@ -38,7 +49,19 @@ export const fetchRawResume = (): Promise<RawResume> => {
   if (inflight) return inflight;
   const { pageId, databaseIds } = notionEnv();
   const started = Date.now();
-  const read = withDeadline(fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds }), NOTION_DEADLINE_MS)
+  const attempt = () => fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds });
+  const readOnce = async () => {
+    try {
+      return await attempt();
+    } catch (error) {
+      // One whole-read retry for a transient failure (a single slow call, a 429/5xx burst) while the
+      // deadline still leaves room for a typical ~1.5 s read.
+      if (!isTransient(error) || Date.now() - started > NOTION_DEADLINE_MS - RETRY_HEADROOM_MS) throw error;
+      console.warn("[resume] retrying Notion read:", error instanceof Error ? error.message : error);
+      return attempt();
+    }
+  };
+  const read = withDeadline(readOnce(), NOTION_DEADLINE_MS)
     .then((raw) => {
       console.info(`[resume] Notion read ok in ${Date.now() - started}ms`);
       return raw;
