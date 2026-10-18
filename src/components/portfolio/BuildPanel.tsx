@@ -6,15 +6,21 @@ import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { formatLisbon } from "./format";
 import RelativeTime from "./RelativeTime";
 import Section from "./Section";
+import TechChips from "./TechChips";
 
 /** Recruiter-skimmable Next.js showcase: what the site does, not a spec sheet. */
+const HOURS = SITE.revalidateSeconds / 3600;
+
 const POINTS: { k: string; v: React.ReactNode }[] = [
-  { k: "Server Components", v: <>Next.js 16 App Router, rendered on the server. <b>Notion is the CMS</b>: every word on this page is read from it and validated with zod.</> },
-  { k: "ISR", v: <>Static HTML refreshed every <b>{SITE.revalidateSeconds / 3600}h</b>, plus on-demand revalidation by cache tag when the content changes.</> },
-  { k: "Image proxies", v: <>Notion file URLs expire, so logos and the portrait go through route handlers that convert to <b>WebP</b> once and serve from the CDN.</> },
-  { k: "Resilient", v: <>If Notion fails, the last good page keeps serving; with no good page at all, a <b>maintenance screen</b> takes over.</> },
-  { k: "Quality", v: <>Lighthouse accessibility <b>100</b>, layout shift <b>0</b>, axe-clean in light and dark.</> },
+  { k: "Server-rendered", v: <>Built with the Next.js App Router. Pages are rendered on the server, so they load fast and read well <b>even without JavaScript</b>.</> },
+  { k: "Notion is the CMS", v: <>Every word is pulled from Notion and checked before it&apos;s shown. Editing the resume in Notion <b>updates the site</b>.</> },
+  { k: "Fresh and fast", v: <>The page is pre-built and refreshed <b>every {HOURS === 1 ? "hour" : `${HOURS} hours`}</b>, or right away when the content changes.</> },
+  { k: "Light images", v: <>Logos and the photo are converted to <b>small WebP files</b> once and served from a global CDN.</> },
+  { k: "Built to last", v: <>If Notion is ever down, the last good version stays online. Accessibility score <b>100</b>, no layout shift.</> },
 ];
+
+/** Library names live here as small tags, not in the prose. */
+const STACK = ["Next.js 16", "React 19", "TypeScript", "Server Components", "ISR", "Notion API", "MUI"];
 
 const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
   <Section id="built" title="How this site is built">
@@ -39,6 +45,9 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
             </span>
           </Box>
         ))}
+      </Box>
+      <Box sx={{ mt: 2 }}>
+        <TechChips items={STACK} />
       </Box>
       <Box sx={{ mt: 2, pt: 1.5, borderTop: "1px solid", borderColor: "divider", fontFamily: monoFamily, fontSize: "0.72rem", color: "text.secondary" }}>
         content refreshed from Notion <RelativeTime iso={meta.renderedAt} />
