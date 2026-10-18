@@ -25,14 +25,28 @@ const LOGO = { width: 56, height: 40 };
  * Real logos only: a row without one shows no avatar (never an initials tile). It keeps the text column
  * aligned with its siblings (empty gutter) when any row in the list has a logo; with no logos at all,
  * the text starts flush left.
+ *
+ * collapsible={false}: every row is static: no <details>, no chevron, the details always visible.
  */
-const Timeline = ({ items }: { items: TimelineEntry[] }) => {
+const Timeline = ({
+  items,
+  collapsible = true,
+}: {
+  items: TimelineEntry[];
+  collapsible?: boolean;
+}) => {
   const gutter = items.some((it) => it.logo) ? LOGO.width : 0;
   return (
     <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0 }}>
       {items.map((it) => {
-        const expandable = Boolean(it.bullets?.length || it.tech?.length);
         const host = hostOf(it.url ?? null);
+        const hasBody = Boolean(
+          it.bullets?.length ||
+          it.tech?.length ||
+          (!collapsible && (it.location || host)),
+        );
+        const expandable =
+          collapsible && Boolean(it.bullets?.length || it.tech?.length);
         const header = (
           <Box
             sx={{ display: "flex", gap: 1.5, alignItems: "center", py: 1.25 }}
@@ -116,6 +130,57 @@ const Timeline = ({ items }: { items: TimelineEntry[] }) => {
           </Box>
         );
 
+        const body = (
+          <Box
+            sx={{
+              pl: { xs: 0, sm: gutter ? `${gutter + 12}px` : 0 },
+              pb: 2,
+            }}
+          >
+            {(it.location || host) && (
+              <Typography
+                sx={{
+                  fontSize: "0.75rem",
+                  color: "text.secondary",
+                  mb: 1,
+                }}
+              >
+                {it.location}
+                {it.location && host ? " · " : ""}
+                {host && it.url && (
+                  <Link
+                    href={it.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{ color: "text.secondary" }}
+                  >
+                    {host} ↗
+                  </Link>
+                )}
+              </Typography>
+            )}
+            {it.bullets && it.bullets.length > 0 && (
+              <Box
+                component="ul"
+                sx={{
+                  m: 0,
+                  mb: 1.5,
+                  pl: 2.25,
+                  color: "text.secondary",
+                  fontSize: "0.875rem",
+                  lineHeight: 1.6,
+                  "& li": { mb: 0.5 },
+                }}
+              >
+                {it.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </Box>
+            )}
+            {it.tech && <TechChips items={it.tech} />}
+          </Box>
+        );
+
         return (
           <Box
             component="li"
@@ -138,57 +203,13 @@ const Timeline = ({ items }: { items: TimelineEntry[] }) => {
                 }}
               >
                 <Box component="summary">{header}</Box>
-                <Box
-                  sx={{
-                    pl: { xs: 0, sm: gutter ? `${gutter + 12}px` : 0 },
-                    pb: 2,
-                  }}
-                >
-                  {(it.location || host) && (
-                    <Typography
-                      sx={{
-                        fontSize: "0.75rem",
-                        color: "text.secondary",
-                        mb: 1,
-                      }}
-                    >
-                      {it.location}
-                      {it.location && host ? " · " : ""}
-                      {host && it.url && (
-                        <Link
-                          href={it.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          sx={{ color: "text.secondary" }}
-                        >
-                          {host} ↗
-                        </Link>
-                      )}
-                    </Typography>
-                  )}
-                  {it.bullets && it.bullets.length > 0 && (
-                    <Box
-                      component="ul"
-                      sx={{
-                        m: 0,
-                        mb: 1.5,
-                        pl: 2.25,
-                        color: "text.secondary",
-                        fontSize: "0.875rem",
-                        lineHeight: 1.6,
-                        "& li": { mb: 0.5 },
-                      }}
-                    >
-                      {it.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </Box>
-                  )}
-                  {it.tech && <TechChips items={it.tech} />}
-                </Box>
+                {body}
               </Box>
             ) : (
-              header
+              <>
+                {header}
+                {hasBody && body}
+              </>
             )}
           </Box>
         );

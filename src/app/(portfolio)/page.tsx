@@ -128,6 +128,7 @@ const PortfolioPage = async () => {
                 location: e.location,
                 bullets: e.notes,
               }))}
+              collapsible={false}
             />
           </Section>
         )}

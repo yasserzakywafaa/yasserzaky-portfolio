@@ -48,3 +48,26 @@ describe("no initials tiles anywhere (real logos or nothing)", () => {
     expect(visibleText(html)).not.toMatch(/\b(CF|CC|MG)\b/);
   });
 });
+
+describe("education is static (never collapsible)", () => {
+  const rows: TimelineEntry[] = [
+    { ...education[0]!, location: "Cyberjaya, Malaysia", bullets: ["First class honours"] },
+    education[1]!,
+  ];
+
+  it("collapsible={false}: no <details>/<summary>, no chevron, notes and location always in the markup", () => {
+    const html = renderToStaticMarkup(<Timeline items={rows} collapsible={false} />);
+    expect(html).not.toMatch(/<details|<summary/);
+    expect(html).not.toContain("chev");
+    expect(visibleText(html)).toContain("First class honours");
+    expect(visibleText(html)).toContain("Cyberjaya, Malaysia");
+    expect(visibleText(html)).toContain("BSc Software Engineering");
+    expect(visibleText(html)).toContain("2010 – 2014");
+  });
+
+  it("work rows keep the expandable <details> behaviour by default", () => {
+    const html = renderToStaticMarkup(<Timeline items={rows} />);
+    expect(html).toContain("<details");
+    expect(html).toContain("chev");
+  });
+});
