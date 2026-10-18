@@ -55,8 +55,3 @@ bash
 Unarchive on GitHub (Settings → General → Unarchive)
 Or clone at archive commit:
 git clone --branch archive-final-readme https://github.com/yasserzakywafaa/nextjs-nodejs-boilerplate.git
-
----
-
-Maintained by: Yasser Zaky (@yasserzakywafaa)
-Portfolio: (https://yasserzaky.com)
