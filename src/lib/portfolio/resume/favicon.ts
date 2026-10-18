@@ -1,3 +1,5 @@
+import { versionOf } from "./notionSource";
+import type { RawResume } from "./schema";
 import { SITE } from "../site";
 
 type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
@@ -69,8 +71,7 @@ const HIT_TTL_MS = 6 * 3600_000;
 const MISS_TTL_MS = 3600_000;
 
 /**
- * Favicon for a row's URL property (rows with neither a Notion icon nor a cover). Runs only inside the
- * /logo proxy, never on the page request, so a slow or dead site can't delay the page. Never throws.
+ * Favicon for a row's URL property (rows with neither a Notion icon nor a cover). Never throws.
  */
 export const faviconForRowUrl = async (rawUrl: string | null | undefined, fetcher: Fetcher = fetch): Promise<string | null> => {
   const site = urlOfRow(rawUrl);
@@ -80,4 +81,19 @@ export const faviconForRowUrl = async (rawUrl: string | null | undefined, fetche
   const url = await discoverFavicon(site, fetcher);
   memo.set(site, { url, at: Date.now() });
   return url;
+};
+
+/**
+ * Resolves favicons for rows that have neither a Notion icon nor a cover (part of the cached Notion read,
+ * so it runs in the background regeneration, never on a visitor's request). A row whose favicon can't be
+ * found loses its logo: no avatar, never an initials tile.
+ */
+export const resolveFavicons = async (raw: RawResume, fetcher: Fetcher = fetch): Promise<RawResume> => {
+  const fix = async <T extends { iconSource: string | null; logoUrl: string | null; logoVersion: string | null; URL?: string | null }>(row: T): Promise<T> => {
+    if (row.iconSource !== "favicon") return row;
+    const url = await faviconForRowUrl(row.URL, fetcher);
+    return url ? { ...row, logoUrl: url, logoVersion: versionOf(url) } : { ...row, iconSource: null, logoUrl: null, logoVersion: null };
+  };
+  const [workExperiences, projects] = await Promise.all([Promise.all(raw.workExperiences.map(fix)), Promise.all(raw.projects.map(fix))]);
+  return { ...raw, workExperiences, projects };
 };

@@ -4,19 +4,20 @@ import type { ResumeMeta } from "@/src/lib/portfolio/resume/types";
 import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { formatLisbon } from "./format";
 import Section from "./Section";
+import RelativeTime from "./RelativeTime";
 import TechChips from "./TechChips";
 
 /** Recruiter-skimmable Next.js showcase: what the site does, not a spec sheet. */
 const POINTS: { k: string; v: React.ReactNode }[] = [
   { k: "Server-rendered", v: <>Built with the Next.js App Router. Pages are rendered on the server, so they load fast and read well <b>even without JavaScript</b>.</> },
   { k: "Notion is the CMS", v: <>Every word and image comes from Notion and is checked before it&apos;s shown. Nothing about me is <b>hardcoded</b> in the code.</> },
-  { k: "Always live", v: <>Each visit reads the resume <b>straight from Notion</b>, so an edit there shows up on the next page load.</> },
+  { k: "Fresh within a minute", v: <>Pages refresh from Notion <b>every 60 seconds</b> in the background, so visitors always get a fast, ready page.</> },
   { k: "Light images", v: <>Logos and the photo are converted to <b>small WebP files</b> and cached on a global CDN until they change in Notion.</> },
-  { k: "Built to last", v: <>If Notion is ever down, visitors get a <b>friendly maintenance page</b>, not an error. Accessibility score <b>100</b>, no layout shift.</> },
+  { k: "Built to last", v: <>If Notion is ever down, visitors still get <b>the last good version</b>. Accessibility score <b>100</b>, no layout shift.</> },
 ];
 
 /** Library names live here as small tags, not in the prose. */
-const STACK = ["Next.js 16", "React 19", "TypeScript", "Server Components", "Dynamic rendering", "Notion API", "MUI"];
+const STACK = ["Next.js 16", "React 19", "TypeScript", "Server Components", "ISR (60s)", "Notion API", "MUI"];
 
 const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
   <Section id="built" title="How this site is built">
@@ -46,7 +47,8 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
         <TechChips items={STACK} />
       </Box>
       <Box sx={{ mt: 2, pt: 1.5, borderTop: "1px solid", borderColor: "divider", fontFamily: monoFamily, fontSize: "0.72rem", color: "text.secondary" }}>
-        rendered live from Notion on every request · this page: {formatLisbon(meta.renderedAt)}
+        content refreshed from Notion <RelativeTime iso={meta.fetchedAt} />
+        {formatLisbon(meta.fetchedAt)}
       </Box>
     </Box>
   </Section>

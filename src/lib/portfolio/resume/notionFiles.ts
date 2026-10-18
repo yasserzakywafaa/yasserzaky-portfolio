@@ -3,8 +3,9 @@ import "server-only";
 import type { PageObjectResponse } from "@notionhq/client";
 
 import { faviconForRowUrl } from "./favicon";
+import { getRawResume } from "./getResume";
 import { notionClient, notionEnv } from "./notionEnv";
-import { fileVersion, findResumeFiles, listChildren, propText, rowLogoSource, rowLogoVersion } from "./notionSource";
+import { fileVersion, findResumeFiles, listChildren, propText, rowLogoSource, rowLogoVersion, versionOf } from "./notionSource";
 
 type FileLike = { type: string; file?: { url: string }; external?: { url: string } } | null | undefined;
 const urlOf = (f: FileLike) => (f?.type === "file" ? f.file?.url : f?.type === "external" ? f.external?.url : undefined);
@@ -21,6 +22,32 @@ export const fileCacheControl = (request: Request, current: string | null) => {
 };
 
 export const NO_STORE = "no-store";
+
+/** The shared cached Notion read (data cache, 60 s), or null if there is none and Notion is down. */
+export const cachedRaw = () => getRawResume().catch(() => null);
+
+type Source = () => Promise<string | null | undefined>;
+
+/**
+ * Fetches the first source that answers acceptably. Sources are tried in order: the URL from the cached
+ * read (no Notion call; a signed URL in an old copy may have expired), then a fresh lookup in Notion.
+ */
+export const fetchFromSources = async (sources: Source[], accept: (res: Response) => boolean) => {
+  let last: unknown = new Error("no source url");
+  for (const get of sources) {
+    try {
+      const url = await get();
+      if (!url) continue;
+      const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000), headers: { accept: "image/*,application/pdf" } });
+      if (accept(res)) return res;
+      await res.body?.cancel();
+      last = new Error(`upstream ${res.status} ${res.headers.get("content-type") ?? ""}`);
+    } catch (error) {
+      last = error;
+    }
+  }
+  throw last;
+};
 
 /** Fresh signed URL + version of the Resume page icon (Notion file URLs expire after ~1h, never cache the URL). */
 export const freshAvatar = async () => {
@@ -44,17 +71,23 @@ export const freshResumeFile = async (index: number) => {
 /** Proxies a resume PDF (Notion signed URLs expire); versioned links are cached immutably at the edge. */
 export const resumePdfResponse = async (request: Request, index: number) => {
   try {
-    const file = await freshResumeFile(index);
-    if (!file) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
-    const upstream = await fetch(file.url, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
-    if (!upstream.ok || !upstream.body) throw new Error(`Notion file responded ${upstream.status}`);
+    const raw = await cachedRaw();
+    const cached = raw ? raw.resumeFiles[index] : undefined;
+    if (raw && !cached) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
+    let fresh: Awaited<ReturnType<typeof freshResumeFile>> | undefined;
+    const upstream = await fetchFromSources(
+      [async () => cached?.url, async () => (fresh = await freshResumeFile(index))?.url],
+      (res) => res.ok && !!res.body,
+    );
+    const fileName = cached?.fileName ?? fresh?.fileName ?? "resume.pdf";
+    const version = cached?.version ?? fresh?.version ?? null;
     const download = new URL(request.url).searchParams.get("download") === "1";
-    const ascii = file.fileName.replace(/[^\x20-\x7e]/g, "_").replace(/"/g, "");
+    const ascii = fileName.replace(/[^\x20-\x7e]/g, "_").replace(/"/g, "");
     return new Response(upstream.body, {
       headers: {
         "content-type": "application/pdf",
-        "content-disposition": `${download ? "attachment" : "inline"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
-        "cache-control": fileCacheControl(request, file.version),
+        "content-disposition": `${download ? "attachment" : "inline"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
+        "cache-control": fileCacheControl(request, version),
         "x-content-type-options": "nosniff",
       },
     });
@@ -76,11 +109,11 @@ export const freshRowLogo = async (rowId: string) => {
   const row = page as PageObjectResponse;
   const name = propText(Object.values(row.properties).find((p) => p.type === "title"));
   const source = rowLogoSource(row);
-  const version = rowLogoVersion(row);
   const url =
     source === "icon" ? urlOf(row.icon as FileLike)
     : source === "cover" ? urlOf(row.cover as FileLike)
     : source === "favicon" ? ((await faviconForRowUrl(propText(row.properties["URL"]))) ?? undefined)
     : undefined;
+  const version = source === "favicon" ? (url ? versionOf(url) : null) : rowLogoVersion(row);
   return { name, source, version, url };
 };

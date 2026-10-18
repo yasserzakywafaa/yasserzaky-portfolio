@@ -15,20 +15,28 @@ import Section from "@/src/components/portfolio/Section";
 import Skills from "@/src/components/portfolio/Skills";
 import Timeline from "@/src/components/portfolio/Timeline";
 import { formatPeriod } from "@/src/components/portfolio/format";
+import { isBuildPhase } from "@/src/lib/portfolio/buildPhase";
 import { getResume } from "@/src/lib/portfolio/resume/getResume";
 import { SITE } from "@/src/lib/portfolio/site";
 
 /**
- * Rendered per request: getResume() reads Notion live (no ISR, no data cache), so an edit in Notion is
- * on the next page load. If Notion fails or exceeds its deadline, the visitor is sent to /maintenance,
- * which answers 503 + Retry-After (src/proxy.ts) so crawlers never index it.
+ * ISR, 60 s window (stale-while-revalidate): visitors get the cached page from the edge; the first visit
+ * after 60 s triggers a background regeneration that re-reads Notion (getRawResume).
+ * Failure handling:
+ * - Notion fails during a regeneration: the data cache hands back the last good read, and if even that
+ *   is missing the render throws, which makes Next keep serving the last good page;
+ * - Notion fails at build (no copy exists yet): the build does not fail; "/" is prerendered as a redirect
+ *   to /maintenance (503 + Retry-After, see src/proxy.ts) and regenerates from Notion 60 s later.
  */
+export const revalidate = 60;
+
 const loadResume = async () => {
   try {
     return await getResume();
   } catch (error) {
-    unstable_rethrow(error); // Next's own control-flow errors (dynamic bail-out during build, etc.)
-    redirect("/maintenance");
+    unstable_rethrow(error); // Next's own control-flow errors
+    if (isBuildPhase()) redirect("/maintenance");
+    throw error; // runtime: keep the last good page
   }
 };
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { faviconCandidates, faviconForRowUrl } from "../favicon";
+import { faviconCandidates, faviconForRowUrl, resolveFavicons } from "../favicon";
 import { mapResume, nameFromTitle } from "../mapResume";
 import { normalizeLocation, normalizeUrl, parseSkillLines, starsToLevel, stripEmoji } from "../normalize";
 import { fetchRawResumeFromNotion, fileVersion } from "../notionSource";
@@ -216,6 +216,34 @@ describe("logos", () => {
     expect(hits.length).toBe(n); // memoised
     expect(await faviconForRowUrl("https://down.example/", fetcher as typeof fetch)).toBeNull();
     expect(await faviconForRowUrl(null, fetcher as typeof fetch)).toBeNull();
+  });
+});
+
+describe("favicon logos", () => {
+  it("keeps rows whose favicon resolves (versioned by its URL) and drops the logo otherwise: no initials tile", async () => {
+    const res = (body: string, type: string, status = 200) => new Response(body, { status, headers: { "content-type": type } });
+    const fetcher = async (url: string) =>
+      url === "https://fav-ok.example/" ? res(`<link rel="icon" href="/i.png">`, "text/html")
+        : url === "https://fav-ok.example/i.png" ? res("png", "image/png")
+        : res("nope", "text/html", 404);
+    const base = { Name: "x", "Job Title": "", Location: [], "Start Date": null, "Multi-select": [], highlights: [] };
+    const raw = {
+      workExperiences: [
+        { ...base, id: "a", URL: "🔗 https://fav-ok.example/", iconSource: "favicon", logoUrl: null, logoVersion: null },
+        { ...base, id: "b", URL: "🔗 https://fav-down.example/", iconSource: "favicon", logoUrl: null, logoVersion: null },
+        { ...base, id: "c", URL: null, iconSource: "cover", logoUrl: "https://files.example.invalid/c.png", logoVersion: "cover-v" },
+      ],
+      projects: [],
+    } as unknown as RawResume;
+    const out = await resolveFavicons(raw, fetcher as typeof fetch);
+    expect(out.workExperiences.map((w) => [w.id, w.iconSource, w.logoUrl])).toEqual([
+      ["a", "favicon", "https://fav-ok.example/i.png"],
+      ["b", null, null],
+      ["c", "cover", "https://files.example.invalid/c.png"],
+    ]);
+    expect(out.workExperiences[0]!.logoVersion).toMatch(/^[\w-]{12}$/);
+    const mapped = mapResume({ ...raw, ...out, _meta: { rootPageId: "x", pageLastEditedAt: "2026-01-01T00:00:00Z", fetchedAt: "2026-01-01T00:00:00Z" }, page: { title: "Jane Doe - Resume", hasAvatar: false, heading: "", summary: "", callouts: {}, education: [], skills: [] }, languages: [], resumeFiles: [] } as unknown as RawResume, { renderedAt });
+    expect(mapped.work.find((w) => w.id === "b")!.logo).toBeNull();
   });
 });
 

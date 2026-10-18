@@ -21,6 +21,8 @@ export const rawWorkSchema = z.object({
   iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
   /** Cache-busting key for /logo/<id>?v= (changes when the icon/cover file or the row URL changes). */
   logoVersion: z.string().nullable().default(null),
+  /** Logo source URL (Notion signed URL or resolved favicon). Server-only: used by /logo, never rendered. */
+  logoUrl: z.string().nullable().default(null),
 });
 
 export const rawProjectSchema = z.object({
@@ -41,6 +43,8 @@ export const rawProjectSchema = z.object({
    */
   iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
   logoVersion: z.string().nullable().default(null),
+  /** Logo source URL (Notion signed URL or resolved favicon). Server-only: used by /logo, never rendered. */
+  logoUrl: z.string().nullable().default(null),
 });
 
 export const rawLanguageSchema = z.object({
@@ -70,6 +74,8 @@ export const rawResumeSchema = z.object({
     hasAvatar: z.boolean(),
     /** Cache-busting key for /avatar?v= (changes when the page icon is replaced). */
     avatarVersion: z.string().nullable().default(null),
+    /** Page icon URL (Notion signed URL). Server-only: used by /avatar, never rendered. */
+    avatarUrl: z.string().nullable().default(null),
     heading: z.string().default(""),
     summary: z.string().default(""),
     callouts: z.object({
@@ -90,7 +96,7 @@ export const rawResumeSchema = z.object({
   languages: z.array(rawLanguageSchema).default([]),
   /** PDF file blocks on the page (block ids are stable; signed URLs are fetched by /resume; `version` busts its CDN cache). */
   resumeFiles: z
-    .array(z.object({ blockId: z.string().min(1), label: z.string(), fileName: z.string(), version: z.string().nullable().default(null) }))
+    .array(z.object({ blockId: z.string().min(1), label: z.string(), fileName: z.string(), version: z.string().nullable().default(null), url: z.string().nullable().default(null) }))
     .default([]),
 });
 

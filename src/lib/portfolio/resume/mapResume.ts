@@ -46,7 +46,7 @@ const splitList = (s: string) =>
     .filter(Boolean);
 
 export interface MapOptions {
-  /** When this request's render happened (the page reads Notion live on every request). */
+  /** When this render happened (ISR regeneration time). */
   renderedAt: Date;
 }
 

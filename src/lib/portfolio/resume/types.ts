@@ -103,6 +103,6 @@ export interface ResumeMeta {
   fetchedAt: string;
   /** When the Notion page was last edited (ISO). */
   notionEditedAt: string;
-  /** When this request rendered the page (ISO); Notion is read live on every request. */
+  /** When this render (ISR regeneration) produced the page (ISO). */
   renderedAt: string;
 }

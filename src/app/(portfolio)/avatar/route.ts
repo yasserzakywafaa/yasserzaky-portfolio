@@ -1,10 +1,11 @@
 import sharp from "sharp";
 
-import { fileCacheControl, freshAvatar, NO_STORE } from "@/src/lib/portfolio/resume/notionFiles";
+import { cachedRaw, fetchFromSources, fileCacheControl, freshAvatar, NO_STORE } from "@/src/lib/portfolio/resume/notionFiles";
 
 /**
  * The Notion page icon is the portrait. Notion file URLs expire (~1h), so the page never links them:
- * it links `/avatar?v=<version of the icon file>`, and this handler fetches a fresh signed URL.
+ * it links `/avatar?v=<version of the icon file>`. This handler takes the URL from the shared cached
+ * Notion read (no Notion call), falling back to a fresh lookup if that URL has expired.
  * A matching `v` is cached immutably (CDN + browser); replacing the icon in Notion changes `v` on the
  * next page render, so the new photo shows up immediately without purging anything.
  * The image is normalised here to a 464px WebP (2x the largest 232px slot) and rendered with next/image
@@ -34,21 +35,31 @@ const inscribedSquare = async (img: Buffer) => {
 };
 
 export const GET = async (request: Request) => {
-  let avatar: Awaited<ReturnType<typeof freshAvatar>>;
+  let version: string | null = null;
   let original: Buffer;
   let type: string;
   try {
-    avatar = await freshAvatar();
-    if (!avatar.url) return new Response("No avatar in Notion", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
-    const res = await fetch(avatar.url, { signal: AbortSignal.timeout(8000) });
+    const raw = await cachedRaw();
+    if (raw && !raw.page.hasAvatar) return new Response("No avatar in Notion", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
+    version = raw?.page.avatarVersion ?? null;
+    const res = await fetchFromSources(
+      [
+        async () => raw?.page.avatarUrl,
+        async () => {
+          const fresh = await freshAvatar();
+          version = fresh.version;
+          return fresh.url;
+        },
+      ],
+      (r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("image/"),
+    );
     type = res.headers.get("content-type") ?? "";
-    if (!res.ok || !type.startsWith("image/")) throw new Error(`Avatar fetch failed (${res.status} ${type})`);
     original = Buffer.from(await res.arrayBuffer());
   } catch (error) {
     console.error("[avatar]", error instanceof Error ? error.message : error);
     return new Response("Avatar temporarily unavailable", { status: 503, headers: { "cache-control": NO_STORE, "retry-after": "60" } });
   }
-  const headers = { "cache-control": fileCacheControl(request, avatar.version), "x-content-type-options": "nosniff" };
+  const headers = { "cache-control": fileCacheControl(request, version), "x-content-type-options": "nosniff" };
   try {
     const crop = await inscribedSquare(original);
     const base = crop ? sharp(original).extract(crop) : sharp(original).rotate();

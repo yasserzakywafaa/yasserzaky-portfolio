@@ -31,6 +31,10 @@ export const fileVersion = (f: FileObj): string | null => {
   return versionOf(key);
 };
 
+/** The URL of a Notion file object (signed, expires ~1h) or external image. Server-side only. */
+export const fileUrl = (f: FileObj): string | null =>
+  (f?.type === "file" ? f.file?.url : f?.type === "external" ? f.external?.url : undefined) ?? null;
+
 export const versionOf = (key: string) => createHash("sha256").update(key).digest("base64url").slice(0, 12);
 
 /** Only the Notion endpoints we use; lets tests pass a fake client. */
@@ -62,7 +66,7 @@ const blockRichText = (b: Block): RichTextItemResponse[] =>
 
 /**
  * Walk of all blocks under a parent (columns, callouts, toggles...), in document order. Skips child
- * pages/databases. Siblings' children are fetched in parallel: the page is read on every request, so
+ * pages/databases. Siblings' children are fetched in parallel, so
  * latency is the number of nesting levels, not the number of blocks.
  */
 export const listChildren = async (notion: NotionReader, blockId: string, depth = 0): Promise<Block[]> => {
@@ -168,7 +172,7 @@ const fileBlockInfo = (b: Block) => {
   const data = (b as unknown as Record<string, { caption?: RichTextItemResponse[]; name?: string; type: string; file?: { url: string }; external?: { url: string } }>)[b.type]!;
   const url = data.type === "file" ? data.file?.url : data.external?.url;
   const fileName = data.name || (url ? decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "") : "");
-  return { caption: plain(data.caption), fileName, version: fileVersion(data) };
+  return { caption: plain(data.caption), fileName, version: fileVersion(data), url: fileUrl(data) };
 };
 
 const cleanLabel = (s: string) => s.replace(/\.pdf$/i, "").replace(/\s*\((pdf)\)\s*/i, " ").replace(/^\P{L}+/u, "").trim();
@@ -182,7 +186,7 @@ export const findResumeFiles = (top: Block[]): ResumeFile[] => {
       if (info && /\.pdf$/i.test(info.fileName)) {
         const siblings = (parent?.children ?? []).filter((x) => fileBlockInfo(x));
         const parentText = parent?.type === "callout" && siblings.length === 1 ? blockText(parent) : "";
-        out.push({ blockId: b.id, fileName: info.fileName, label: cleanLabel(info.caption || parentText || info.fileName), version: info.version });
+        out.push({ blockId: b.id, fileName: info.fileName, label: cleanLabel(info.caption || parentText || info.fileName), version: info.version, url: info.url });
       }
       if (b.children && b.type !== "child_database") visit(b.children, b);
     }
@@ -212,15 +216,25 @@ export const rowLogoSource = (r: PageObjectResponse): "icon" | "cover" | "favico
   return propText(r.properties["URL"]) ? "favicon" : null;
 };
 
-/** Version key of a row's logo: the icon/cover file, or the row URL its favicon is discovered from. */
+/** Version key of a row's logo (icon/cover file). Favicon rows get theirs once the favicon is resolved. */
 export const rowLogoVersion = (r: PageObjectResponse): string | null => {
   switch (rowLogoSource(r)) {
     case "icon":
       return fileVersion(r.icon as FileObj);
     case "cover":
       return fileVersion(r.cover as FileObj);
-    case "favicon":
-      return versionOf(`favicon:${propText(r.properties["URL"])}`);
+    default:
+      return null;
+  }
+};
+
+/** Source URL of a row's icon/cover logo (signed; server-side only, never rendered). */
+export const rowLogoUrl = (r: PageObjectResponse): string | null => {
+  switch (rowLogoSource(r)) {
+    case "icon":
+      return fileUrl(r.icon as FileObj);
+    case "cover":
+      return fileUrl(r.cover as FileObj);
     default:
       return null;
   }
@@ -236,6 +250,7 @@ export const fetchRawResumeFromNotion = async (
   const title = propText(titleProp);
   const hasAvatar = page.icon?.type === "file" || page.icon?.type === "external";
   const avatarVersion = hasAvatar ? fileVersion(page.icon as FileObj) : null;
+  const avatarUrl = hasAvatar ? fileUrl(page.icon as FileObj) : null;
 
   const all = flatten(top);
 
@@ -327,12 +342,13 @@ export const fetchRawResumeFromNotion = async (
       highlights: bulletsOf(await listChildren(notion, r.id, 2)),
       iconSource: rowLogoSource(r),
       logoVersion: rowLogoVersion(r),
+      logoUrl: rowLogoUrl(r),
     })),
   );
 
   const raw = {
     _meta: { rootPageId: pageId, pageLastEditedAt: page.last_edited_time, fetchedAt: new Date().toISOString() },
-    page: { title, hasAvatar, avatarVersion, heading, summary, callouts, education, skills },
+    page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills },
     workExperiences: work,
     projects: projectRows.filter(titled).map((r) => ({
       id: id(r),
@@ -346,6 +362,7 @@ export const fetchRawResumeFromNotion = async (
       createdAt: r.created_time,
       iconSource: rowLogoSource(r),
       logoVersion: rowLogoVersion(r),
+      logoUrl: rowLogoUrl(r),
     })),
     languages: languageRows.filter(titled).map((r) => ({
       Skill: propText(r.properties["Skill"] ?? r.properties["Name"]),
