@@ -1,45 +1,46 @@
 import "server-only";
 
-import { unstable_cache } from "next/cache";
+import { connection } from "next/server";
 import { cache } from "react";
 
-import { resolveFavicons } from "./favicon";
 import { mapResume } from "./mapResume";
 import { notionClient, notionEnv } from "./notionEnv";
 import { fetchRawResumeFromNotion } from "./notionSource";
 import type { RawResume } from "./schema";
 import type { Resume } from "./types";
-import { SITE } from "../site";
-
-export const RESUME_CACHE_TAG = "resume";
-export const RESUME_REVALIDATE_SECONDS = SITE.revalidateSeconds;
 
 /**
- * Notion read, cached in the Next data cache for 1h and tagged "resume"
- * (POST /api/revalidate purges it). Throws on failure, so a bad read is never cached.
+ * Hard ceiling for one full Notion read (all page blocks + databases). Each Notion HTTP call also has
+ * its own timeout and at most one retry (notionEnv.ts); past this deadline the visitor gets the
+ * maintenance page instead of waiting.
  */
-export const getRawResume = unstable_cache(
-  async (pageId: string): Promise<RawResume> => {
-    const { databaseIds } = notionEnv();
-    const raw = await fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds });
-    return resolveFavicons(raw);
-  },
-  ["resume-notion-v3"],
-  { revalidate: RESUME_REVALIDATE_SECONDS, tags: [RESUME_CACHE_TAG] },
-);
+export const NOTION_DEADLINE_MS = 8000;
+
+const withDeadline = <T,>(work: Promise<T>, ms: number): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Notion read exceeded ${ms}ms`)), ms);
+  });
+  return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
+};
+
+/** One uncached Notion read, validated by zod. Throws on any Notion error, invalid page or timeout. */
+export const fetchRawResume = (): Promise<RawResume> => {
+  const { pageId, databaseIds } = notionEnv();
+  return withDeadline(fetchRawResumeFromNotion(notionClient(), { pageId, databaseIds }), NOTION_DEADLINE_MS);
+};
 
 /**
- * Single entry point for resume content. Server-only, Notion is the only source.
- * Failure handling (no snapshot):
- * - build time: the error propagates and the build fails, so the previous deployment stays live;
- * - ISR revalidation: the render throws and Next keeps serving the last good page;
- * - no good page at all: the (portfolio) error boundary renders the maintenance page.
+ * Single entry point for resume content. Server-only, Notion is the only source, read live on every
+ * request (no data cache, no ISR): `connection()` opts the caller into dynamic rendering, and React
+ * `cache` dedupes the read between generateMetadata and the page within one request.
+ * Throws on failure; the page turns that into the 503 maintenance page (see page.tsx).
  */
 export const getResume = cache(async (): Promise<Resume> => {
+  await connection();
   const renderedAt = new Date();
   try {
-    const raw = await getRawResume(notionEnv().pageId);
-    return mapResume(raw, { renderedAt });
+    return mapResume(await fetchRawResume(), { renderedAt });
   } catch (error) {
     console.error("[resume] Notion read failed:", error instanceof Error ? error.message : error);
     throw error;

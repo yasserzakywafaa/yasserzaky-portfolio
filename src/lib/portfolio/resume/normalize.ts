@@ -19,7 +19,7 @@ export const normalizeUrl = (value: string | null | undefined): string | null =>
   return /^https?:\/\//i.test(clean) ? clean : `https://${clean}`;
 };
 
-/** "📍Faro - Portugal" -> "Faro, Portugal"; "📍Vienna Austria" -> "Vienna, Austria" */
+/** "📍Porto - Portugal" -> "Porto, Portugal"; "📍Vienna Austria" -> "Vienna, Austria" */
 export const normalizeLocation = (value: string): string => {
   const clean = stripEmoji(value);
   if (clean.includes(" - ")) return clean.replace(" - ", ", ");

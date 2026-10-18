@@ -5,14 +5,14 @@ import { useEffect } from "react";
 import Maintenance from "@/src/components/portfolio/Maintenance";
 
 /**
- * Only reached when Notion fails and there is no good page to serve: failed ISR revalidations keep
- * the last good page, and failed builds keep the previous deployment.
+ * Last-resort boundary for unexpected render errors. Notion failures on the home page normally don't
+ * get here: page.tsx redirects them to /maintenance, which is served with a 503 (see src/proxy.ts).
  */
 const PortfolioError = ({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) => {
   useEffect(() => {
     console.error("[portfolio] render failed:", error.digest ?? error.message);
   }, [error]);
-  return <Maintenance email={process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null} onRetry={reset} />;
+  return <Maintenance onRetry={reset} />;
 };
 
 export default PortfolioError;

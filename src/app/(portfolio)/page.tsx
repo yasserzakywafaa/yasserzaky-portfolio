@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { Box, Container, Typography } from "@mui/material";
 
 import About from "@/src/components/portfolio/About";
@@ -17,11 +18,22 @@ import { formatPeriod } from "@/src/components/portfolio/format";
 import { getResume } from "@/src/lib/portfolio/resume/getResume";
 import { SITE } from "@/src/lib/portfolio/site";
 
-// ISR: re-read Notion at most once an hour (plus on-demand via POST /api/revalidate).
-export const revalidate = 3600;
+/**
+ * Rendered per request: getResume() reads Notion live (no ISR, no data cache), so an edit in Notion is
+ * on the next page load. If Notion fails or exceeds its deadline, the visitor is sent to /maintenance,
+ * which answers 503 + Retry-After (src/proxy.ts) so crawlers never index it.
+ */
+const loadResume = async () => {
+  try {
+    return await getResume();
+  } catch (error) {
+    unstable_rethrow(error); // Next's own control-flow errors (dynamic bail-out during build, etc.)
+    redirect("/maintenance");
+  }
+};
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const { profile } = await getResume();
+  const { profile } = await loadResume();
   const title = [profile.name, profile.headline].filter(Boolean).join(" · ");
   const description = profile.summary || undefined;
   return {
@@ -34,7 +46,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const PortfolioPage = async () => {
-  const resume = await getResume();
+  const resume = await loadResume();
   const { profile } = resume;
   const hasContact = Boolean(profile.email || profile.links.linkedin || profile.links.github || resume.resumes.length);
 

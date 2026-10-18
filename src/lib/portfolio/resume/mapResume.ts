@@ -10,9 +10,12 @@ import {
 } from "./normalize";
 import type { RawResume, RawWork } from "./schema";
 
-/** Sentinel src the Hero uses for the Notion page icon (served by the /avatar route). */
-/** Cached logo proxy for a work or project row (Notion file URLs expire, so pages never link them). */
-export const logoRoute = (id: string) => `/logo/${id}`;
+/** `?v=` cache-busting key for the Notion file proxies (immutable CDN caching per version). */
+const versioned = (path: string, v: string | null | undefined) => (v ? `${path}?v=${encodeURIComponent(v)}` : path);
+
+/** Logo proxy for a work or project row (Notion file URLs expire, so pages never link them). */
+export const logoRoute = (id: string, version?: string | null) => versioned(`/logo/${id}`, version);
+/** Proxy for the Notion page icon (the portrait). */
 export const AVATAR_ROUTE = "/avatar";
 
 /** First PDF on the page -> /resume, second -> /resume/plain (e.g. designed + ATS-friendly). */
@@ -30,10 +33,10 @@ const mapWork = (row: RawWork): WorkItem => ({
   url: normalizeUrl(row.URL),
   tech: normalizeTech(row["Multi-select"]),
   highlights: row.highlights.map(stripEmoji).filter(Boolean),
-  logo: row.iconSource ? { src: logoRoute(row.id), alt: `${stripEmoji(row.Name)} logo` } : null,
+  logo: row.iconSource ? { src: logoRoute(row.id, row.logoVersion), alt: `${stripEmoji(row.Name)} logo` } : null,
 });
 
-/** "Yasser Zaky - Resume" -> "Yasser Zaky" */
+/** "Jane Doe - Resume" -> "Jane Doe" */
 export const nameFromTitle = (title: string) => stripEmoji(title.split(/\s+[-–—|·]\s+/)[0]);
 
 const splitList = (s: string) =>
@@ -43,7 +46,7 @@ const splitList = (s: string) =>
     .filter(Boolean);
 
 export interface MapOptions {
-  /** When this page render happened (ISR regeneration time). */
+  /** When this request's render happened (the page reads Notion live on every request). */
   renderedAt: Date;
 }
 
@@ -76,7 +79,7 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       url: normalizeUrl(p.URL),
       tech: normalizeTech(p["Multi-select"]),
       featured: hasFeatured ? Boolean(p.featured) : true,
-      icon: p.iconSource ? { src: logoRoute(p.id), alt: `${stripEmoji(p.Name)} logo` } : null,
+      icon: p.iconSource ? { src: logoRoute(p.id, p.logoVersion), alt: `${stripEmoji(p.Name)} logo` } : null,
     }));
 
   const education: EducationItem[] = raw.page.education.map((e) => ({
@@ -99,7 +102,7 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       summary: raw.page.summary.trim(),
       location: stripEmoji(c.location),
       email: c.email,
-      avatar: raw.page.hasAvatar ? { src: AVATAR_ROUTE, alt: `Portrait of ${name}` } : null,
+      avatar: raw.page.hasAvatar ? { src: versioned(AVATAR_ROUTE, raw.page.avatarVersion), alt: `Portrait of ${name}` } : null,
       status: stripEmoji(c.status) || null,
       focus: splitList(stripEmoji(c.focus)),
       contactNote: stripEmoji(c.contact) || null,
@@ -117,7 +120,8 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       .map((l) => ({ name: stripEmoji(l.Skill), level: starsToLevel(l.Level), label: stripEmoji(l.Proficiency) }))
       .sort((a, b) => b.level - a.level), // strongest first; Notion order within a level
     resumes: raw.resumeFiles.slice(0, RESUME_ROUTES.length).map((f, i) => ({
-      href: RESUME_ROUTES[i]!,
+      href: versioned(RESUME_ROUTES[i]!, f.version),
+      downloadHref: `${versioned(RESUME_ROUTES[i]!, f.version)}${f.version ? "&" : "?"}download=1`,
       label: f.label || f.fileName.replace(/\.pdf$/i, ""),
       fileName: f.fileName,
     })),

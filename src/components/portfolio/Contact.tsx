@@ -70,7 +70,7 @@ const contactRows = (profile: Profile, resumes: ResumeLink[]): ContactRow[] => {
       key: `resume-${r.href}`,
       label: "Resume",
       value: `${r.label} · PDF`,
-      href: `${r.href}?download=1`,
+      href: r.downloadHref,
       icon: <DescriptionOutlined fontSize="small" />,
     })),
   ];

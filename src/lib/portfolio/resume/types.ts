@@ -15,8 +15,10 @@ export interface Resume {
 }
 
 export interface ResumeLink {
-  /** Site route that proxies the Notion file, e.g. "/resume" or "/resume/plain". */
+  /** Site route that proxies the Notion file, versioned: e.g. "/resume?v=…" or "/resume/plain?v=…". */
   href: string;
+  /** Same file with `download=1` (Content-Disposition: attachment). */
+  downloadHref: string;
   label: string;
   fileName: string;
 }
@@ -101,6 +103,6 @@ export interface ResumeMeta {
   fetchedAt: string;
   /** When the Notion page was last edited (ISO). */
   notionEditedAt: string;
-  /** When this server render produced the data (ISO); the "last revalidated" time. */
+  /** When this request rendered the page (ISO); Notion is read live on every request. */
   renderedAt: string;
 }

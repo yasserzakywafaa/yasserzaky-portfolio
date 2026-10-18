@@ -19,8 +19,8 @@ export const rawWorkSchema = z.object({
   /** Bulleted list items in the row's page body. */
   highlights: z.array(z.string()).default([]),
   iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
-  /** Resolved favicon URL (public, stable) when iconSource is "favicon". */
-  faviconUrl: z.string().nullable().default(null),
+  /** Cache-busting key for /logo/<id>?v= (changes when the icon/cover file or the row URL changes). */
+  logoVersion: z.string().nullable().default(null),
 });
 
 export const rawProjectSchema = z.object({
@@ -37,10 +37,10 @@ export const rawProjectSchema = z.object({
   createdAt: z.string(),
   /**
    * Where the card logo comes from: the row's page icon (file/external), else its cover, else the
-   * favicon of the project URL, else null (monogram). Only the source kind is cached, never a signed URL.
+   * favicon of the project URL (discovered by the /logo proxy), else null (monogram). Never a signed URL.
    */
   iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
-  faviconUrl: z.string().nullable().default(null),
+  logoVersion: z.string().nullable().default(null),
 });
 
 export const rawLanguageSchema = z.object({
@@ -65,9 +65,11 @@ export const rawResumeSchema = z.object({
     fetchedAt: z.string(),
   }),
   page: z.object({
-    /** Page title, e.g. "Yasser Zaky - Resume". */
+    /** Page title, e.g. "Jane Doe - Resume". */
     title: z.string().min(1),
     hasAvatar: z.boolean(),
+    /** Cache-busting key for /avatar?v= (changes when the page icon is replaced). */
+    avatarVersion: z.string().nullable().default(null),
     heading: z.string().default(""),
     summary: z.string().default(""),
     callouts: z.object({
@@ -86,9 +88,9 @@ export const rawResumeSchema = z.object({
   workExperiences: z.array(rawWorkSchema).default([]),
   projects: z.array(rawProjectSchema).default([]),
   languages: z.array(rawLanguageSchema).default([]),
-  /** PDF file blocks on the page (block ids are stable; signed URLs are fetched per request by /resume). */
+  /** PDF file blocks on the page (block ids are stable; signed URLs are fetched by /resume; `version` busts its CDN cache). */
   resumeFiles: z
-    .array(z.object({ blockId: z.string().min(1), label: z.string(), fileName: z.string() }))
+    .array(z.object({ blockId: z.string().min(1), label: z.string(), fileName: z.string(), version: z.string().nullable().default(null) }))
     .default([]),
 });
 

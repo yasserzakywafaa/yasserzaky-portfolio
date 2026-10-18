@@ -5,7 +5,33 @@ import type {
   RichTextItemResponse,
 } from "@notionhq/client";
 
+import { createHash } from "node:crypto";
+
 import { rawResumeSchema, type RawResume, type ResumeFile } from "./schema";
+
+type FileObj = { type?: string; file?: { url?: string }; external?: { url?: string } } | null | undefined;
+
+/**
+ * Short, stable version key for a Notion file or external image. Notion-hosted file URLs are signed and
+ * change on every read, but their path (workspace/file id/name) only changes when the file is replaced,
+ * so the key ignores the query string. Used as `?v=` on the image/PDF proxies for immutable CDN caching.
+ */
+export const fileVersion = (f: FileObj): string | null => {
+  const url = f?.type === "file" ? f.file?.url : f?.type === "external" ? f.external?.url : undefined;
+  if (!url) return null;
+  let key = url;
+  if (f?.type === "file") {
+    try {
+      const u = new URL(url);
+      key = u.origin + u.pathname;
+    } catch {
+      /* keep the raw url */
+    }
+  }
+  return versionOf(key);
+};
+
+export const versionOf = (key: string) => createHash("sha256").update(key).digest("base64url").slice(0, 12);
 
 /** Only the Notion endpoints we use; lets tests pass a fake client. */
 export type NotionReader = {
@@ -34,22 +60,26 @@ const blockText = (b: Block): string => {
 const blockRichText = (b: Block): RichTextItemResponse[] =>
   (b as unknown as Record<string, { rich_text?: RichTextItemResponse[] }>)[b.type]?.rich_text ?? [];
 
-/** Depth-first walk of all blocks under a parent (columns, callouts, toggles...). Skips child pages/databases. */
-const listChildren = async (notion: NotionReader, blockId: string, depth = 0): Promise<Block[]> => {
+/**
+ * Walk of all blocks under a parent (columns, callouts, toggles...), in document order. Skips child
+ * pages/databases. Siblings' children are fetched in parallel: the page is read on every request, so
+ * latency is the number of nesting levels, not the number of blocks.
+ */
+export const listChildren = async (notion: NotionReader, blockId: string, depth = 0): Promise<Block[]> => {
   const out: Block[] = [];
   let cursor: string | undefined;
   do {
     const res = await notion.blocks.children.list({ block_id: blockId, start_cursor: cursor, page_size: 100 });
-    for (const r of res.results) {
-      if (!("type" in r)) continue;
-      const b = r as Block;
-      if (b.has_children && depth < 4 && b.type !== "child_page" && b.type !== "child_database") {
-        b.children = await listChildren(notion, b.id, depth + 1);
-      }
-      out.push(b);
-    }
+    for (const r of res.results) if ("type" in r) out.push(r as Block);
     cursor = res.has_more ? (res.next_cursor ?? undefined) : undefined;
   } while (cursor);
+  await Promise.all(
+    out
+      .filter((b) => b.has_children && depth < 4 && b.type !== "child_page" && b.type !== "child_database")
+      .map(async (b) => {
+        b.children = await listChildren(notion, b.id, depth + 1);
+      }),
+  );
   return out;
 };
 
@@ -138,13 +168,13 @@ const fileBlockInfo = (b: Block) => {
   const data = (b as unknown as Record<string, { caption?: RichTextItemResponse[]; name?: string; type: string; file?: { url: string }; external?: { url: string } }>)[b.type]!;
   const url = data.type === "file" ? data.file?.url : data.external?.url;
   const fileName = data.name || (url ? decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "") : "");
-  return { caption: plain(data.caption), fileName };
+  return { caption: plain(data.caption), fileName, version: fileVersion(data) };
 };
 
 const cleanLabel = (s: string) => s.replace(/\.pdf$/i, "").replace(/\s*\((pdf)\)\s*/i, " ").replace(/^\P{L}+/u, "").trim();
 
 /** PDF file blocks on the page, in order. Label: caption, else the wrapping callout text (single file), else file name. */
-const findResumeFiles = (top: Block[]): ResumeFile[] => {
+export const findResumeFiles = (top: Block[]): ResumeFile[] => {
   const out: ResumeFile[] = [];
   const visit = (blocks: Block[], parent: Block | null) => {
     for (const b of blocks) {
@@ -152,7 +182,7 @@ const findResumeFiles = (top: Block[]): ResumeFile[] => {
       if (info && /\.pdf$/i.test(info.fileName)) {
         const siblings = (parent?.children ?? []).filter((x) => fileBlockInfo(x));
         const parentText = parent?.type === "callout" && siblings.length === 1 ? blockText(parent) : "";
-        out.push({ blockId: b.id, fileName: info.fileName, label: cleanLabel(info.caption || parentText || info.fileName) });
+        out.push({ blockId: b.id, fileName: info.fileName, label: cleanLabel(info.caption || parentText || info.fileName), version: info.version });
       }
       if (b.children && b.type !== "child_database") visit(b.children, b);
     }
@@ -182,17 +212,31 @@ export const rowLogoSource = (r: PageObjectResponse): "icon" | "cover" | "favico
   return propText(r.properties["URL"]) ? "favicon" : null;
 };
 
+/** Version key of a row's logo: the icon/cover file, or the row URL its favicon is discovered from. */
+export const rowLogoVersion = (r: PageObjectResponse): string | null => {
+  switch (rowLogoSource(r)) {
+    case "icon":
+      return fileVersion(r.icon as FileObj);
+    case "cover":
+      return fileVersion(r.cover as FileObj);
+    case "favicon":
+      return versionOf(`favicon:${propText(r.properties["URL"])}`);
+    default:
+      return null;
+  }
+};
+
 export const fetchRawResumeFromNotion = async (
   notion: NotionReader,
   { pageId, databaseIds = {} }: NotionSourceOptions,
 ): Promise<RawResume> => {
-  const page = await notion.pages.retrieve({ page_id: pageId });
+  const [page, top] = await Promise.all([notion.pages.retrieve({ page_id: pageId }), listChildren(notion, pageId)]);
   if (!("properties" in page)) throw new Error(`Notion page ${pageId} is not accessible`);
   const titleProp = Object.values(page.properties).find((p) => p.type === "title");
   const title = propText(titleProp);
   const hasAvatar = page.icon?.type === "file" || page.icon?.type === "external";
+  const avatarVersion = hasAvatar ? fileVersion(page.icon as FileObj) : null;
 
-  const top = await listChildren(notion, pageId);
   const all = flatten(top);
 
   // --- Header: first H2 + first paragraph after it
@@ -282,13 +326,13 @@ export const fetchRawResumeFromNotion = async (
       "Multi-select": propList(r.properties["Multi-select"] ?? r.properties["Tech"]),
       highlights: bulletsOf(await listChildren(notion, r.id, 2)),
       iconSource: rowLogoSource(r),
-      faviconUrl: null,
+      logoVersion: rowLogoVersion(r),
     })),
   );
 
   const raw = {
     _meta: { rootPageId: pageId, pageLastEditedAt: page.last_edited_time, fetchedAt: new Date().toISOString() },
-    page: { title, hasAvatar, heading, summary, callouts, education, skills },
+    page: { title, hasAvatar, avatarVersion, heading, summary, callouts, education, skills },
     workExperiences: work,
     projects: projectRows.filter(titled).map((r) => ({
       id: id(r),
@@ -301,7 +345,7 @@ export const fetchRawResumeFromNotion = async (
       order: propNumber(r.properties["Order"]),
       createdAt: r.created_time,
       iconSource: rowLogoSource(r),
-      faviconUrl: null,
+      logoVersion: rowLogoVersion(r),
     })),
     languages: languageRows.filter(titled).map((r) => ({
       Skill: propText(r.properties["Skill"] ?? r.properties["Name"]),

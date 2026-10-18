@@ -1,26 +1,22 @@
 import { Box } from "@mui/material";
 
 import type { ResumeMeta } from "@/src/lib/portfolio/resume/types";
-import { SITE } from "@/src/lib/portfolio/site";
 import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { formatLisbon } from "./format";
-import RelativeTime from "./RelativeTime";
 import Section from "./Section";
 import TechChips from "./TechChips";
 
 /** Recruiter-skimmable Next.js showcase: what the site does, not a spec sheet. */
-const HOURS = SITE.revalidateSeconds / 3600;
-
 const POINTS: { k: string; v: React.ReactNode }[] = [
   { k: "Server-rendered", v: <>Built with the Next.js App Router. Pages are rendered on the server, so they load fast and read well <b>even without JavaScript</b>.</> },
-  { k: "Notion is the CMS", v: <>Every word is pulled from Notion and checked before it&apos;s shown. Editing the resume in Notion <b>updates the site</b>.</> },
-  { k: "Fresh and fast", v: <>The page is pre-built and refreshed <b>every {HOURS === 1 ? "hour" : `${HOURS} hours`}</b>, or right away when the content changes.</> },
-  { k: "Light images", v: <>Logos and the photo are converted to <b>small WebP files</b> once and served from a global CDN.</> },
-  { k: "Built to last", v: <>If Notion is ever down, the last good version stays online. Accessibility score <b>100</b>, no layout shift.</> },
+  { k: "Notion is the CMS", v: <>Every word and image comes from Notion and is checked before it&apos;s shown. Nothing about me is <b>hardcoded</b> in the code.</> },
+  { k: "Always live", v: <>Each visit reads the resume <b>straight from Notion</b>, so an edit there shows up on the next page load.</> },
+  { k: "Light images", v: <>Logos and the photo are converted to <b>small WebP files</b> and cached on a global CDN until they change in Notion.</> },
+  { k: "Built to last", v: <>If Notion is ever down, visitors get a <b>friendly maintenance page</b>, not an error. Accessibility score <b>100</b>, no layout shift.</> },
 ];
 
 /** Library names live here as small tags, not in the prose. */
-const STACK = ["Next.js 16", "React 19", "TypeScript", "Server Components", "ISR", "Notion API", "MUI"];
+const STACK = ["Next.js 16", "React 19", "TypeScript", "Server Components", "Dynamic rendering", "Notion API", "MUI"];
 
 const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
   <Section id="built" title="How this site is built">
@@ -50,8 +46,7 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
         <TechChips items={STACK} />
       </Box>
       <Box sx={{ mt: 2, pt: 1.5, borderTop: "1px solid", borderColor: "divider", fontFamily: monoFamily, fontSize: "0.72rem", color: "text.secondary" }}>
-        content refreshed from Notion <RelativeTime iso={meta.renderedAt} />
-        {formatLisbon(meta.renderedAt)}
+        rendered live from Notion on every request · this page: {formatLisbon(meta.renderedAt)}
       </Box>
     </Box>
   </Section>

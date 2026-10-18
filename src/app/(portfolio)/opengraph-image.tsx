@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { ImageResponse } from "next/og";
 
 import { getResume } from "@/src/lib/portfolio/resume/getResume";
@@ -7,11 +8,18 @@ import { SITE } from "@/src/lib/portfolio/site";
 export const alt = "Portfolio preview card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const revalidate = 3600;
-
 // Satori cannot parse the variable Geist TTF; uses the built-in sans until a static Geist weight is added.
+/**
+ * Name, headline and status come from Notion (read per request like the page). If Notion is down the card
+ * still renders, with only site chrome (the YZ mark and host), never a hardcoded name.
+ */
 const OgImage = async () => {
-  const { profile } = await getResume();
+  let profile: Awaited<ReturnType<typeof getResume>>["profile"] | null = null;
+  try {
+    profile = (await getResume()).profile;
+  } catch (error) {
+    unstable_rethrow(error); // keep Next's dynamic bail-out intact
+  }
   const host = new URL(SITE.url).host;
   // Same pixel "YZ" mark as the favicon (app/icon.svg), drawn crisp at 8x.
   const iconSrc = `data:image/svg+xml;base64,${Buffer.from(PIXEL_MARK_SVG).toString("base64")}`;
@@ -25,11 +33,11 @@ const OgImage = async () => {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#FDB94D" }}>
           <div style={{ width: 14, height: 14, background: "#FDB94D" }} />
-          {profile.status ?? profile.location}
+          {profile?.status ?? profile?.location}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
-          {profile.headline && <div style={{ fontSize: 40, color: "#a1a1a1", marginTop: 12 }}>{profile.headline}</div>}
+          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile?.name ?? host}</div>
+          {profile?.headline && <div style={{ fontSize: 40, color: "#a1a1a1", marginTop: 12 }}>{profile.headline}</div>}
         </div>
         <div style={{ fontSize: 24, color: "#a1a1a1" }}>{host}</div>
       </div>

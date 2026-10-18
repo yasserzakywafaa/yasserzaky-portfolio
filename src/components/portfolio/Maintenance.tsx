@@ -1,9 +1,9 @@
-import { Box, Button, Link, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 
 /**
- * "Under maintenance" screen, shown by the (portfolio) error boundary only when Notion is
- * unreachable and there is no good ISR page to serve. Pure UI chrome: the one optional contact
- * address comes from NEXT_PUBLIC_CONTACT_EMAIL because Notion (the content source) is down.
+ * "Under maintenance" screen, shown when Notion (the only content source) is unreachable: by
+ * /maintenance (503) and by the (portfolio) error boundary. Pure UI chrome: no contact details,
+ * since every piece of content (email included) lives in Notion, which is down at this point.
  */
 const css = `
 .mt-svg { color: var(--mui-palette-text-primary); }
@@ -79,11 +79,13 @@ const Illustration = () => (
 );
 
 export interface MaintenanceProps {
-  email?: string | null;
+  /** Client-side retry (error boundary reset). */
   onRetry?: () => void;
+  /** Plain link retry (server-rendered /maintenance page). */
+  retryHref?: string;
 }
 
-const Maintenance = ({ email, onRetry }: MaintenanceProps) => (
+const Maintenance = ({ onRetry, retryHref }: MaintenanceProps) => (
   <Box
     component="main"
     sx={{ minHeight: "100dvh", display: "grid", placeItems: "center", px: 3, py: 6, textAlign: "center" }}
@@ -98,17 +100,16 @@ const Maintenance = ({ email, onRetry }: MaintenanceProps) => (
       </Typography>
       <Typography sx={{ color: "text.secondary", lineHeight: 1.65 }}>
         The website is being updated right now. Please check back in a few minutes.
-        {email && (
-          <>
-            {" "}Need something sooner? <Link href={`mailto:${email}`} sx={{ color: "primary.main", fontWeight: 600 }}>{email}</Link>
-          </>
-        )}
       </Typography>
-      {onRetry && (
+      {onRetry ? (
         <Button variant="contained" disableElevation onClick={onRetry} sx={{ mt: 1 }}>
           Try again
         </Button>
-      )}
+      ) : retryHref ? (
+        <Button variant="contained" disableElevation href={retryHref} sx={{ mt: 1 }}>
+          Try again
+        </Button>
+      ) : null}
     </Box>
   </Box>
 );

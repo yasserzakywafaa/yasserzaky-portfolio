@@ -14,8 +14,6 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_APP_URL?.trim() || PRODUCTION_URL).replace(/\/$/, ""),
   /** Whether search engines may index this deployment. */
   indexable: isProductionDeploy,
-  /** ISR window for the Notion-backed page, in seconds. */
-  revalidateSeconds: 3600,
   /** Browser chrome colours, matching the portfolio backgrounds. */
   themeColor: { light: "#ffffff", dark: "#000000" },
 } as const;

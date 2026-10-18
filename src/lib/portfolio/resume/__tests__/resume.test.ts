@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { faviconCandidates, resolveFavicons } from "../favicon";
+import { faviconCandidates, faviconForRowUrl } from "../favicon";
 import { mapResume, nameFromTitle } from "../mapResume";
 import { normalizeLocation, normalizeUrl, parseSkillLines, starsToLevel, stripEmoji } from "../normalize";
-import { fetchRawResumeFromNotion } from "../notionSource";
+import { fetchRawResumeFromNotion, fileVersion } from "../notionSource";
 import type { RawResume } from "../schema";
 import recordingJson from "./fixtures/notion-recording.json";
 import { replayReader, sanitize, type Recording } from "./recording";
@@ -57,7 +57,7 @@ describe("Notion reader + mapper (recorded API responses)", () => {
       headline: "Senior Frontend Engineer",
       location: "Faro, Portugal",
       email: "yasserzakywafaa@gmail.com",
-      avatar: { src: "/avatar", alt: "Portrait of Yasser Zaky" },
+      avatar: { src: expect.stringMatching(/^\/avatar\?v=[\w-]{12}$/), alt: "Portrait of Yasser Zaky" },
     });
     expect(r.profile.summary).toMatch(/^Senior Frontend Engineer with/);
     expect(r.profile.links.linkedin).toMatch(/linkedin\.com\/in\//);
@@ -82,10 +82,12 @@ describe("Notion reader + mapper (recorded API responses)", () => {
       "Doctoorum", "Pay Private", "Kickstart Interactive", "Enterprise Solutions", "Echo Creativity", "Center for Content Creation",
     ]);
     expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
-    // every project has a logo (row icon or cover), always via the cached proxy, never a Notion URL
-    expect(r.projects.every((p) => p.icon?.src === `/logo/${p.id}`)).toBe(true);
+    // every project has a logo (row icon or cover), always via the versioned proxy, never a Notion URL
+    const logo = (id: string) => new RegExp(`^/logo/${id}\\?v=[\\w-]{12}$`);
+    expect(r.projects.every((p) => logo(p.id).test(p.icon?.src ?? ""))).toBe(true);
     // work: cover logos; Swissli via its page icon (favicon)
-    expect(r.work.every((w) => w.logo?.src === `/logo/${w.id}`)).toBe(true);
+    expect(r.work.every((w) => logo(w.id).test(w.logo?.src ?? ""))).toBe(true);
+    expect(new Set(r.projects.map((p) => p.icon!.src.split("?v=")[1])).size).toBe(r.projects.length);
     expect(r.work[0]).toMatchObject({ company: "Swiss Lab of Intelligence (Swissli)", url: "https://swissli.vercel.app" });
     // Featured checkbox: only TalePod -> card; the rest -> "Earlier client work"
     expect(r.projects.filter((p) => p.featured).map((p) => p.name)).toEqual(["TalePod"]);
@@ -97,7 +99,14 @@ describe("Notion reader + mapper (recorded API responses)", () => {
       { name: "English", level: 5, label: "Native" },
       { name: "Portuguese", level: 2, label: "Basic" },
     ]);
-    expect(r.resumes).toEqual([{ href: "/resume", label: "My Resume", fileName: expect.stringMatching(/\.pdf$/) }]);
+    expect(r.resumes).toEqual([
+      {
+        href: expect.stringMatching(/^\/resume\?v=[\w-]{12}$/),
+        downloadHref: expect.stringMatching(/^\/resume\?v=[\w-]{12}&download=1$/),
+        label: "My Resume",
+        fileName: expect.stringMatching(/\.pdf$/),
+      },
+    ]);
 
     // Hobbies is discovered but never queried; the phone callout is never read
     expect(calls.filter((c) => c.startsWith("dataSources.query")).length).toBe(3);
@@ -192,38 +201,49 @@ describe("logos", () => {
     ]);
   });
 
-  it("resolves favicons only for rows without icon/cover and drops rows whose favicon is missing", async () => {
+  it("discovers a row URL's favicon once per instance and returns null for dead sites", async () => {
     const res = (body: string, type: string, status = 200) => new Response(body, { status, headers: { "content-type": type } });
-    const fetcher = async (url: string) =>
-      url === "https://ok.example/" ? res(`<link rel="icon" href="/i.png">`, "text/html")
+    const hits: string[] = [];
+    const fetcher = async (url: string) => {
+      hits.push(url);
+      return url === "https://ok.example/" ? res(`<link rel="icon" href="/i.png">`, "text/html")
         : url === "https://ok.example/i.png" ? res("png", "image/png")
         : res("nope", "text/html", 404);
-    const base = { Name: "x", "Job Title": "", Location: [], "Start Date": null, "Multi-select": [], highlights: [] };
-    const raw = {
-      workExperiences: [
-        { ...base, id: "a", URL: "🔗 https://ok.example/", iconSource: "favicon", faviconUrl: null },
-        { ...base, id: "b", URL: "🔗 https://down.example/", iconSource: "favicon", faviconUrl: null },
-        { ...base, id: "c", URL: null, iconSource: "cover", faviconUrl: null },
-      ],
-      projects: [],
-    } as unknown as RawResume;
-    const out = await resolveFavicons(raw, fetcher as typeof fetch);
-    expect(out.workExperiences.map((w) => [w.id, w.iconSource, w.faviconUrl])).toEqual([
-      ["a", "favicon", "https://ok.example/i.png"],
-      ["b", null, null],
-      ["c", "cover", null],
-    ]);
+    };
+    expect(await faviconForRowUrl("🔗 https://ok.example/", fetcher as typeof fetch)).toBe("https://ok.example/i.png");
+    const n = hits.length;
+    expect(await faviconForRowUrl("🔗 https://ok.example/", fetcher as typeof fetch)).toBe("https://ok.example/i.png");
+    expect(hits.length).toBe(n); // memoised
+    expect(await faviconForRowUrl("https://down.example/", fetcher as typeof fetch)).toBeNull();
+    expect(await faviconForRowUrl(null, fetcher as typeof fetch)).toBeNull();
+  });
+});
+
+describe("file versions (cache-busting keys)", () => {
+  it("ignores Notion's per-read signature but changes when the file is replaced", () => {
+    const f = (url: string) => ({ type: "file", file: { url } });
+    const a1 = fileVersion(f("https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/abc/photo.jpg?X-Amz-Signature=1"));
+    const a2 = fileVersion(f("https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/abc/photo.jpg?X-Amz-Signature=2"));
+    const b = fileVersion(f("https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/def/photo.jpg?X-Amz-Signature=1"));
+    expect(a1).toMatch(/^[\w-]{12}$/);
+    expect(a1).toBe(a2);
+    expect(b).not.toBe(a1);
+    // external URLs: the whole URL is the identity
+    expect(fileVersion({ type: "external", external: { url: "https://x.example/a.png?v=1" } })).not.toBe(
+      fileVersion({ type: "external", external: { url: "https://x.example/a.png?v=2" } }),
+    );
+    expect(fileVersion(null)).toBeNull();
   });
 });
 
 describe("project order", () => {
   it("sorts by Order asc, then rows without Order newest first", () => {
     const p = (Name: string, order: number | null, createdAt: string) => ({
-      id: Name, Name, "Job Title": "", Description: "", URL: null, "Multi-select": [], featured: false, order, createdAt, iconSource: null, faviconUrl: null,
+      id: Name, Name, "Job Title": "", Description: "", URL: null, "Multi-select": [], featured: false, order, createdAt, iconSource: null, logoVersion: null,
     });
     const raw = {
       _meta: { rootPageId: "x", pageLastEditedAt: "2026-01-01T00:00:00Z", fetchedAt: "2026-01-01T00:00:00Z" },
-      page: { title: "Yasser Zaky - Resume", hasAvatar: false, heading: "", summary: "", callouts: {}, education: [], skills: [] },
+      page: { title: "Jane Doe - Resume", hasAvatar: false, heading: "", summary: "", callouts: {}, education: [], skills: [] },
       workExperiences: [],
       projects: [p("old", null, "2020-01-01T00:00:00Z"), p("b", 20, "2019-01-01T00:00:00Z"), p("new", null, "2026-01-01T00:00:00Z"), p("a", 10, "2025-01-01T00:00:00Z")],
       languages: [],

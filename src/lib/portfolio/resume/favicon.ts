@@ -1,8 +1,8 @@
-import type { RawResume } from "./schema";
+import { SITE } from "../site";
 
 type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
 
-const UA = "Mozilla/5.0 (compatible; yasserzaky-portfolio/1.0; +https://yasserzaky-portfolio.vercel.app)";
+const UA = `Mozilla/5.0 (compatible; portfolio-logo-fetcher/1.0; +${SITE.url})`;
 const TIMEOUT_MS = 5000;
 
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1] ?? null;
@@ -58,22 +58,26 @@ export const discoverFavicon = async (siteUrl: string, fetcher: Fetcher = fetch)
   return null;
 };
 
-const urlOfRow = (raw: string | null | undefined) => {
+export const urlOfRow = (raw: string | null | undefined) => {
   const m = (raw ?? "").match(/https?:\/\/\S+|(?:www\.)\S+/i)?.[0];
   return m ? (m.startsWith("http") ? m : `https://${m}`) : null;
 };
 
+/** Per-instance memo so a warm function doesn't re-crawl a site on every logo cache miss. */
+const memo = new Map<string, { url: string | null; at: number }>();
+const HIT_TTL_MS = 6 * 3600_000;
+const MISS_TTL_MS = 3600_000;
+
 /**
- * Resolves favicons for rows that have neither a Notion icon nor a cover. A row whose favicon can't be
- * found loses its logo (work: no avatar; projects: monogram). Runs inside the cached Notion read (1h).
+ * Favicon for a row's URL property (rows with neither a Notion icon nor a cover). Runs only inside the
+ * /logo proxy, never on the page request, so a slow or dead site can't delay the page. Never throws.
  */
-export const resolveFavicons = async (raw: RawResume, fetcher: Fetcher = fetch): Promise<RawResume> => {
-  const fix = async <T extends { iconSource: string | null; faviconUrl: string | null; URL?: string | null }>(row: T): Promise<T> => {
-    if (row.iconSource !== "favicon") return row;
-    const site = urlOfRow(row.URL);
-    const faviconUrl = site ? await discoverFavicon(site, fetcher) : null;
-    return { ...row, faviconUrl, iconSource: faviconUrl ? "favicon" : null };
-  };
-  const [workExperiences, projects] = await Promise.all([Promise.all(raw.workExperiences.map(fix)), Promise.all(raw.projects.map(fix))]);
-  return { ...raw, workExperiences, projects };
+export const faviconForRowUrl = async (rawUrl: string | null | undefined, fetcher: Fetcher = fetch): Promise<string | null> => {
+  const site = urlOfRow(rawUrl);
+  if (!site) return null;
+  const hit = memo.get(site);
+  if (hit && Date.now() - hit.at < (hit.url ? HIT_TTL_MS : MISS_TTL_MS)) return hit.url;
+  const url = await discoverFavicon(site, fetcher);
+  memo.set(site, { url, at: Date.now() });
+  return url;
 };
