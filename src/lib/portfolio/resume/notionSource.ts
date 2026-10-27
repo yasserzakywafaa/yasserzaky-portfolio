@@ -118,14 +118,12 @@ const propList = (p: Property | undefined): string[] =>
 const propDate = (p: Property | undefined) =>
   p?.type === "date" && p.date ? { start: p.date.start, end: p.date.end } : null;
 
-const queryAll = async (notion: NotionReader, databaseId: string): Promise<PageObjectResponse[]> => {
-  const db = await notion.databases.retrieve({ database_id: databaseId });
-  const dataSourceId = "data_sources" in db ? db.data_sources[0]?.id : undefined;
-  if (!dataSourceId) throw new Error(`Notion database ${databaseId} has no data source`);
+/** All rows of a data source (paged). */
+export const queryDataSource = async (notion: NotionReader, dataSourceId: string): Promise<PageObjectResponse[]> => {
   const rows: PageObjectResponse[] = [];
   let cursor: string | undefined;
   do {
-      const res = await notion.dataSources.query({
+    const res = await notion.dataSources.query({
       data_source_id: dataSourceId,
       start_cursor: cursor,
       page_size: 100,
@@ -135,6 +133,13 @@ const queryAll = async (notion: NotionReader, databaseId: string): Promise<PageO
     cursor = res.has_more ? (res.next_cursor ?? undefined) : undefined;
   } while (cursor);
   return rows;
+};
+
+const queryAll = async (notion: NotionReader, databaseId: string): Promise<{ rows: PageObjectResponse[]; dataSourceId: string }> => {
+  const db = await notion.databases.retrieve({ database_id: databaseId });
+  const dataSourceId = "data_sources" in db ? db.data_sources[0]?.id : undefined;
+  if (!dataSourceId) throw new Error(`Notion database ${databaseId} has no data source`);
+  return { rows: await queryDataSource(notion, dataSourceId), dataSourceId };
 };
 
 const propCheckbox = (p: Property | undefined): boolean | null => (p?.type === "checkbox" ? p.checkbox : null);
@@ -324,8 +329,9 @@ export const fetchRawResumeFromNotion = async (
   const projectsDb = findDb(/project/i, databaseIds.projects);
   const languagesDb = findDb(/language/i, databaseIds.languages);
 
-  const rowsOf = (dbId: string | undefined) => (dbId ? queryAll(notion, dbId) : Promise.resolve([] as PageObjectResponse[]));
-  const [workRows, projectRows, languageRows] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb)]);
+  const rowsOf = (dbId: string | undefined) => (dbId ? queryAll(notion, dbId) : Promise.resolve({ rows: [] as PageObjectResponse[], dataSourceId: null }));
+  const [workQ, projectQ, languageQ] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb)]);
+  const [workRows, projectRows, languageRows] = [workQ.rows, projectQ.rows, languageQ.rows];
   const id = (r: PageObjectResponse) => r.id.replace(/-/g, "");
   const titled = (r: PageObjectResponse) => propText(Object.values(r.properties).find((p) => p.type === "title")).length > 0;
 
@@ -347,7 +353,13 @@ export const fetchRawResumeFromNotion = async (
   );
 
   const raw = {
-    _meta: { rootPageId: pageId, pageLastEditedAt: page.last_edited_time, fetchedAt: new Date().toISOString() },
+    _meta: {
+      rootPageId: pageId,
+      pageLastEditedAt: page.last_edited_time,
+      fetchedAt: new Date().toISOString(),
+      // Lets the file proxies refresh signed URLs with ~5 calls instead of a full read (fileManifest.ts).
+      dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId },
+    },
     page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills },
     workExperiences: work,
     projects: projectRows.filter(titled).map((r) => ({

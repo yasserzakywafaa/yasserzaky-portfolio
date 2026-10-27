@@ -6,16 +6,18 @@ import { cache } from "react";
 import { resolveFavicons } from "./favicon";
 import { mapResume } from "./mapResume";
 import { notionClient, notionEnv } from "./notionEnv";
+import { seedFilesFromRaw } from "./notionFiles";
 import { fetchRawResumeFromNotion } from "./notionSource";
 import type { RawResume } from "./schema";
 import type { Resume } from "./types";
 
 /**
- * Hard ceiling for one full Notion read (all page blocks + databases), including one retry of the whole
- * read on a transient error. Each Notion HTTP call also has its own short timeout and one 429/5xx retry
- * (notionEnv.ts). Past this deadline the read counts as failed (the last good copy keeps being served).
+ * Hard ceiling for one full Notion read (all page blocks + databases, ~32 calls), including one retry of
+ * the whole read on a transient error. Every call goes through the instance's Notion limiter (burst 20,
+ * then 3/s; Retry-After honoured on 429), so a full read takes ~1.5-5 s. Past this deadline the read
+ * counts as failed (the last good copy keeps being served).
  */
-export const NOTION_DEADLINE_MS = 8000;
+export const NOTION_DEADLINE_MS = 12_000;
 
 const withDeadline = <T,>(work: Promise<T>, ms: number): Promise<T> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -81,11 +83,16 @@ export const RESUME_REVALIDATE_SECONDS = 60;
  * - fresh (< 60 s): returned as is, no Notion call;
  * - stale, during a page regeneration: re-read in the foreground; if Notion fails or times out,
  *   Next returns the last good copy instead (stale-if-error), so the page keeps the last good content;
- * - stale, in a route handler (/avatar, /logo, /resume): returned immediately, refreshed in the background;
  * - missing (first read ever) and Notion down: throws.
- * Holds signed file URLs for the proxies; those never reach the HTML (mapResume drops them).
+ * Holds signed file URLs; those never reach the HTML (mapResume drops them). The file proxies don't read
+ * this copy: they use the file manifest (fileManifest.ts), which every successful read here re-seeds.
  */
-const readResume = async (): Promise<RawResume> => resolveFavicons(await fetchRawResume());
+const readResume = async (): Promise<RawResume> => {
+  const raw = await resolveFavicons(await fetchRawResume());
+  // This read just got fresh signed URLs from Notion: hand them to the file proxies (no extra calls).
+  await seedFilesFromRaw(raw);
+  return raw;
+};
 // unstable_cache keys on the callback's source text, which the bundler minifies differently for the page
 // and each route handler; a fixed toString makes them all share ONE cache entry.
 readResume.toString = () => "readResume";
@@ -95,18 +102,6 @@ export const getRawResume = unstable_cache(
   ["resume-raw-v5"],
   { revalidate: RESUME_REVALIDATE_SECONDS, tags: [RESUME_CACHE_TAG] },
 );
-
-/**
- * Copy of the same read for the file proxies (/avatar, /logo, /resume), refreshed every 45 min instead of
- * 60 s. In a route handler a stale entry is refreshed in the background by *every* request that sees it,
- * across function instances; with a 60 s window, a page's 30+ logo requests would each start a full
- * Notion read (~30 calls) and trip the rate limit. The proxies only need file URLs, and Notion's signed
- * URLs live ~1 h; an expired one falls back to a fresh lookup of just that file.
- */
-export const getRawResumeForFiles = unstable_cache(readResume, ["resume-raw-files-v5"], {
-  revalidate: 45 * 60,
-  tags: [RESUME_CACHE_TAG],
-});
 
 /**
  * Single entry point for resume content (server-only, Notion is the only source). The page is ISR with

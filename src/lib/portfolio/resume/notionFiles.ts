@@ -1,14 +1,51 @@
 import "server-only";
 
-import type { PageObjectResponse } from "@notionhq/client";
+import { getCache } from "@vercel/functions";
 
-import { faviconForRowUrl } from "./favicon";
-import { getRawResumeForFiles } from "./getResume";
-import { notionClient, notionEnv } from "./notionEnv";
-import { fileVersion, findResumeFiles, listChildren, propText, rowLogoSource, rowLogoVersion, versionOf } from "./notionSource";
+import { getAsset, type AssetResult, type CurrentAsset } from "./assetCache";
+import { resolveFavicons } from "./favicon";
+import { createFileResolver, manifestFromRaw, readFilesFromNotion, type FileManifest, type KV } from "./fileManifest";
+import { notionClient } from "./notionEnv";
+import type { RawResume } from "./schema";
 
-type FileLike = { type: string; file?: { url: string }; external?: { url: string } } | null | undefined;
-const urlOf = (f: FileLike) => (f?.type === "file" ? f.file?.url : f?.type === "external" ? f.external?.url : undefined);
+/**
+ * Shared plumbing of the file proxies (/avatar, /logo/<id>, /resume, /resume/plain).
+ * Visitors never call Notion directly: URLs come from the shared file manifest (fileManifest.ts) and
+ * bytes from the CDN, then the Runtime Cache (assetCache.ts), and only then from the signed URL.
+ */
+
+/** Vercel Runtime Cache (in-memory per instance outside Vercel). Errors/timeouts read as a miss. */
+const runtimeCache = getCache({ namespace: "yzportfolio" });
+export const fileStore: KV = {
+  get: (key) => runtimeCache.get(key).catch(() => null),
+  set: (key, value, opts) => runtimeCache.set(key, value, opts).catch(() => undefined),
+  delete: (key) => runtimeCache.delete(key).catch(() => undefined),
+};
+
+const fullRead = async () => {
+  // Lazy: getResume imports this module (seedFilesFromRaw).
+  const { fetchRawResume } = await import("./getResume");
+  return manifestFromRaw(await resolveFavicons(await fetchRawResume()));
+};
+
+export const fileResolver = createFileResolver({
+  store: fileStore,
+  refresh: async (prev: FileManifest | null) => {
+    const started = Date.now();
+    const m = prev?.sources ? await readFilesFromNotion(notionClient(), { ...prev, sources: prev.sources }) : await fullRead();
+    console.info(`[files] Notion file-URL refresh (${prev?.sources ? "light" : "full"}) ok in ${Date.now() - started}ms`);
+    return m;
+  },
+});
+
+/** Called after every successful full Notion read (page ISR refresh): publishes fresh URLs for free. */
+export const seedFilesFromRaw = async (raw: RawResume) => {
+  try {
+    await fileResolver.seed(manifestFromRaw(raw));
+  } catch (error) {
+    console.warn("[files] seeding the file manifest failed:", error instanceof Error ? error.message : error);
+  }
+};
 
 /**
  * CDN policy for the Notion file proxies. The page links them as `?v=<version>` (see notionSource
@@ -22,106 +59,75 @@ export const fileCacheControl = (request: Request, current: string | null) => {
 };
 
 export const NO_STORE = "no-store";
+export const SHORT_CDN = "public, max-age=0, s-maxage=60";
 
-/** The file proxies' cached Notion read (data cache, 45 min), or null if there is none and Notion is down. */
-export const cachedRaw = () => getRawResumeForFiles().catch(() => null);
+/** GET a signed / external file URL (never cached by fetch; 8 s cap). Throws unless `accept` passes. */
+export const fetchUpstream = async (url: string, accept: (res: Response) => boolean) => {
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000), headers: { accept: "image/*,application/pdf" } });
+  if (accept(res)) return res;
+  await res.body?.cancel();
+  throw new Error(`upstream ${res.status} ${res.headers.get("content-type") ?? ""}`);
+};
 
-type Source = () => Promise<string | null | undefined>;
+export const requestedVersion = (request: Request) => new URL(request.url).searchParams.get("v");
 
-/**
- * Fetches the first source that answers acceptably. Sources are tried in order: the URL from the cached
- * read (no Notion call; a signed URL in an old copy may have expired), then a fresh lookup in Notion.
- */
-export const fetchFromSources = async (sources: Source[], accept: (res: Response) => boolean) => {
-  let last: unknown = new Error("no source url");
-  for (const get of sources) {
-    try {
-      const url = await get();
-      if (!url) continue;
-      const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000), headers: { accept: "image/*,application/pdf" } });
-      if (accept(res)) return res;
-      await res.body?.cancel();
-      last = new Error(`upstream ${res.status} ${res.headers.get("content-type") ?? ""}`);
-    } catch (error) {
-      last = error;
-    }
+/** One file of the manifest -> bytes (store, else origin, else last good). */
+export const getFile = <R extends { url: string; version: string | null }>(
+  request: Request,
+  key: string,
+  pick: (m: FileManifest) => R | null | undefined,
+  load: (ref: R) => Promise<{ bytes: Uint8Array; type: string; meta?: Record<string, string> }>,
+): Promise<AssetResult> => {
+  const v = requestedVersion(request);
+  return getAsset({
+    store: fileStore,
+    key,
+    requestedVersion: v,
+    current: async (): Promise<CurrentAsset> => {
+      const m = await fileResolver.resolve(v ? (x) => pick(x)?.version === v : undefined);
+      const ref = pick(m);
+      return ref ? { version: ref.version, load: () => load(ref) } : null;
+    },
+  });
+};
+
+/** Standard response for a file result. */
+export const fileResponse = (
+  request: Request,
+  result: AssetResult,
+  label: string,
+  headers: (r: Extract<AssetResult, { bytes: Uint8Array }>) => Record<string, string> = () => ({}),
+) => {
+  if (result.kind === "notFound") return new Response("Not found", { status: 404, headers: { "cache-control": SHORT_CDN } });
+  if (result.kind === "unavailable") {
+    console.error(`[${label}]`, result.error instanceof Error ? result.error.message : result.error);
+    return new Response(`${label} temporarily unavailable`, { status: 503, headers: { "cache-control": NO_STORE, "retry-after": "60" } });
   }
-  throw last;
-};
-
-/** Fresh signed URL + version of the Resume page icon (Notion file URLs expire after ~1h, never cache the URL). */
-export const freshAvatar = async () => {
-  const page = await notionClient().pages.retrieve({ page_id: notionEnv().pageId });
-  const icon = ("icon" in page ? page.icon : null) as FileLike;
-  return { url: urlOf(icon), version: fileVersion(icon) };
-};
-
-/** Fresh signed URL for the n-th resume PDF on the page (reads the page blocks only, no databases). */
-export const freshResumeFile = async (index: number) => {
-  const notion = notionClient();
-  const top = await listChildren(notion, notionEnv().pageId);
-  const meta = findResumeFiles(top)[index];
-  if (!meta) return null;
-  const block = top.flatMap(function walk(b): typeof top { return [b, ...(b.children ?? []).flatMap(walk)]; }).find((b) => b.id === meta.blockId);
-  const data = block ? ((block as unknown as Record<string, FileLike>)[block.type] ?? null) : null;
-  const url = urlOf(data);
-  return url ? { url, fileName: meta.fileName, version: meta.version } : null;
+  if (result.kind === "stale") console.warn(`[${label}] serving last good bytes (${result.version})`);
+  const cacheControl = result.kind === "fresh" ? fileCacheControl(request, result.version) : SHORT_CDN;
+  return new Response(new Uint8Array(result.bytes), {
+    headers: { "content-type": result.type, "cache-control": cacheControl, "x-content-type-options": "nosniff", ...headers(result) },
+  });
 };
 
 /** Proxies a resume PDF (Notion signed URLs expire); versioned links are cached immutably at the edge. */
 export const resumePdfResponse = async (request: Request, index: number) => {
-  try {
-    const raw = await cachedRaw();
-    const v = new URL(request.url).searchParams.get("v");
-    // The proxies' copy can be up to 45 min old: a replaced PDF (new `v`) is looked up fresh.
-    const candidate = raw ? raw.resumeFiles[index] : undefined;
-    const cached = candidate && (!v || v === candidate.version) ? candidate : undefined;
-    let fresh: Awaited<ReturnType<typeof freshResumeFile>> | undefined;
-    let upstream: Response;
-    try {
-      upstream = await fetchFromSources(
-        [async () => cached?.url, async () => (fresh = await freshResumeFile(index))?.url],
-        (res) => res.ok && !!res.body,
-      );
-    } catch (error) {
-      if (fresh === null) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=0, s-maxage=60" } });
-      throw error;
-    }
-    const fileName = cached?.fileName ?? fresh?.fileName ?? "resume.pdf";
-    const version = cached?.version ?? fresh?.version ?? null;
-    const download = new URL(request.url).searchParams.get("download") === "1";
+  const result = await getFile(
+    request,
+    `resume:${index}`,
+    (m) => m.resumeFiles[index],
+    async (ref) => {
+      const res = await fetchUpstream(ref.url, (r) => r.ok && !!r.body);
+      return { bytes: new Uint8Array(await res.arrayBuffer()), type: "application/pdf", meta: { fileName: ref.fileName || "resume.pdf" } };
+    },
+  );
+  const download = new URL(request.url).searchParams.get("download") === "1";
+  return fileResponse(request, result, "resume-pdf", (r) => {
+    const fileName = r.meta?.fileName ?? "resume.pdf";
     const ascii = fileName.replace(/[^\x20-\x7e]/g, "_").replace(/"/g, "");
-    return new Response(upstream.body, {
-      headers: {
-        "content-type": "application/pdf",
-        "content-disposition": `${download ? "attachment" : "inline"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
-        "cache-control": fileCacheControl(request, version),
-        "x-content-type-options": "nosniff",
-      },
-    });
-  } catch (error) {
-    console.error("[resume-pdf]", error instanceof Error ? error.message : error);
-    return new Response("Resume temporarily unavailable", { status: 503, headers: { "cache-control": NO_STORE, "retry-after": "120" } });
-  }
-};
-
-/**
- * A work/project row's logo source, read straight from that row (one Notion call, no full page read).
- * Only database rows are served, so the proxy can't be pointed at arbitrary pages.
- */
-export const freshRowLogo = async (rowId: string) => {
-  const page = await notionClient().pages.retrieve({ page_id: rowId });
-  if (!("properties" in page)) return null;
-  const parent = (page as PageObjectResponse).parent;
-  if (parent.type !== "database_id" && parent.type !== "data_source_id") return null;
-  const row = page as PageObjectResponse;
-  const name = propText(Object.values(row.properties).find((p) => p.type === "title"));
-  const source = rowLogoSource(row);
-  const url =
-    source === "icon" ? urlOf(row.icon as FileLike)
-    : source === "cover" ? urlOf(row.cover as FileLike)
-    : source === "favicon" ? ((await faviconForRowUrl(propText(row.properties["URL"]))) ?? undefined)
-    : undefined;
-  const version = source === "favicon" ? (url ? versionOf(url) : null) : rowLogoVersion(row);
-  return { name, source, version, url };
+    return {
+      "content-type": "application/pdf",
+      "content-disposition": `${download ? "attachment" : "inline"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
+    };
+  });
 };

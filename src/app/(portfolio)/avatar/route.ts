@@ -1,11 +1,12 @@
 import sharp from "sharp";
 
-import { cachedRaw, fetchFromSources, fileCacheControl, freshAvatar, NO_STORE } from "@/src/lib/portfolio/resume/notionFiles";
+import { fetchUpstream, fileResponse, getFile } from "@/src/lib/portfolio/resume/notionFiles";
 
 /**
  * The Notion page icon is the portrait. Notion file URLs expire (~1h), so the page never links them:
- * it links `/avatar?v=<version of the icon file>`. This handler takes the URL from the shared cached
- * Notion read (no Notion call), falling back to a fresh lookup if that URL has expired.
+ * it links `/avatar?v=<version of the icon file>`. This handler takes the URL from the shared file
+ * manifest (one Notion refresh for all images) and keeps the processed bytes in the Runtime Cache, so
+ * a CDN miss needs no Notion call and a failure serves the last good photo.
  * A matching `v` is cached immutably (CDN + browser); replacing the icon in Notion changes `v` on the
  * next page render, so the new photo shows up immediately without purging anything.
  * The image is normalised here to a 464px WebP (2x the largest 232px slot) and rendered with next/image
@@ -35,39 +36,23 @@ const inscribedSquare = async (img: Buffer) => {
 };
 
 export const GET = async (request: Request) => {
-  let version: string | null = null;
-  let original: Buffer;
-  let type: string;
-  try {
-    const raw = await cachedRaw();
-    const v = new URL(request.url).searchParams.get("v");
-    // The proxies' copy can be up to 45 min old: a new photo (new `v`) is looked up fresh.
-    const cached = raw && (!v || v === raw.page.avatarVersion) ? raw.page : null;
-    version = cached?.avatarVersion ?? null;
-    const res = await fetchFromSources(
-      [
-        async () => cached?.avatarUrl,
-        async () => {
-          const fresh = await freshAvatar();
-          version = fresh.version;
-          return fresh.url;
-        },
-      ],
-      (r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("image/"),
-    );
-    type = res.headers.get("content-type") ?? "";
-    original = Buffer.from(await res.arrayBuffer());
-  } catch (error) {
-    console.error("[avatar]", error instanceof Error ? error.message : error);
-    return new Response("Avatar temporarily unavailable", { status: 503, headers: { "cache-control": NO_STORE, "retry-after": "60" } });
-  }
-  const headers = { "cache-control": fileCacheControl(request, version), "x-content-type-options": "nosniff" };
-  try {
-    const crop = await inscribedSquare(original);
-    const base = crop ? sharp(original).extract(crop) : sharp(original).rotate();
-    const out = await base.resize(SIZE, SIZE, { fit: "cover", position: "attention" }).webp({ quality: 82, effort: 6 }).toBuffer();
-    return new Response(new Uint8Array(out), { headers: { ...headers, "content-type": "image/webp" } });
-  } catch {
-    return new Response(new Uint8Array(original), { headers: { ...headers, "content-type": type } });
-  }
+  const result = await getFile(
+    request,
+    "avatar",
+    (m) => m.avatar,
+    async (ref) => {
+      const res = await fetchUpstream(ref.url, (r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("image/"));
+      const type = res.headers.get("content-type") ?? "";
+      const original = Buffer.from(await res.arrayBuffer());
+      try {
+        const crop = await inscribedSquare(original);
+        const base = crop ? sharp(original).extract(crop) : sharp(original).rotate();
+        const out = await base.resize(SIZE, SIZE, { fit: "cover", position: "attention" }).webp({ quality: 82, effort: 6 }).toBuffer();
+        return { bytes: new Uint8Array(out), type: "image/webp" };
+      } catch {
+        return { bytes: new Uint8Array(original), type };
+      }
+    },
+  );
+  return fileResponse(request, result, "avatar");
 };

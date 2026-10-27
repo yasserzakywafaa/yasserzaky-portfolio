@@ -67,6 +67,8 @@ export const rawResumeSchema = z.object({
     rootPageId: z.string(),
     pageLastEditedAt: z.string(),
     fetchedAt: z.string(),
+    /** Data source ids of the work / projects databases (server-only; for the file-URL refresh). */
+    dataSources: z.object({ work: z.string().nullable(), projects: z.string().nullable() }).optional(),
   }),
   page: z.object({
     /** Page title, e.g. "Jane Doe - Resume". */
