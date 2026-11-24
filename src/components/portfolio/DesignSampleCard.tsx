@@ -20,17 +20,17 @@ const frameSx = {
 const Images = ({ images }: { images: DesignImage[] }) => (
   <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: images.length > 1 ? "repeat(2, minmax(0, 1fr))" : "1fr" }}>
     {images.map((img) => (
-      // Plain <img>: the proxy already serves resized WebP; width/height (from Notion `Size`) reserve the space.
+      // Plain <img>: the proxy already serves resized WebP. The space is reserved with CSS aspect-ratio (from
+      // Notion `Size`), not width/height attributes: ad blockers hide <img width="728" height="90"> and other
+      // IAB ad sizes, which are exactly the display-banner samples.
       <Box
         key={img.src}
         component="img"
         src={img.src}
         alt={img.alt}
-        width={img.width ?? undefined}
-        height={img.height ?? undefined}
         loading="lazy"
         decoding="async"
-        sx={frameSx}
+        sx={{ ...frameSx, ...(img.width && img.height && { aspectRatio: `${img.width} / ${img.height}` }) }}
       />
     ))}
   </Box>
