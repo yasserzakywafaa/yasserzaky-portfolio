@@ -64,7 +64,7 @@ const Variant = ({ lang, images }: { lang: "en" | "ar"; images: DesignImage[] })
  * to the Figma frame and, when the row's `Embed` box is ticked, a live Figma embed that only loads once
  * the visitor opens it (closed <details> content is never fetched).
  */
-const DesignSampleCard = ({ sample, headingLevel = "h3" }: { sample: DesignSample; headingLevel?: "h2" | "h3" }) => {
+const DesignSampleCard = ({ sample, headingLevel = "h3" }: { sample: DesignSample; headingLevel?: "h3" | "h4" }) => {
   const titleId = `design-${sample.id}`;
   return (
     <Box

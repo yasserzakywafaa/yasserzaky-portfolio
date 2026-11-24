@@ -4,6 +4,7 @@ import { Box, Container, Typography } from "@mui/material";
 import About from "@/src/components/portfolio/About";
 import BuildPanel from "@/src/components/portfolio/BuildPanel";
 import Contact from "@/src/components/portfolio/Contact";
+import DesignPortfolio from "@/src/components/portfolio/DesignPortfolio";
 import Hero from "@/src/components/portfolio/Hero";
 import Languages from "@/src/components/portfolio/Languages";
 import PortfolioAppBar, { type PortfolioNavLink } from "@/src/components/portfolio/PortfolioAppBar";
@@ -51,7 +52,7 @@ const PortfolioPage = async () => {
     resume.work.length > 0 && { id: "work", label: "Work" },
     resume.projects.length > 0 && { id: "projects", label: "Projects" },
     resume.skills.length > 0 && { id: "skills", label: "Skills" },
-    hasDesign && { id: "design", label: "Design", href: "/design" },
+    hasDesign && { id: "design", label: "Design" },
     hasContact && { id: "contact", label: "Contact" },
   ].filter((x): x is PortfolioNavLink => Boolean(x));
 
@@ -105,6 +106,7 @@ const PortfolioPage = async () => {
         )}
 
         {resume.projects.length > 0 && <Projects projects={resume.projects} />}
+        {hasDesign && <DesignPortfolio design={resume.design} variant="section" />}
         {resume.skills.length > 0 && <Skills groups={resume.skills} />}
 
         {resume.education.length > 0 && (
@@ -139,8 +141,7 @@ const PortfolioPage = async () => {
         linkedin={profile.links.linkedin}
         email={profile.email}
         resume={resume.resumes[0] ?? null}
-        sections={nav.filter((n) => n.id === "work" || n.id === "projects").map((n) => n.id)}
-        design={hasDesign ? { href: "/design", label: "Design portfolio" } : null}
+        sections={nav.filter((n) => ["work", "projects", "design"].includes(n.id)).map((n) => n.id)}
       />
       <RevealOnScroll />
 

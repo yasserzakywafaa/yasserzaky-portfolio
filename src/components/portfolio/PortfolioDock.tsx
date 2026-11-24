@@ -23,8 +23,6 @@ export interface PortfolioDockProps {
   resume: { href: string; label: string } | null;
   /** Section ids present on the page (sections without Notion content are not rendered). */
   sections: string[];
-  /** Link to the /design page (only when it has samples); `current` when the dock is on that page. */
-  design?: { href: string; label: string; current?: boolean } | null;
   /** On another page (e.g. /design) the Home item links here instead of scrolling to the top. */
   homeHref?: string;
 }
@@ -33,6 +31,7 @@ const SECTIONS = [
   { id: "top", label: "Home", Icon: HomeOutlined },
   { id: "work", label: "Work", Icon: WorkOutline },
   { id: "projects", label: "Projects", Icon: AppsOutlined },
+  { id: "design", label: "Design", Icon: PaletteOutlined },
 ] as const;
 
 const itemSx = {
@@ -50,7 +49,7 @@ const itemSx = {
  * icons as ApplicationBarMobileView's drawer, and `scrollToSection` from @yasserzakywafaa/client-core.
  * The theme toggle lives only in the top bar.
  */
-const PortfolioDock = ({ github, linkedin, email, resume, sections, design, homeHref }: PortfolioDockProps) => {
+const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: PortfolioDockProps) => {
   const items = SECTIONS.filter((s) => s.id === "top" || sections.includes(s.id));
   const [active, setActive] = useState<string>("top");
 
@@ -117,28 +116,6 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections, design, home
           </IconButton>
         </Tooltip>
       ))}
-
-      {design && (
-        <Tooltip title={design.label} placement="top">
-          <IconButton
-            component={NextLink}
-            href={design.href}
-            aria-label={design.label}
-            aria-current={design.current ? "page" : undefined}
-            sx={{
-              ...itemSx,
-              ...(design.current && {
-                color: pixel.onFill,
-                backgroundColor: pixel.fill,
-                boxShadow: pixel.shadowSm,
-                "&:hover": { ...itemSx["&:hover"], color: pixel.onFill, backgroundColor: pixel.fill },
-              }),
-            }}
-          >
-            <PaletteOutlined fontSize="small" />
-          </IconButton>
-        </Tooltip>
-      )}
 
       <Divider orientation="vertical" flexItem sx={{ mx: 0.25, my: 0.75 }} />
 
