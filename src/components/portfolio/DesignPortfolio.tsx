@@ -1,10 +1,26 @@
-import { Box, Link, Typography } from "@mui/material";
-import ArrowOutward from "@mui/icons-material/ArrowOutward";
+import { Box, Button, Link, Typography } from "@mui/material";
+import ArrowForward from "@mui/icons-material/ArrowForward";
 
 import type { DesignPortfolio as DesignPortfolioData, DesignSample } from "@/src/lib/portfolio/resume/types";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { arabicFont } from "@/src/lib/utils/fonts";
-import DesignSampleCard, { arabicFontFamily } from "./DesignSampleCard";
+import DesignSampleCard, { arabicFontFamily, formatAnchor } from "./DesignSampleCard";
+
+/** Formats per product in the home preview; the full set is on /design. */
+export const PREVIEW_PER_PRODUCT = 1;
+const SEE_ALL = "Explore all designs";
+
+const formatChipSx = {
+  px: 1,
+  py: 0.25,
+  fontSize: "0.75rem",
+  fontWeight: 600,
+  color: "text.secondary",
+  textDecoration: "none",
+  border: "1px solid",
+  borderColor: "divider",
+  "&:hover": { color: "text.primary", borderColor: pixel.line },
+} as const;
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "other";
 
@@ -31,7 +47,8 @@ export interface DesignPortfolioProps {
   design: DesignPortfolioData;
   /**
    * "page": /design (h1 hero, products as h2, wide two-column intro).
-   * "section": the #design section of "/" (h2, products as h3, a link to the shareable /design page).
+   * "section": the #design section of "/": a preview (PREVIEW_PER_PRODUCT formats per product) with links
+   *   to the full, shareable /design page.
    */
   variant: "page" | "section";
 }
@@ -39,7 +56,7 @@ export interface DesignPortfolioProps {
 /**
  * The bilingual design portfolio, shared by /design and the #design section of the home page so both
  * always show the same Notion content: title + English intro + Arabic intro (dir="rtl" lang="ar", Cairo),
- * product shortcuts, and one card per "Design Samples" row grouped by product.
+ * product shortcuts, and one card per product with a divided section per "Design Samples" row.
  */
 const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
   const page = variant === "page";
@@ -130,30 +147,76 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
               underline="hover"
               sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, ml: { sm: "auto" }, fontSize: "0.875rem", fontWeight: 600 }}
             >
-              Open as a page
-              <ArrowOutward sx={{ fontSize: "1rem" }} aria-hidden />
+              {SEE_ALL}
+              <ArrowForward sx={{ fontSize: "1rem" }} aria-hidden />
             </Link>
           )}
         </Box>
       </Box>
 
-      {groups.map((g) => (
-        <Box key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} sx={{ mt: page ? { xs: 6, md: 7 } : 4, scrollMarginTop: 80 }}>
-          <Box data-reveal="" sx={{ mb: 2 }}>
-            <Typography component="p" sx={{ ...kickerSx, mb: 0.5 }}>
-              {g.items.length} {g.items.length === 1 ? "format" : "formats"}
-            </Typography>
-            <Typography id={`${g.id}-title`} component={productHeading} sx={{ fontWeight: 600, fontSize: page ? "1.25rem" : "1.0625rem", letterSpacing: "-0.02em" }}>
-              {g.product || "Other"}
-            </Typography>
+      {groups.map((g) => {
+        const shown = page ? g.items : g.items.slice(0, PREVIEW_PER_PRODUCT);
+        const more = g.items.slice(shown.length);
+        return (
+          <Box
+            key={g.id}
+            component="section"
+            id={g.id}
+            aria-labelledby={`${g.id}-title`}
+            data-reveal=""
+            sx={{ mt: page ? { xs: 5, md: 6 } : 4, scrollMarginTop: 80, border: "1px solid", borderColor: pixel.line, bgcolor: "background.paper", boxShadow: pixel.shadow }}
+          >
+            {/* Product header: name + format count, and (full page) shortcuts to each format */}
+            <Box sx={{ px: { xs: 2, sm: 3 }, py: 2, borderBottom: "1px solid", borderColor: "divider", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
+              <Box>
+                <Typography component="p" sx={{ ...kickerSx, mb: 0.25 }}>
+                  {g.items.length} {g.items.length === 1 ? "format" : "formats"} · EN + AR
+                </Typography>
+                <Typography id={`${g.id}-title`} component={productHeading} sx={{ fontWeight: 700, fontSize: page ? "1.375rem" : "1.125rem", letterSpacing: "-0.02em" }}>
+                  {g.product || "Other"}
+                </Typography>
+              </Box>
+              {page && g.items.length > 1 && (
+                <Box component="nav" aria-label={`${g.product} formats`} sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
+                  {g.items.map((s) => (
+                    <Box key={s.id} component="a" href={`#${formatAnchor(s.id)}`} sx={formatChipSx}>
+                      {s.format || s.name}
+                    </Box>
+                  ))}
+                </Box>
+              )}
+            </Box>
+
+            {/* One divided section per format */}
+            <Box sx={{ "& > article + article": { borderTop: "1px solid", borderColor: "divider" } }}>
+              {shown.map((s) => (
+                <DesignSampleCard key={s.id} sample={s} headingLevel={cardHeading} />
+              ))}
+            </Box>
+
+            {/* Home preview: the rest of this product lives on /design */}
+            {more.length > 0 && (
+              <Box sx={{ px: { xs: 2, sm: 3 }, py: 2, borderTop: "1px solid", borderColor: "divider", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
+                <Typography sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>
+                  +{more.length} more: {more.map((s) => s.format || s.name).join(" · ")}
+                </Typography>
+                <Link href={`/design#${g.id}`} underline="hover" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.875rem", fontWeight: 600 }}>
+                  All {g.product} designs
+                  <ArrowForward sx={{ fontSize: "1rem" }} aria-hidden />
+                </Link>
+              </Box>
+            )}
           </Box>
-          <Box sx={{ display: "grid", gap: 3 }}>
-            {g.items.map((s) => (
-              <DesignSampleCard key={s.id} sample={s} headingLevel={cardHeading} />
-            ))}
-          </Box>
+        );
+      })}
+
+      {!page && groups.length > 0 && (
+        <Box sx={{ mt: 4, display: "flex", justifyContent: "center" }}>
+          <Button href="/design" variant="contained" color="primary" endIcon={<ArrowForward aria-hidden />}>
+            {SEE_ALL}
+          </Button>
         </Box>
-      ))}
+      )}
     </Box>
   );
 };

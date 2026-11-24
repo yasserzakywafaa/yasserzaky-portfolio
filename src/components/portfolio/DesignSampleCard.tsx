@@ -59,22 +59,21 @@ const Variant = ({ lang, images }: { lang: "en" | "ar"; images: DesignImage[] })
   );
 };
 
+/** Anchor id of one format inside its product card (deep links from the home preview). */
+export const formatAnchor = (id: string) => `format-${id}`;
+
 /**
- * One "Design Samples" row: EN and AR renders side by side (stacked on phones), bilingual notes, a link
- * to the Figma frame and, when the row's `Embed` box is ticked, a live Figma embed that only loads once
- * the visitor opens it (closed <details> content is never fetched).
+ * One "Design Samples" row, rendered as a section of its product card (DesignPortfolio draws the card and
+ * the dividers): EN and AR renders side by side (stacked on phones), bilingual notes, a link to the Figma
+ * frame and, when the row's `Embed` box is ticked, a live Figma embed that only loads once the visitor
+ * opens it (closed <details> content is never fetched).
  */
 const DesignSampleCard = ({ sample, headingLevel = "h3" }: { sample: DesignSample; headingLevel?: "h3" | "h4" }) => {
   const titleId = `design-${sample.id}`;
   return (
-    <Box
-      component="article"
-      aria-labelledby={titleId}
-      data-reveal=""
-      sx={{ border: "1px solid", borderColor: pixel.line, bgcolor: "background.paper", boxShadow: pixel.shadow, p: { xs: 2, sm: 3 } }}
-    >
+    <Box component="article" id={formatAnchor(sample.id)} aria-labelledby={titleId} sx={{ p: { xs: 2, sm: 3 }, scrollMarginTop: 80 }}>
       <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 1, mb: 2 }}>
-        <Typography id={titleId} component={headingLevel} sx={{ fontWeight: 600, fontSize: "1.0625rem", lineHeight: 1.3 }}>
+        <Typography id={titleId} component={headingLevel} sx={{ fontWeight: 600, fontSize: "1rem", lineHeight: 1.3 }}>
           {sample.format || sample.name}
         </Typography>
         {sample.size && (
