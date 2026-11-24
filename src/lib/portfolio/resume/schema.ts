@@ -62,13 +62,49 @@ export const rawEducationSchema = z.object({
   notes: z.array(z.string()).default([]),
 });
 
+/** One image of a `Files & media` property (EN / AR). `url` is signed and server-only (used by /design-image). */
+export const rawDesignImageSchema = z.object({
+  name: z.string().default(""),
+  version: z.string().nullable().default(null),
+  url: z.string().nullable().default(null),
+});
+
+/** A row of the "Design Samples" database (Notion property names kept as-is). */
+export const rawDesignSampleSchema = z.object({
+  id: z.string().min(1),
+  Name: z.string().min(1),
+  Product: z.string().default(""),
+  Format: z.string().default(""),
+  Size: z.string().default(""),
+  Description: z.string().default(""),
+  "Arabic Description": z.string().default(""),
+  "Figma URL": z.string().nullish(),
+  /** `Embed` checkbox: show a lazy Figma iframe. */
+  embed: z.boolean().default(false),
+  /** `Published` checkbox; null when the database has no such property (then every row with images shows). */
+  published: z.boolean().nullable().default(null),
+  order: z.number().nullable().default(null),
+  createdAt: z.string(),
+  en: z.array(rawDesignImageSchema).default([]),
+  ar: z.array(rawDesignImageSchema).default([]),
+});
+
+/** The "Design …" H2 section of the page: heading, first English paragraph, first Arabic paragraph. */
+export const rawDesignSectionSchema = z.object({
+  title: z.string().min(1),
+  intro: z.string().default(""),
+  introAr: z.string().default(""),
+});
+
 export const rawResumeSchema = z.object({
   _meta: z.object({
     rootPageId: z.string(),
     pageLastEditedAt: z.string(),
     fetchedAt: z.string(),
-    /** Data source ids of the work / projects databases (server-only; for the file-URL refresh). */
-    dataSources: z.object({ work: z.string().nullable(), projects: z.string().nullable() }).optional(),
+    /** Data source ids of the work / projects / design databases (server-only; for the file-URL refresh). */
+    dataSources: z
+      .object({ work: z.string().nullable(), projects: z.string().nullable(), designs: z.string().nullable().optional() })
+      .optional(),
   }),
   page: z.object({
     /** Page title, e.g. "Jane Doe - Resume". */
@@ -92,8 +128,10 @@ export const rawResumeSchema = z.object({
     }),
     education: z.array(rawEducationSchema).default([]),
     skills: z.array(z.string()).default([]),
+    design: rawDesignSectionSchema.nullable().default(null),
   }),
   workExperiences: z.array(rawWorkSchema).default([]),
+  designSamples: z.array(rawDesignSampleSchema).default([]),
   projects: z.array(rawProjectSchema).default([]),
   languages: z.array(rawLanguageSchema).default([]),
   /** PDF file blocks on the page (block ids are stable; signed URLs are fetched by /resume; `version` busts its CDN cache). */
@@ -105,3 +143,4 @@ export const rawResumeSchema = z.object({
 export type RawResume = z.infer<typeof rawResumeSchema>;
 export type ResumeFile = RawResume["resumeFiles"][number];
 export type RawWork = z.infer<typeof rawWorkSchema>;
+export type RawDesignSample = z.infer<typeof rawDesignSampleSchema>;

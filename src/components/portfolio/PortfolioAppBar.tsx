@@ -1,14 +1,28 @@
 "use client";
 
+import NextLink from "next/link";
 import { AppBar, Box, Container, Toolbar, Typography } from "@mui/material";
 import { scrollToTop } from "@yasserzakywafaa/client-core/web";
 
 import ToggleColorMode from "@/src/components/ToggleColorMode";
 import { usePortfolioColorMode } from "./usePortfolioColorMode";
 
+export interface PortfolioNavLink {
+  id: string;
+  label: string;
+  /** Link to another page (e.g. "/design", "/#work"); without it the item scrolls to `#id` on this page. */
+  href?: string;
+  /** Marks the link of the current page (aria-current). */
+  current?: boolean;
+}
+
 export interface PortfolioAppBarProps {
   name: string;
-  navLinks: { id: string; label: string }[];
+  navLinks: PortfolioNavLink[];
+  /** Where the name goes: top of this page (default) or another page, e.g. "/" from /design. */
+  homeHref?: string;
+  /** Content width to align with (px); the home page column is 720. */
+  maxWidth?: number;
 }
 
 /**
@@ -16,7 +30,22 @@ export interface PortfolioAppBarProps {
  * Toolbar, name + text nav on the left (no logo mark), ToggleColorMode on the right). Auth/settings menus
  * are dropped; theme comes from MUI CSS variables instead of the auth store.
  */
-const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
+const linkSx = {
+  background: "none",
+  border: "none",
+  cursor: "pointer",
+  px: 1,
+  py: 0.5,
+  fontSize: "0.875rem",
+  fontWeight: 500,
+  color: "text.secondary",
+  textDecoration: "none",
+  transition: "color 120ms ease",
+  "&:hover": { color: "text.primary" },
+  "&[aria-current='page']": { color: "text.primary", boxShadow: "inset 0 -2px 0 var(--mui-palette-primary-main)" },
+} as const;
+
+const PortfolioAppBar = ({ name, navLinks, homeHref, maxWidth = 720 }: PortfolioAppBarProps) => {
   const { mode, toggle } = usePortfolioColorMode();
 
   const go = (id: string) => () => {
@@ -41,7 +70,7 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
         color: "text.primary",
       }}
     >
-      <Container maxWidth={false} sx={{ maxWidth: 720 }}>
+      <Container maxWidth={false} sx={{ maxWidth }}>
         <Toolbar
           variant="dense"
           disableGutters
@@ -49,10 +78,9 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
             <Box
-              component="button"
-              type="button"
-              onClick={() => scrollToTop()}
-              aria-label={`${name}, back to top`}
+              {...(homeHref
+                ? { component: NextLink, href: homeHref, "aria-label": `${name}, home` }
+                : { component: "button", type: "button", onClick: () => scrollToTop(), "aria-label": `${name}, back to top` })}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -60,6 +88,7 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
                 border: 0,
                 p: 0,
                 color: "inherit",
+                textDecoration: "none",
                 cursor: "pointer",
               }}
             >
@@ -69,28 +98,17 @@ const PortfolioAppBar = ({ name, navLinks }: PortfolioAppBarProps) => {
             </Box>
 
             <Box component="nav" aria-label="Sections" sx={{ display: { xs: "none", md: "flex" }, gap: 0.5 }}>
-              {navLinks.map((link) => (
-                <Typography
-                  key={link.id}
-                  component="button"
-                  type="button"
-                  onClick={go(link.id)}
-                  sx={{
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    px: 1,
-                    py: 0.5,
-                    fontSize: "0.875rem",
-                    fontWeight: 500,
-                    color: "text.secondary",
-                    transition: "color 120ms ease",
-                    "&:hover": { color: "text.primary" },
-                  }}
-                >
-                  {link.label}
-                </Typography>
-              ))}
+              {navLinks.map((link) =>
+                link.href ? (
+                  <Typography key={link.id} component={NextLink} href={link.href} aria-current={link.current ? "page" : undefined} sx={linkSx}>
+                    {link.label}
+                  </Typography>
+                ) : (
+                  <Typography key={link.id} component="button" type="button" onClick={go(link.id)} sx={linkSx}>
+                    {link.label}
+                  </Typography>
+                ),
+              )}
             </Box>
           </Box>
 

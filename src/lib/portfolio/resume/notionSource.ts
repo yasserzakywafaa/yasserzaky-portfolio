@@ -48,7 +48,7 @@ export type NotionReader = {
 export interface NotionSourceOptions {
   pageId: string;
   /** Optional overrides when auto-discovery by database title is not enough. */
-  databaseIds?: { work?: string; projects?: string; languages?: string };
+  databaseIds?: { work?: string; projects?: string; languages?: string; designs?: string };
 }
 
 type Block = BlockObjectResponse & { children?: Block[] };
@@ -144,6 +144,35 @@ const queryAll = async (notion: NotionReader, databaseId: string): Promise<{ row
 
 const propCheckbox = (p: Property | undefined): boolean | null => (p?.type === "checkbox" ? p.checkbox : null);
 const propNumber = (p: Property | undefined): number | null => (p?.type === "number" ? p.number : null);
+
+/** Files of a `Files & media` property, in order: name, version key and (signed, server-only) URL. */
+export const propFiles = (p: Property | undefined): { name: string; version: string | null; url: string | null }[] =>
+  p?.type === "files"
+    ? p.files
+        .map((f) => ({ name: f.name ?? "", version: fileVersion(f as FileObj), url: fileUrl(f as FileObj) }))
+        .filter((f) => f.url)
+    : [];
+
+/** Arabic script (base + presentation forms): tells the Arabic intro paragraph from the English one. */
+export const ARABIC = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
+
+/** Row of the "Design Samples" database -> raw shape (validated by rawDesignSampleSchema). */
+export const designRow = (r: PageObjectResponse) => ({
+  id: r.id.replace(/-/g, ""),
+  Name: propText(Object.values(r.properties).find((p) => p.type === "title")),
+  Product: propText(r.properties["Product"]),
+  Format: propText(r.properties["Format"]),
+  Size: propText(r.properties["Size"]),
+  Description: propText(r.properties["Description"]),
+  "Arabic Description": propText(r.properties["Arabic Description"]),
+  "Figma URL": propText(r.properties["Figma URL"]) || null,
+  embed: propCheckbox(r.properties["Embed"]) ?? false,
+  published: propCheckbox(r.properties["Published"]),
+  order: propNumber(r.properties["Order"]),
+  createdAt: r.created_time,
+  en: propFiles(r.properties["EN"]),
+  ar: propFiles(r.properties["AR"]),
+});
 
 const firstDateMention = (blocks: Block[]) => {
   for (const b of flatten(blocks)) {
@@ -320,6 +349,17 @@ export const fetchRawResumeFromNotion = async (
 
   const skills = skillsBlocks.filter((b) => b.type === "bulleted_list_item").map(blockText).filter(Boolean);
 
+  // --- Design section (/design page): H2 containing "design", its first English and first Arabic paragraph
+  const designHeading = top.find((b) => b.type === "heading_2" && /design/i.test(blockText(b)));
+  const designParagraphs = section(/design/i).filter((b) => b.type === "paragraph").map(blockText).filter(Boolean);
+  const design = designHeading
+    ? {
+        title: blockText(designHeading),
+        intro: designParagraphs.find((t) => !ARABIC.test(t)) ?? "",
+        introAr: designParagraphs.find((t) => ARABIC.test(t)) ?? "",
+      }
+    : null;
+
   // --- Inline databases, discovered by title (env overrides win). A missing one is just an empty section.
   const dbs = all
     .filter((b) => b.type === "child_database")
@@ -328,9 +368,10 @@ export const fetchRawResumeFromNotion = async (
   const workDb = findDb(/work|experience/i, databaseIds.work);
   const projectsDb = findDb(/project/i, databaseIds.projects);
   const languagesDb = findDb(/language/i, databaseIds.languages);
+  const designsDb = findDb(/design/i, databaseIds.designs);
 
   const rowsOf = (dbId: string | undefined) => (dbId ? queryAll(notion, dbId) : Promise.resolve({ rows: [] as PageObjectResponse[], dataSourceId: null }));
-  const [workQ, projectQ, languageQ] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb)]);
+  const [workQ, projectQ, languageQ, designQ] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb), rowsOf(designsDb)]);
   const [workRows, projectRows, languageRows] = [workQ.rows, projectQ.rows, languageQ.rows];
   const id = (r: PageObjectResponse) => r.id.replace(/-/g, "");
   const titled = (r: PageObjectResponse) => propText(Object.values(r.properties).find((p) => p.type === "title")).length > 0;
@@ -358,10 +399,11 @@ export const fetchRawResumeFromNotion = async (
       pageLastEditedAt: page.last_edited_time,
       fetchedAt: new Date().toISOString(),
       // Lets the file proxies refresh signed URLs with ~5 calls instead of a full read (fileManifest.ts).
-      dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId },
+      dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId, designs: designQ.dataSourceId },
     },
-    page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills },
+    page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills, design },
     workExperiences: work,
+    designSamples: designQ.rows.filter(titled).map(designRow),
     projects: projectRows.filter(titled).map((r) => ({
       id: id(r),
       Name: propText(r.properties["Name"]),

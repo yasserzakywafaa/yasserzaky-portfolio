@@ -1,4 +1,4 @@
-import type { EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
+import type { DesignImage, DesignSample, EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
 import {
   normalizeLocation,
   normalizeTech,
@@ -7,7 +7,7 @@ import {
   starsToLevel,
   stripEmoji,
 } from "./normalize";
-import type { RawResume, RawWork } from "./schema";
+import type { RawDesignSample, RawResume, RawWork } from "./schema";
 
 /** `?v=` cache-busting key for the Notion file proxies (immutable CDN caching per version). */
 const versioned = (path: string, v: string | null | undefined) => (v ? `${path}?v=${encodeURIComponent(v)}` : path);
@@ -19,6 +19,69 @@ export const AVATAR_ROUTE = "/avatar";
 
 /** First PDF on the page -> /resume, second -> /resume/plain (e.g. designed + ATS-friendly). */
 export const RESUME_ROUTES = ["/resume", "/resume/plain"] as const;
+
+export type DesignLang = "en" | "ar";
+/** Most images one design row may expose (a mini deck is a handful of slides). */
+export const MAX_DESIGN_IMAGES = 12;
+/** Proxy for one image of a design row (Notion file URLs expire, so pages never link them). */
+export const designImageRoute = (id: string, lang: DesignLang, index: number, version?: string | null) =>
+  versioned(`/design-image/${id}/${lang}/${index}`, version);
+/** Manifest key of one design image. */
+export const designImageKey = (id: string, lang: DesignLang, index: number) => `${id}:${lang}:${index}`;
+
+/** "4 × 1920×1080" / "1080x1080" -> the last W×H pair. */
+export const parseSize = (s: string): { width: number; height: number } | null => {
+  const all = [...s.matchAll(/(\d{2,5})\s*[×xX]\s*(\d{2,5})/g)];
+  const m = all[all.length - 1];
+  return m ? { width: Number(m[1]), height: Number(m[2]) } : null;
+};
+
+/** figma.com/design|file link -> embed.figma.com URL (null for anything else). */
+export const figmaEmbedUrl = (raw: string | null | undefined): string | null => {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (!/(^|\.)figma\.com$/i.test(u.hostname) || !/^\/(design|file|proto)\//.test(u.pathname)) return null;
+    const e = new URL(`https://embed.figma.com${u.pathname.replace(/^\/file\//, "/design/")}`);
+    const node = u.searchParams.get("node-id");
+    if (node) e.searchParams.set("node-id", node);
+    e.searchParams.set("embed-host", "share");
+    return e.toString();
+  } catch {
+    return null;
+  }
+};
+
+/** `designSamples` / `page.design` may be missing on raw copies cached before /design existed. */
+const mapDesignSamples = (raw: RawResume): DesignSample[] =>
+  [...(raw.designSamples ?? [])]
+    .filter((d) => d.published !== false && (d.en.length > 0 || d.ar.length > 0))
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.createdAt.localeCompare(b.createdAt))
+    .map((d) => {
+      const name = stripEmoji(d.Name);
+      const size = parseSize(d.Size);
+      const images = (lang: DesignLang, files: RawDesignSample["en"]): DesignImage[] =>
+        files.slice(0, MAX_DESIGN_IMAGES).map((f, i) => ({
+          src: designImageRoute(d.id, lang, i, f.version),
+          alt: `${name}, ${lang === "ar" ? "Arabic (RTL)" : "English"}${files.length > 1 ? `, ${i + 1} of ${files.length}` : ""}`,
+          width: size?.width ?? null,
+          height: size?.height ?? null,
+        }));
+      const figmaUrl = normalizeUrl(d["Figma URL"]);
+      return {
+        id: d.id,
+        name,
+        product: stripEmoji(d.Product),
+        format: stripEmoji(d.Format),
+        size: d.Size.trim(),
+        description: d.Description.trim(),
+        descriptionAr: d["Arabic Description"].trim(),
+        figmaUrl,
+        embedUrl: d.embed ? figmaEmbedUrl(figmaUrl) : null,
+        en: images("en", d.en),
+        ar: images("ar", d.ar),
+      };
+    });
 
 const toPeriod = (p: RawWork["Start Date"]): YearMonth | null =>
   p ? { start: p.start.slice(0, 10), end: p.end?.slice(0, 10) ?? null } : null;
@@ -123,6 +186,7 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       label: f.label || f.fileName.replace(/\.pdf$/i, ""),
       fileName: f.fileName,
     })),
+    design: { section: raw.page.design ?? null, samples: mapDesignSamples(raw) },
     meta: {
       fetchedAt: raw._meta.fetchedAt,
       notionEditedAt: raw._meta.pageLastEditedAt,

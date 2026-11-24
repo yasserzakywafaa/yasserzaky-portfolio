@@ -8,6 +8,8 @@ import MailOutlined from "@mui/icons-material/MailOutlined";
 import GitHub from "@mui/icons-material/GitHub";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
+import PaletteOutlined from "@mui/icons-material/PaletteOutlined";
+import NextLink from "next/link";
 import { scrollToSection, scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useEffect, useState } from "react";
 
@@ -21,12 +23,15 @@ export interface PortfolioDockProps {
   resume: { href: string; label: string } | null;
   /** Section ids present on the page (sections without Notion content are not rendered). */
   sections: string[];
+  /** On another page (e.g. /design) the Home item links here instead of scrolling to the top. */
+  homeHref?: string;
 }
 
 const SECTIONS = [
   { id: "top", label: "Home", Icon: HomeOutlined },
   { id: "work", label: "Work", Icon: WorkOutline },
   { id: "projects", label: "Projects", Icon: AppsOutlined },
+  { id: "design", label: "Design", Icon: PaletteOutlined },
 ] as const;
 
 const itemSx = {
@@ -44,7 +49,7 @@ const itemSx = {
  * icons as ApplicationBarMobileView's drawer, and `scrollToSection` from @yasserzakywafaa/client-core.
  * The theme toggle lives only in the top bar.
  */
-const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioDockProps) => {
+const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: PortfolioDockProps) => {
   const items = SECTIONS.filter((s) => s.id === "top" || sections.includes(s.id));
   const [active, setActive] = useState<string>("top");
 
@@ -94,11 +99,12 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections }: PortfolioD
         <Tooltip key={id} title={label} placement="top">
           <IconButton
             aria-label={label}
-            aria-current={active === id ? "true" : undefined}
-            onClick={onSection(id)}
+            {...(id === "top" && homeHref
+              ? { component: NextLink, href: homeHref }
+              : { onClick: onSection(id), "aria-current": active === id ? ("true" as const) : undefined })}
             sx={{
               ...itemSx,
-              ...(active === id && {
+              ...(active === id && !(id === "top" && homeHref) && {
                 color: pixel.onFill,
                 backgroundColor: pixel.fill,
                 boxShadow: pixel.shadowSm,

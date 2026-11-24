@@ -20,6 +20,7 @@
 import type { BlockObjectResponse, PageObjectResponse } from "@notionhq/client";
 
 import { faviconForRowUrl, urlOfRow } from "./favicon";
+import { designImageKey, MAX_DESIGN_IMAGES } from "./mapResume";
 import { fileVersion, propText, queryDataSource, rowLogoSource, versionOf, type NotionReader } from "./notionSource";
 import type { RawResume } from "./schema";
 
@@ -41,10 +42,12 @@ export type FileManifest = {
   /** Don't use the URLs after this (ms). */
   refreshAt: number;
   /** Ids for the light refresh; null -> next refresh is a full read. */
-  sources: { pageId: string; work: string | null; projects: string | null } | null;
+  sources: { pageId: string; work: string | null; projects: string | null; designs?: string | null } | null;
   avatar: FileRef | null;
   logos: Record<string, LogoRef>;
   resumeFiles: PdfRef[];
+  /** Design sample images by `designImageKey` (`<rowId>:<en|ar>:<index>`). Absent in manifests written before /design. */
+  designs?: Record<string, FileRef>;
 };
 
 type FileObj = { type?: string; file?: { url?: string; expiry_time?: string }; external?: { url?: string } } | null | undefined;
@@ -99,7 +102,12 @@ export const computeRefreshAt = (issuedAt: number, refs: (FileRef | null | undef
   return Math.min(issuedAt + REFRESH_AFTER_MS, Math.min(...expiries) - EXPIRY_MARGIN_MS);
 };
 
-const allRefs = (m: Pick<FileManifest, "avatar" | "logos" | "resumeFiles">) => [m.avatar, ...Object.values(m.logos), ...m.resumeFiles];
+const allRefs = (m: Pick<FileManifest, "avatar" | "logos" | "resumeFiles" | "designs">) => [
+  m.avatar,
+  ...Object.values(m.logos),
+  ...m.resumeFiles,
+  ...Object.values(m.designs ?? {}),
+];
 
 export const isUsable = (m: FileManifest | null | undefined, now: number): m is FileManifest => !!m && m.schema === 1 && now < m.refreshAt;
 
@@ -123,14 +131,24 @@ export const manifestFromRaw = (raw: RawResume): FileManifest => {
     return r ? [{ ...r, blockId: f.blockId, fileName: f.fileName }] : [];
   });
   const avatar = raw.page.hasAvatar ? ref(raw.page.avatarUrl, raw.page.avatarVersion) : null;
+  const designs: Record<string, FileRef> = {};
+  for (const d of raw.designSamples ?? []) {
+    for (const lang of ["en", "ar"] as const) {
+      d[lang].slice(0, MAX_DESIGN_IMAGES).forEach((f, i) => {
+        const r = ref(f.url, f.version);
+        if (r) designs[designImageKey(d.id, lang, i)] = r;
+      });
+    }
+  }
   const ds = raw._meta.dataSources;
   const base = {
     schema: 1 as const,
     issuedAt,
-    sources: ds ? { pageId: raw._meta.rootPageId, work: ds.work, projects: ds.projects } : null,
+    sources: ds ? { pageId: raw._meta.rootPageId, work: ds.work, projects: ds.projects, designs: ds.designs ?? null } : null,
     avatar,
     logos,
     resumeFiles,
+    designs,
   };
   return { ...base, refreshAt: computeRefreshAt(issuedAt, allRefs(base)) };
 };
@@ -138,8 +156,8 @@ export const manifestFromRaw = (raw: RawResume): FileManifest => {
 type FaviconLookup = (rawUrl: string | null | undefined) => Promise<string | null>;
 
 /**
- * Light refresh of every file URL (~5 Notion calls): the page (avatar), the work and projects data
- * sources (row icons/covers) and each resume PDF block. Favicon logos are external and kept from `prev`
+ * Light refresh of every file URL (~6 Notion calls): the page (avatar), the work and projects data
+ * sources (row icons/covers), the design data source (EN/AR images) and each resume PDF block. Favicon logos are external and kept from `prev`
  * (or looked up on the site itself, never via Notion).
  */
 export const readFilesFromNotion = async (
@@ -149,12 +167,13 @@ export const readFilesFromNotion = async (
   now: () => number = Date.now,
 ): Promise<FileManifest> => {
   const issuedAt = now();
-  const { pageId, work, projects } = prev.sources;
+  const { pageId, work, projects, designs: designsDs = null } = prev.sources;
   const rows = (ds: string | null) => (ds ? queryDataSource(notion, ds) : Promise.resolve([] as PageObjectResponse[]));
-  const [page, workRows, projectRows, blocks] = await Promise.all([
+  const [page, workRows, projectRows, designRows, blocks] = await Promise.all([
     notion.pages.retrieve({ page_id: pageId }),
     rows(work),
     rows(projects),
+    rows(designsDs),
     Promise.all(prev.resumeFiles.map((f) => notion.blocks.retrieve({ block_id: f.blockId }).catch(() => null))),
   ]);
 
@@ -190,7 +209,20 @@ export const readFilesFromNotion = async (
     resumeFiles.push(url ? { ...f, url, version: fileVersion(data), expiresAt: fileObjExpiry(data, issuedAt) } : f);
   });
 
-  const base = { schema: 1 as const, issuedAt, sources: prev.sources, avatar, logos, resumeFiles };
+  const designs: Record<string, FileRef> = {};
+  for (const r of designRows) {
+    const id = r.id.replace(/-/g, "");
+    for (const [lang, prop] of [["en", "EN"], ["ar", "AR"]] as const) {
+      const p = r.properties[prop];
+      if (p?.type !== "files") continue;
+      p.files.slice(0, MAX_DESIGN_IMAGES).forEach((f, i) => {
+        const url = fileUrlOf(f as FileObj);
+        if (url) designs[designImageKey(id, lang, i)] = { url, version: fileVersion(f as FileObj), expiresAt: fileObjExpiry(f as FileObj, issuedAt) };
+      });
+    }
+  }
+
+  const base = { schema: 1 as const, issuedAt, sources: prev.sources, avatar, logos, resumeFiles, designs };
   return { ...base, refreshAt: computeRefreshAt(issuedAt, allRefs(base)) };
 };
 

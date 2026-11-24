@@ -12,6 +12,7 @@ Notion data with ISR (60 s), self-hosted Geist, MUI CSS-variable light/dark them
 | Path | What |
 | --- | --- |
 | `src/app/(portfolio)/` | Portfolio route group: `/` page, layout (theme script + provider), CSS, `opengraph-image` |
+| `src/app/(portfolio)/design/` | `/design`: bilingual (EN + Arabic RTL) design samples, own `opengraph-image`; images via `/design-image/<rowId>/<en\|ar>/<n>` |
 | `src/components/portfolio/` | Sections (server components) + small client islands (app bar, dock, reveal-on-scroll) |
 | `src/lib/portfolio/resume/` | Data layer: Notion reader → zod → `mapResume()` → typed `Resume` (`getResume()`), plus Notion file proxies |
 | `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + CV yellow accent `#FDB94D` / ink `#975D02`, pixel-art 0-radius + hard shadows) |
@@ -37,7 +38,7 @@ yarn dev                           # http://localhost:1601
 | `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata, sitemap, JSON-LD (defaults to `http://localhost:1601`) |
 | `NOTION_TOKEN` | **Required at runtime.** Notion internal-integration token (read-only, shared with the Resume page). Notion is the only content source; a failed read at build does not fail the build |
 | `NOTION_RESUME_PAGE_ID` | Optional. Root Resume page (default `226cb2cdbd3d4145bf0fb3eacdfab63d`) |
-| `NOTION_WORK_DB_ID` / `NOTION_PROJECTS_DB_ID` / `NOTION_LANGUAGES_DB_ID` | Optional overrides; by default the databases are discovered from the page's `child_database` blocks |
+| `NOTION_WORK_DB_ID` / `NOTION_PROJECTS_DB_ID` / `NOTION_LANGUAGES_DB_ID` / `NOTION_DESIGN_DB_ID` | Optional overrides; by default the databases are discovered from the page's `child_database` blocks |
 
 Boilerplate routes (auth, dashboard, AI, email, n8n) use the variables in `.env.example`; the portfolio page does not need them.
 
@@ -63,6 +64,8 @@ anything missing in Notion is simply not rendered. Fix gaps in Notion, not here.
 | Skills | Bullets under the "Technical Skills" H2 (`Group: a, b, c`) |
 | Education | Callouts under "Education": text = degree, first child paragraph = school, date mention, 📍 location, bullets |
 | Languages | "Languages" DB: Skill, Level (⭐), optional `Proficiency` |
+| `/design` intro | The H2 containing "Design" (title), its first English paragraph and first Arabic paragraph (rendered `dir="rtl" lang="ar"` in Cairo) |
+| `/design` samples | "Design Samples" DB: Name, Product (select, groups the page), Format, Size (`1080×1080`, sets image width/height), Description, Arabic Description, `EN` / `AR` (files: one PNG per frame, a deck = several), Figma URL, Embed (checkbox: lazy Figma iframe, needs link sharing), Published (checkbox), Order. A row shows when it is Published and has at least one image; `/design` answers 404 while the page has neither the section nor a row |
 
 The 📞 phone callout and the Hobbies DB are never read.
 
@@ -86,7 +89,7 @@ about a minute.
 - Favicons for rows without a Notion icon/cover are discovered inside the cached read; a row without any real
   logo shows no avatar.
 
-Notion file proxies (`/avatar`, `/logo/<id>`, `/resume`, `/resume/plain`): Notion's signed file URLs expire
+Notion file proxies (`/avatar`, `/logo/<id>`, `/design-image/<id>/<lang>/<n>`, `/resume`, `/resume/plain`): Notion's signed file URLs expire
 (~1 h), so the page never links them. It links `?v=<version>`, a short hash of the file's identity (Notion file path
 without the signature, or the external/favicon URL). A request whose `v` matches is served
 `public, max-age=31536000, immutable`; a change in Notion simply produces a new URL. Requests without `v` (or with a
@@ -96,7 +99,7 @@ stale one) get `s-maxage=60`. Behind the CDN, no image request calls Notion on i
   (`X-Amz-Date`/`X-Amz-Expires` or Notion's `expiry_time`). Re-written for free whenever the page's 60 s ISR
   refresh reads Notion. Never used past 50 min of issue (or 5 min before the earliest expiry); then ONE refresh
   runs (shared in-flight promise per instance + a short lock entry so other instances wait for it). The refresh
-  is light: page + work/projects data sources + PDF blocks (~5 calls), not one call per image.
+  is light: page + work/projects/design data sources + PDF blocks (~6 calls), not one call per image.
 - **Bytes** (`assetCache.ts`, Runtime Cache, items < 1.4 MB): the processed image/PDF per file. A CDN miss with a
   known `v` is answered from it with no Notion or S3 call; if Notion or the image host fails, the last good bytes
   are served with `s-maxage=60`. Only with nothing stored does a proxy answer `503 no-store`.
