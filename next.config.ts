@@ -42,6 +42,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [],
   },
+  // The /design OG card reads a static Cairo font from public/ at request time.
+  outputFileTracingIncludes: {
+    "/design/opengraph-image": ["./public/fonts/Cairo/*.woff"],
+  },
 };
 
 export default nextConfig;

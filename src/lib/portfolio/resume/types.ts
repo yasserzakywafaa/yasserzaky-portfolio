@@ -11,7 +11,40 @@ export interface Resume {
   languages: LanguageItem[];
   /** Resume PDFs from the Notion page, served fresh through /resume routes. */
   resumes: ResumeLink[];
+  /** /design page: the "Design …" section of the Notion page + the "Design Samples" database. */
+  design: DesignPortfolio;
   meta: ResumeMeta;
+}
+
+export interface DesignPortfolio {
+  /** Heading, English intro and Arabic intro; null when the Notion page has no design section. */
+  section: { title: string; intro: string; introAr: string } | null;
+  /** Published rows that have at least one image, in Notion `Order`. */
+  samples: DesignSample[];
+}
+
+export interface DesignImage {
+  /** Versioned proxy route `/design-image/<id>/<lang>/<index>?v=…` (Notion file URLs expire). */
+  src: string;
+  alt: string;
+  /** Intrinsic size parsed from the row's `Size` (e.g. "1080×1080"), for layout without shift. */
+  width: number | null;
+  height: number | null;
+}
+
+export interface DesignSample {
+  id: string;
+  name: string;
+  product: string;
+  format: string;
+  size: string;
+  description: string;
+  descriptionAr: string;
+  figmaUrl: string | null;
+  /** `embed.figma.com` URL when the row's `Embed` box is ticked and the Figma URL is a figma.com design link. */
+  embedUrl: string | null;
+  en: DesignImage[];
+  ar: DesignImage[];
 }
 
 export interface ResumeLink {

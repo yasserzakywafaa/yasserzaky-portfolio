@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect, unstable_rethrow } from "next/navigation";
 import { Box, Container, Typography } from "@mui/material";
 
 import About from "@/src/components/portfolio/About";
@@ -7,7 +6,7 @@ import BuildPanel from "@/src/components/portfolio/BuildPanel";
 import Contact from "@/src/components/portfolio/Contact";
 import Hero from "@/src/components/portfolio/Hero";
 import Languages from "@/src/components/portfolio/Languages";
-import PortfolioAppBar from "@/src/components/portfolio/PortfolioAppBar";
+import PortfolioAppBar, { type PortfolioNavLink } from "@/src/components/portfolio/PortfolioAppBar";
 import PortfolioDock from "@/src/components/portfolio/PortfolioDock";
 import Projects from "@/src/components/portfolio/Projects";
 import RevealOnScroll from "@/src/components/portfolio/RevealOnScroll";
@@ -15,8 +14,7 @@ import Section from "@/src/components/portfolio/Section";
 import Skills from "@/src/components/portfolio/Skills";
 import Timeline from "@/src/components/portfolio/Timeline";
 import { formatPeriod } from "@/src/components/portfolio/format";
-import { isBuildPhase } from "@/src/lib/portfolio/buildPhase";
-import { getResume } from "@/src/lib/portfolio/resume/getResume";
+import { loadResume } from "@/src/lib/portfolio/loadResume";
 import { SITE } from "@/src/lib/portfolio/site";
 
 /**
@@ -29,16 +27,6 @@ import { SITE } from "@/src/lib/portfolio/site";
  *   to /maintenance (503 + Retry-After, see src/proxy.ts) and regenerates from Notion 60 s later.
  */
 export const revalidate = 60;
-
-const loadResume = async () => {
-  try {
-    return await getResume();
-  } catch (error) {
-    unstable_rethrow(error); // Next's own control-flow errors
-    if (isBuildPhase()) redirect("/maintenance");
-    throw error; // runtime: keep the last good page
-  }
-};
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const { profile } = await loadResume();
@@ -58,12 +46,14 @@ const PortfolioPage = async () => {
   const { profile } = resume;
   const hasContact = Boolean(profile.email || profile.links.linkedin || profile.links.github || resume.resumes.length);
 
+  const hasDesign = resume.design.samples.length > 0;
   const nav = [
     resume.work.length > 0 && { id: "work", label: "Work" },
     resume.projects.length > 0 && { id: "projects", label: "Projects" },
     resume.skills.length > 0 && { id: "skills", label: "Skills" },
+    hasDesign && { id: "design", label: "Design", href: "/design" },
     hasContact && { id: "contact", label: "Contact" },
-  ].filter((x): x is { id: string; label: string } => Boolean(x));
+  ].filter((x): x is PortfolioNavLink => Boolean(x));
 
   const sameAs = [profile.links.linkedin, profile.links.github, profile.links.website].filter(Boolean);
   const jsonLd = {
@@ -150,6 +140,7 @@ const PortfolioPage = async () => {
         email={profile.email}
         resume={resume.resumes[0] ?? null}
         sections={nav.filter((n) => n.id === "work" || n.id === "projects").map((n) => n.id)}
+        design={hasDesign ? { href: "/design", label: "Design portfolio" } : null}
       />
       <RevealOnScroll />
 

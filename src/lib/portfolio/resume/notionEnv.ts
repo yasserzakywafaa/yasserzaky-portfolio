@@ -14,6 +14,7 @@ export const notionEnv = () => ({
     work: process.env.NOTION_WORK_DB_ID?.trim() || undefined,
     projects: process.env.NOTION_PROJECTS_DB_ID?.trim() || undefined,
     languages: process.env.NOTION_LANGUAGES_DB_ID?.trim() || undefined,
+    designs: process.env.NOTION_DESIGN_DB_ID?.trim() || undefined,
   },
 });
 
