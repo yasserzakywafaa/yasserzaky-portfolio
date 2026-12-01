@@ -35,8 +35,16 @@ export interface AgentItem {
   schedule: string;
   outcome: string;
   url: string | null;
-  /** SDKs, models and tools (OpenAI Agents SDK, Claude, Grok, Notion...). */
-  tools: string[];
+  /** SDKs, models and services, in the row's `Tools` order. */
+  tools: AgentTool[];
+}
+
+export interface AgentTool {
+  name: string;
+  /** Logo from the "AI Tools" database row with the same name (`/logo/<id>?v=…`); null -> name only. */
+  icon: { src: string; alt: string } | null;
+  /** The tool's website from that row; null when the tool has no row or no URL. */
+  url: string | null;
 }
 
 export interface DesignPortfolio {

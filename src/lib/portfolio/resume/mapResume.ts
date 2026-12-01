@@ -1,4 +1,4 @@
-import type { AgentItem, DesignImage, DesignSample, EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
+import type { AgentItem, AgentTool, DesignImage, DesignSample, EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
 import {
   normalizeLocation,
   normalizeTech,
@@ -83,9 +83,24 @@ const mapDesignSamples = (raw: RawResume): DesignSample[] =>
       };
     });
 
-/** `agents` / `page.agents` may be missing on raw copies cached before the agents section existed. */
-const mapAgents = (raw: RawResume): AgentItem[] =>
-  [...(raw.agents ?? [])]
+/** Tool name as matched between an agent's `Tools` tag and an "AI Tools" row: alias-normalised, case-insensitive. */
+export const toolKey = (name: string) => (normalizeTech([stripEmoji(name)])[0] ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+
+/** `agents` / `tools` / `page.agents` may be missing on raw copies cached before the agents section existed. */
+const mapAgents = (raw: RawResume): AgentItem[] => {
+  const byName = new Map<string, AgentTool>();
+  for (const t of raw.tools ?? []) {
+    const name = stripEmoji(t.Name);
+    const key = toolKey(name);
+    if (!key || byName.has(key)) continue; // first row wins on duplicate names
+    byName.set(key, {
+      name,
+      icon: t.iconSource ? { src: logoRoute(t.id, t.logoVersion), alt: `${name} logo` } : null,
+      url: normalizeUrl(t.URL),
+    });
+  }
+  const tool = (name: string): AgentTool => byName.get(toolKey(name)) ?? { name, icon: null, url: null };
+  return [...(raw.agents ?? [])]
     .filter((a) => a.published !== false)
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.createdAt.localeCompare(b.createdAt))
     .map((a) => ({
@@ -96,8 +111,9 @@ const mapAgents = (raw: RawResume): AgentItem[] =>
       schedule: stripEmoji(a.Schedule),
       outcome: stripEmoji(a.Outcome),
       url: normalizeUrl(a.URL),
-      tools: normalizeTech(a.Tools),
+      tools: normalizeTech(a.Tools).map(tool),
     }));
+};
 
 const toPeriod = (p: RawWork["Start Date"]): YearMonth | null =>
   p ? { start: p.start.slice(0, 10), end: p.end?.slice(0, 10) ?? null } : null;
