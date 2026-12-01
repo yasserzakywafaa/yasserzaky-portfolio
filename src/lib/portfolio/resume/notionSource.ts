@@ -48,7 +48,7 @@ export type NotionReader = {
 export interface NotionSourceOptions {
   pageId: string;
   /** Optional overrides when auto-discovery by database title is not enough. */
-  databaseIds?: { work?: string; projects?: string; languages?: string; designs?: string };
+  databaseIds?: { work?: string; projects?: string; languages?: string; designs?: string; agents?: string; tools?: string };
 }
 
 type Block = BlockObjectResponse & { children?: Block[] };
@@ -172,6 +172,31 @@ export const designRow = (r: PageObjectResponse) => ({
   createdAt: r.created_time,
   en: propFiles(r.properties["EN"]),
   ar: propFiles(r.properties["AR"]),
+});
+
+/** Row of the agents / automations database -> raw shape (validated by rawAgentSchema). */
+export const agentRow = (r: PageObjectResponse) => ({
+  id: r.id.replace(/-/g, ""),
+  Name: propText(Object.values(r.properties).find((p) => p.type === "title")),
+  Type: propText(r.properties["Type"]),
+  Description: propText(r.properties["Description"]),
+  Schedule: propText(r.properties["Schedule"]),
+  Outcome: propText(r.properties["Outcome"]),
+  URL: propText(r.properties["URL"]) || null,
+  Tools: propList(r.properties["Tools"] ?? r.properties["Multi-select"]),
+  published: propCheckbox(r.properties["Published"]),
+  order: propNumber(r.properties["Order"]),
+  createdAt: r.created_time,
+});
+
+/** Row of the "AI Tools" database -> raw shape (validated by rawToolSchema). Icon rules match project logos. */
+export const toolRow = (r: PageObjectResponse) => ({
+  id: r.id.replace(/-/g, ""),
+  Name: propText(Object.values(r.properties).find((p) => p.type === "title")),
+  URL: propText(r.properties["URL"]) || null,
+  iconSource: rowLogoSource(r),
+  logoVersion: rowLogoVersion(r),
+  logoUrl: rowLogoUrl(r),
 });
 
 const firstDateMention = (blocks: Block[]) => {
@@ -369,10 +394,26 @@ export const fetchRawResumeFromNotion = async (
   const projectsDb = findDb(/project/i, databaseIds.projects);
   const languagesDb = findDb(/language/i, databaseIds.languages);
   const designsDb = findDb(/design/i, databaseIds.designs);
+  const agentsDb = findDb(/agent/i, databaseIds.agents);
+  const toolsDb = findDb(/tool/i, databaseIds.tools);
 
   const rowsOf = (dbId: string | undefined) => (dbId ? queryAll(notion, dbId) : Promise.resolve({ rows: [] as PageObjectResponse[], dataSourceId: null }));
-  const [workQ, projectQ, languageQ, designQ] = await Promise.all([rowsOf(workDb), rowsOf(projectsDb), rowsOf(languagesDb), rowsOf(designsDb)]);
+  const [workQ, projectQ, languageQ, designQ, agentQ, toolQ] = await Promise.all([
+    rowsOf(workDb),
+    rowsOf(projectsDb),
+    rowsOf(languagesDb),
+    rowsOf(designsDb),
+    rowsOf(agentsDb),
+    rowsOf(toolsDb),
+  ]);
   const [workRows, projectRows, languageRows] = [workQ.rows, projectQ.rows, languageQ.rows];
+  // --- Agents section: H2 containing "agent" (title + first paragraph under it), else the database title
+  const agentsHeading = top.find((b) => b.type === "heading_2" && /agent/i.test(blockText(b)));
+  const agentsDbTitle = dbs.find((d) => d.id === agentsDb)?.title ?? "";
+  const agentsTitle = agentsHeading ? blockText(agentsHeading) : agentsDbTitle;
+  const agentsIntro = section(/agent/i).find((b) => b.type === "paragraph" && blockText(b));
+  const agentsSection = agentsTitle ? { title: agentsTitle, intro: agentsIntro ? blockText(agentsIntro) : "" } : null;
+
   const id = (r: PageObjectResponse) => r.id.replace(/-/g, "");
   const titled = (r: PageObjectResponse) => propText(Object.values(r.properties).find((p) => p.type === "title")).length > 0;
 
@@ -398,12 +439,14 @@ export const fetchRawResumeFromNotion = async (
       rootPageId: pageId,
       pageLastEditedAt: page.last_edited_time,
       fetchedAt: new Date().toISOString(),
-      // Lets the file proxies refresh signed URLs with ~5 calls instead of a full read (fileManifest.ts).
-      dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId, designs: designQ.dataSourceId },
+      // Lets the file proxies refresh signed URLs with ~7 calls instead of a full read (fileManifest.ts).
+      dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId, designs: designQ.dataSourceId, tools: toolQ.dataSourceId },
     },
-    page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills, design },
+    page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills, design, agents: agentsSection },
     workExperiences: work,
     designSamples: designQ.rows.filter(titled).map(designRow),
+    agents: agentQ.rows.filter(titled).map(agentRow),
+    tools: toolQ.rows.filter(titled).map(toolRow),
     projects: projectRows.filter(titled).map((r) => ({
       id: id(r),
       Name: propText(r.properties["Name"]),

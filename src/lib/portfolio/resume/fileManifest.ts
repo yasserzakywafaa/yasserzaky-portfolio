@@ -13,7 +13,7 @@
  *   parsed expiry (X-Amz-Date + X-Amz-Expires, or Notion's expiry_time);
  * - a stale manifest triggers ONE refresh: a single in-flight promise per instance, plus a short lock
  *   entry in the shared cache so other instances wait for it instead of reading Notion too;
- * - the refresh is a light read (page + 2 data source queries + the PDF blocks, ~5 calls) using the ids
+ * - the refresh is a light read (page + 4 data source queries + the PDF blocks, ~7 calls) using the ids
  *   saved by the last full read; without them (first run) it falls back to one full read.
  * No `server-only` import: unit-tested with an in-memory store and a fake Notion.
  */
@@ -42,7 +42,7 @@ export type FileManifest = {
   /** Don't use the URLs after this (ms). */
   refreshAt: number;
   /** Ids for the light refresh; null -> next refresh is a full read. */
-  sources: { pageId: string; work: string | null; projects: string | null; designs?: string | null } | null;
+  sources: { pageId: string; work: string | null; projects: string | null; designs?: string | null; tools?: string | null } | null;
   avatar: FileRef | null;
   logos: Record<string, LogoRef>;
   resumeFiles: PdfRef[];
@@ -122,7 +122,7 @@ export const manifestFromRaw = (raw: RawResume): FileManifest => {
   const ref = (url: string | null | undefined, version: string | null): FileRef | null =>
     url ? { url, version, expiresAt: urlExpiry(url, issuedAt) } : null;
   const logos: Record<string, LogoRef> = {};
-  for (const r of [...raw.workExperiences, ...raw.projects]) {
+  for (const r of [...raw.workExperiences, ...raw.projects, ...(raw.tools ?? [])]) {
     const f = r.iconSource ? ref(r.logoUrl, r.logoVersion) : null;
     if (f && r.iconSource) logos[r.id] = { ...f, source: r.iconSource, rowUrl: r.URL ?? null };
   }
@@ -144,7 +144,7 @@ export const manifestFromRaw = (raw: RawResume): FileManifest => {
   const base = {
     schema: 1 as const,
     issuedAt,
-    sources: ds ? { pageId: raw._meta.rootPageId, work: ds.work, projects: ds.projects, designs: ds.designs ?? null } : null,
+    sources: ds ? { pageId: raw._meta.rootPageId, work: ds.work, projects: ds.projects, designs: ds.designs ?? null, tools: ds.tools ?? null } : null,
     avatar,
     logos,
     resumeFiles,
@@ -156,7 +156,7 @@ export const manifestFromRaw = (raw: RawResume): FileManifest => {
 type FaviconLookup = (rawUrl: string | null | undefined) => Promise<string | null>;
 
 /**
- * Light refresh of every file URL (~6 Notion calls): the page (avatar), the work and projects data
+ * Light refresh of every file URL (~7 Notion calls): the page (avatar), the work, projects and AI tools data
  * sources (row icons/covers), the design data source (EN/AR images) and each resume PDF block. Favicon logos are external and kept from `prev`
  * (or looked up on the site itself, never via Notion).
  */
@@ -167,13 +167,14 @@ export const readFilesFromNotion = async (
   now: () => number = Date.now,
 ): Promise<FileManifest> => {
   const issuedAt = now();
-  const { pageId, work, projects, designs: designsDs = null } = prev.sources;
+  const { pageId, work, projects, designs: designsDs = null, tools: toolsDs = null } = prev.sources;
   const rows = (ds: string | null) => (ds ? queryDataSource(notion, ds) : Promise.resolve([] as PageObjectResponse[]));
-  const [page, workRows, projectRows, designRows, blocks] = await Promise.all([
+  const [page, workRows, projectRows, designRows, toolRows, blocks] = await Promise.all([
     notion.pages.retrieve({ page_id: pageId }),
     rows(work),
     rows(projects),
     rows(designsDs),
+    rows(toolsDs),
     Promise.all(prev.resumeFiles.map((f) => notion.blocks.retrieve({ block_id: f.blockId }).catch(() => null))),
   ]);
 
@@ -183,7 +184,7 @@ export const readFilesFromNotion = async (
 
   const logos: Record<string, LogoRef> = {};
   await Promise.all(
-    [...workRows, ...projectRows].map(async (r) => {
+    [...workRows, ...projectRows, ...toolRows].map(async (r) => {
       if (!propText(Object.values(r.properties).find((p) => p.type === "title"))) return;
       const id = r.id.replace(/-/g, "");
       const source = rowLogoSource(r);
