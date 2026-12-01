@@ -22,6 +22,7 @@
     "@mui/material-nextjs": "9.1.1",
     "@mui/styles": "^6.4.8",
     "@mui/x-data-grid": "^8.29.2",
+    "@next/third-parties": "16.2.10",
     "@notionhq/client": "^5.27.1",
     "@vercel/functions": "^3.10.4",
     "@yasserzakywafaa/client-core": "0.4.1",
