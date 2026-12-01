@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Box, Container, Typography } from "@mui/material";
 
 import About from "@/src/components/portfolio/About";
+import Agents from "@/src/components/portfolio/Agents";
 import BuildPanel from "@/src/components/portfolio/BuildPanel";
 import Contact from "@/src/components/portfolio/Contact";
 import DesignPortfolio from "@/src/components/portfolio/DesignPortfolio";
@@ -48,9 +49,11 @@ const PortfolioPage = async () => {
   const hasContact = Boolean(profile.email || profile.links.linkedin || profile.links.github || resume.resumes.length);
 
   const hasDesign = resume.design.samples.length > 0;
+  const hasAgents = resume.agents.items.length > 0;
   const nav = [
     resume.work.length > 0 && { id: "work", label: "Work" },
     resume.projects.length > 0 && { id: "projects", label: "Projects" },
+    hasAgents && { id: "agents", label: "Agents" },
     resume.skills.length > 0 && { id: "skills", label: "Skills" },
     hasDesign && { id: "design", label: "Design" },
     hasContact && { id: "contact", label: "Contact" },
@@ -106,6 +109,7 @@ const PortfolioPage = async () => {
         )}
 
         {resume.projects.length > 0 && <Projects projects={resume.projects} />}
+        {hasAgents && <Agents agents={resume.agents} />}
         {hasDesign && <DesignPortfolio design={resume.design} variant="section" />}
         {resume.skills.length > 0 && <Skills groups={resume.skills} />}
 
