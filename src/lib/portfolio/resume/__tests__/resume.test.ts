@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { faviconCandidates, faviconForRowUrl, resolveFavicons } from "../favicon";
+import { faviconCandidates, faviconForRowUrl, resolveFavicons, urlOfRow } from "../favicon";
 import { mapResume, nameFromTitle } from "../mapResume";
 import { normalizeLocation, normalizeUrl, parseSkillLines, starsToLevel, stripEmoji } from "../normalize";
 import { fetchRawResumeFromNotion, fileVersion } from "../notionSource";
@@ -316,5 +316,18 @@ describe("project order", () => {
       resumeFiles: [],
     } as unknown as RawResume;
     expect(mapResume(raw, { renderedAt }).projects.map((x) => x.name)).toEqual(["a", "b", "new", "old"]);
+  });
+});
+
+describe("urlOfRow", () => {
+  it("reads full URLs and bare domains typed without a scheme", () => {
+    expect(urlOfRow("https://cursor.com")).toBe("https://cursor.com");
+    expect(urlOfRow("🔗 https://ok.example/")).toBe("https://ok.example/");
+    expect(urlOfRow("www.agentmail.to")).toBe("https://www.agentmail.to");
+    expect(urlOfRow("openbot.run")).toBe("https://openbot.run");
+    expect(urlOfRow("openbot.run/docs?a=1")).toBe("https://openbot.run/docs?a=1");
+    expect(urlOfRow("not a url")).toBeNull();
+    expect(urlOfRow("")).toBeNull();
+    expect(urlOfRow(null)).toBeNull();
   });
 });
