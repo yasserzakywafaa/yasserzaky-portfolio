@@ -59,7 +59,10 @@ const AgentsCarousel = ({ children, label }: { children: ReactNode; label: strin
         position: "relative",
         // Room for the cards' hard offset shadow inside the clipped Swiper viewport.
         "& .swiper": { pt: "2px", pb: "8px", pl: "2px", pr: "8px", mx: "-2px" },
-        "& .swiper-slide": { width: { xs: "86%", sm: 312 }, height: "auto" },
+        // Equal-height cards: the wrapper stretches every slide to the tallest one, and each card fills its slide.
+        "& .swiper-wrapper": { alignItems: "stretch" },
+        "& .swiper-slide": { width: { xs: "86%", sm: 312 }, height: "auto", display: "flex" },
+        "& .swiper-slide > *": { flex: 1, minWidth: 0 },
       }}
     >
       <Swiper

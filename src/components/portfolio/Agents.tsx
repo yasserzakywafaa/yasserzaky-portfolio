@@ -59,12 +59,21 @@ const ToolIcon = ({ icon, size, title }: { icon: NonNullable<AgentTool["icon"]>;
 /** Logos shown in a card's brand row; the chips below always list every tool. */
 const MAX_ICONS = 6;
 
+/**
+ * Line clamps keep every card the same shape whatever is typed in Notion: the slides already stretch to the
+ * tallest card, and the clamps stop one long text from making the whole row tall. Clamped text keeps its full
+ * value in a `title` tooltip (and in the DOM, so screen readers and search still get all of it).
+ */
+const clamp = (lines: number) =>
+  ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" }) as const;
+const LINES = { name: 2, type: 1, description: 4, fact: 2 } as const;
+
 const Fact = ({ label, value }: { label: string; value: string }) => (
   <Box sx={{ display: "flex", gap: 1, alignItems: "baseline" }}>
     <Typography component="dt" sx={{ fontSize: "0.72rem", fontWeight: 600, color: "text.secondary", flex: "none", minWidth: 64, textTransform: "uppercase", letterSpacing: "0.06em" }}>
       {label}
     </Typography>
-    <Typography component="dd" dir="auto" sx={{ m: 0, fontSize: "0.8125rem", lineHeight: 1.5, minWidth: 0 }}>
+    <Typography component="dd" dir="auto" title={value} sx={{ m: 0, fontSize: "0.8125rem", lineHeight: 1.5, minWidth: 0, ...clamp(LINES.fact) }}>
       {value}
     </Typography>
   </Box>
@@ -89,7 +98,7 @@ const AgentCard = ({ a }: { a: AgentItem }) => {
         </Box>
       )}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 1 }}>
-        <Typography component="h3" sx={{ fontWeight: 600, fontSize: "1rem", lineHeight: 1.3, minWidth: 0 }}>
+        <Typography component="h3" title={a.name} sx={{ fontWeight: 600, fontSize: "1rem", lineHeight: 1.3, minWidth: 0, ...clamp(LINES.name) }}>
           {a.url ? (
             <Link
               href={a.url}
@@ -115,9 +124,13 @@ const AgentCard = ({ a }: { a: AgentItem }) => {
           </Typography>
         )}
       </Box>
-      {a.type && <Typography sx={{ fontSize: "0.75rem", color: "primary.main", fontWeight: 600 }}>{a.type}</Typography>}
+      {a.type && (
+        <Typography title={a.type} sx={{ fontSize: "0.75rem", color: "primary.main", fontWeight: 600, ...clamp(LINES.type) }}>
+          {a.type}
+        </Typography>
+      )}
       {a.description && (
-        <Typography dir="auto" sx={{ fontSize: "0.875rem", color: "text.secondary", lineHeight: 1.6 }}>
+        <Typography dir="auto" title={a.description} sx={{ fontSize: "0.875rem", color: "text.secondary", lineHeight: 1.6, ...clamp(LINES.description) }}>
           {a.description}
         </Typography>
       )}

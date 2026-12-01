@@ -439,7 +439,7 @@ export const fetchRawResumeFromNotion = async (
       rootPageId: pageId,
       pageLastEditedAt: page.last_edited_time,
       fetchedAt: new Date().toISOString(),
-      // Lets the file proxies refresh signed URLs with ~5 calls instead of a full read (fileManifest.ts).
+      // Lets the file proxies refresh signed URLs with ~7 calls instead of a full read (fileManifest.ts).
       dataSources: { work: workQ.dataSourceId, projects: projectQ.dataSourceId, designs: designQ.dataSourceId, tools: toolQ.dataSourceId },
     },
     page: { title, hasAvatar, avatarVersion, avatarUrl, heading, summary, callouts, education, skills, design, agents: agentsSection },

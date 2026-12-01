@@ -13,7 +13,7 @@
  *   parsed expiry (X-Amz-Date + X-Amz-Expires, or Notion's expiry_time);
  * - a stale manifest triggers ONE refresh: a single in-flight promise per instance, plus a short lock
  *   entry in the shared cache so other instances wait for it instead of reading Notion too;
- * - the refresh is a light read (page + 2 data source queries + the PDF blocks, ~5 calls) using the ids
+ * - the refresh is a light read (page + 4 data source queries + the PDF blocks, ~7 calls) using the ids
  *   saved by the last full read; without them (first run) it falls back to one full read.
  * No `server-only` import: unit-tested with an in-memory store and a fake Notion.
  */

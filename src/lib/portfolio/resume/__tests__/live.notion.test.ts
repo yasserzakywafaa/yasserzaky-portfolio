@@ -32,7 +32,7 @@ describe.skipIf(!live)("live Notion", () => {
     }
   }, 120_000);
 
-  it("the light file-URL refresh (~5 calls) matches the full read's files", async () => {
+  it("the light file-URL refresh (~7 calls) matches the full read's files", async () => {
     const real = new Client({ auth: token, timeoutMs: 15_000 });
     const full = manifestFromRaw(await resolveFavicons(await fetchRawResumeFromNotion(real, { pageId: PAGE_ID })));
     expect(full.sources?.work && full.sources.projects).toBeTruthy();

@@ -57,5 +57,5 @@ every card fits; arrow keys work while the carousel is on screen; slides move in
 | `src/app/(portfolio)/page.tsx` | Renders it after About and adds an "Agents" nav link when there are rows |
 | `src/lib/portfolio/resume/__tests__/agents.test.ts` | Reader + mapper tests against the recorded page |
 
-The raw-read cache key was bumped (`resume-raw-v8`) because the raw shape gained `agents` and `tools`; the mapper
+The raw-read cache key was bumped (`resume-raw-v7`) because the raw shape gained `agents` and `tools`; the mapper
 also tolerates older cached copies without them.
