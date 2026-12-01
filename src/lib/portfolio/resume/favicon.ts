@@ -60,9 +60,13 @@ export const discoverFavicon = async (siteUrl: string, fetcher: Fetcher = fetch)
   return null;
 };
 
+/**
+ * Site URL in a row's URL property: a full http(s) URL, or a bare domain such as "www.x.com" or
+ * "openbot.run" (Notion keeps URL values as typed, so the scheme is often missing).
+ */
 export const urlOfRow = (raw: string | null | undefined) => {
-  const m = (raw ?? "").match(/https?:\/\/\S+|(?:www\.)\S+/i)?.[0];
-  return m ? (m.startsWith("http") ? m : `https://${m}`) : null;
+  const m = (raw ?? "").match(/https?:\/\/\S+|\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?:[/?#]\S*)?/i)?.[0];
+  return m ? (/^https?:\/\//i.test(m) ? m : `https://${m}`) : null;
 };
 
 /** Per-instance memo so a warm function doesn't re-crawl a site on every logo cache miss. */
