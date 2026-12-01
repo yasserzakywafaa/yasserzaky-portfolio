@@ -51,9 +51,9 @@ const PortfolioPage = async () => {
   const hasDesign = resume.design.samples.length > 0;
   const hasAgents = resume.agents.items.length > 0;
   const nav = [
+    hasAgents && { id: "agents", label: "Agents" },
     resume.work.length > 0 && { id: "work", label: "Work" },
     resume.projects.length > 0 && { id: "projects", label: "Projects" },
-    hasAgents && { id: "agents", label: "Agents" },
     resume.skills.length > 0 && { id: "skills", label: "Skills" },
     hasDesign && { id: "design", label: "Design" },
     hasContact && { id: "contact", label: "Contact" },
@@ -88,6 +88,7 @@ const PortfolioPage = async () => {
       <Container component="main" id="main" maxWidth={false} sx={{ maxWidth: 720, pb: 16 }}>
         <Hero profile={profile} resumes={resume.resumes} hasContact={hasContact} />
         {profile.summary && <About summary={profile.summary} />}
+        {hasAgents && <Agents agents={resume.agents} />}
 
         {resume.work.length > 0 && (
           <Section id="work" title="Work experience">
@@ -109,7 +110,6 @@ const PortfolioPage = async () => {
         )}
 
         {resume.projects.length > 0 && <Projects projects={resume.projects} />}
-        {hasAgents && <Agents agents={resume.agents} />}
         {hasDesign && <DesignPortfolio design={resume.design} variant="section" />}
         {resume.skills.length > 0 && <Skills groups={resume.skills} />}
 

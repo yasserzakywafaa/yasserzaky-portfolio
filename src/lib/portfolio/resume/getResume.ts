@@ -99,7 +99,7 @@ readResume.toString = () => "readResume";
 
 export const getRawResume = unstable_cache(
   readResume,
-  ["resume-raw-v7"], // v7: + agents section and agents database rows
+  ["resume-raw-v8"], // v8: + agents section, agents and AI tools database rows
   { revalidate: RESUME_REVALIDATE_SECONDS, tags: [RESUME_CACHE_TAG] },
 );
 
