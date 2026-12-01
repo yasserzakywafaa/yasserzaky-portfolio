@@ -27,6 +27,8 @@ const cardSx = {
   display: "flex",
   flexDirection: "column",
   gap: 1,
+  // border-box: `height: 100%` must include the padding, or the card overflows its (clipped) slide.
+  boxSizing: "border-box",
   height: "100%",
   p: 2,
   border: "1px solid",
