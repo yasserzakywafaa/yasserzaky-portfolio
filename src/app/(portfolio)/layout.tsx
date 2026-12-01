@@ -2,6 +2,8 @@ import "./portfolio.css";
 
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 
+import AnalyticsConsent from "@/src/components/portfolio/AnalyticsConsent";
+import { analyticsEnabled } from "@/src/lib/analytics/config";
 import PortfolioThemeProvider, {
   PORTFOLIO_THEME_STORAGE_KEY,
 } from "@/src/components/portfolio/PortfolioThemeProvider";
@@ -17,7 +19,10 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => (
       defaultMode="system"
       modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY}
     />
-    <PortfolioThemeProvider>{children}</PortfolioThemeProvider>
+    <PortfolioThemeProvider>
+      {children}
+      {analyticsEnabled && <AnalyticsConsent />}
+    </PortfolioThemeProvider>
   </>
 );
 

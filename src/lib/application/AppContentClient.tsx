@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation";
 
 import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "@/src/components/shared/CookiePolicy/CookiePolicy";
-import Ga4PageView from "@/src/components/analytics/Ga4PageView";
 import Ga4ScrollDepth from "@/src/components/analytics/Ga4ScrollDepth";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
@@ -79,7 +78,6 @@ interface AppContentClientProps {
 const AppContentClient = ({ children }: AppContentClientProps) => {
   return (
     <>
-      <Ga4PageView />
       <Ga4ScrollDepth />
       <AppSetup>{children}</AppSetup>
     </>

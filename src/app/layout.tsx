@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { geistFont } from "@/src/lib/utils/fonts";
 import { SITE } from "@/src/lib/portfolio/site";
+import { analyticsEnabled, GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from "@/src/lib/analytics/config";
+import { consentDefaultScript } from "@/src/lib/analytics/consent";
 
 const host = new URL(SITE.url).host;
 
@@ -14,6 +17,8 @@ export const metadata: Metadata = {
   applicationName: host,
   formatDetection: { telephone: false },
   robots: SITE.indexable ? { index: true, follow: true } : { index: false, follow: false },
+  // Google Search Console ownership (HTML-tag method); omitted when the env var is unset.
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -35,39 +40,21 @@ export interface RootLayoutProps {
  */
 const RootLayout = (props: Readonly<RootLayoutProps>) => {
   const { children } = props;
-  const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
-  const shouldLoadGa =
-    process.env.NEXT_PUBLIC_ENV === "production" && Boolean(gaId);
 
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <body className={`${geistFont.variable} antialiased`}>
-        {shouldLoadGa && gaId && (
-          <>
-            <Script id="ga4-datalayer" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = function(){window.dataLayer.push(arguments);};
-              `}
-            </Script>
-
-            <Script
-              id="ga4-script"
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            />
-
-            <Script id="ga4-config" strategy="afterInteractive">
-              {`
-                window.gtag('js', new Date());
-                window.gtag('config', '${gaId}');
-              `}
-            </Script>
-          </>
+        {analyticsEnabled && (
+          // Consent Mode defaults must exist before gtag.js runs.
+          <Script id="ga-consent-default" strategy="beforeInteractive">
+            {consentDefaultScript}
+          </Script>
         )}
-
         <AppRouterCacheProvider>{children}</AppRouterCacheProvider>
       </body>
+      {/* Next's official GA4 loader (after hydration). Page views on client navigations come from GA4's
+          enhanced measurement (browser history changes), so no manual page_view events are sent. */}
+      {analyticsEnabled && GA_MEASUREMENT_ID && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
     </html>
   );
 };
