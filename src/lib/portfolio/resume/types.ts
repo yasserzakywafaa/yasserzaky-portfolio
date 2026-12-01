@@ -13,7 +13,30 @@ export interface Resume {
   resumes: ResumeLink[];
   /** /design page: the "Design …" section of the Notion page + the "Design Samples" database. */
   design: DesignPortfolio;
+  /** "AI agents & automation" section: the agents/workflows database + its optional heading/intro. */
+  agents: AgentsPortfolio;
   meta: ResumeMeta;
+}
+
+export interface AgentsPortfolio {
+  /** Heading and intro paragraph; null when the Notion page has neither an agents H2 nor an agents database. */
+  section: { title: string; intro: string } | null;
+  /** Published rows, in Notion `Order`. */
+  items: AgentItem[];
+}
+
+export interface AgentItem {
+  id: string;
+  name: string;
+  /** Row's `Type` select (e.g. "Scheduled agent"); "" when absent. */
+  type: string;
+  description: string;
+  /** Free text, e.g. "Daily 07:00". "" when absent. */
+  schedule: string;
+  outcome: string;
+  url: string | null;
+  /** SDKs, models and tools (OpenAI Agents SDK, Claude, Grok, Notion...). */
+  tools: string[];
 }
 
 export interface DesignPortfolio {
