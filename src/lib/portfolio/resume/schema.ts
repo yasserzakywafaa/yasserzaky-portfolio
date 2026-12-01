@@ -96,6 +96,31 @@ export const rawDesignSectionSchema = z.object({
   introAr: z.string().default(""),
 });
 
+/** A row of the agents / automations database (Notion property names kept as-is). */
+export const rawAgentSchema = z.object({
+  id: z.string().min(1),
+  Name: z.string().min(1),
+  /** `Type` select. */
+  Type: z.string().default(""),
+  Description: z.string().default(""),
+  /** `Schedule` text or select, e.g. "Daily 07:00". */
+  Schedule: z.string().default(""),
+  Outcome: z.string().default(""),
+  URL: z.string().nullish(),
+  /** `Tools` multi-select (falls back to `Multi-select`). */
+  Tools: z.array(z.string()).default([]),
+  /** `Published` checkbox; null when the database has no such property (then every row shows). */
+  published: z.boolean().nullable().default(null),
+  order: z.number().nullable().default(null),
+  createdAt: z.string(),
+});
+
+/** The agents H2 (or the database title) and the first paragraph under it. */
+export const rawAgentsSectionSchema = z.object({
+  title: z.string().min(1),
+  intro: z.string().default(""),
+});
+
 export const rawResumeSchema = z.object({
   _meta: z.object({
     rootPageId: z.string(),
@@ -129,9 +154,11 @@ export const rawResumeSchema = z.object({
     education: z.array(rawEducationSchema).default([]),
     skills: z.array(z.string()).default([]),
     design: rawDesignSectionSchema.nullable().default(null),
+    agents: rawAgentsSectionSchema.nullable().default(null),
   }),
   workExperiences: z.array(rawWorkSchema).default([]),
   designSamples: z.array(rawDesignSampleSchema).default([]),
+  agents: z.array(rawAgentSchema).default([]),
   projects: z.array(rawProjectSchema).default([]),
   languages: z.array(rawLanguageSchema).default([]),
   /** PDF file blocks on the page (block ids are stable; signed URLs are fetched by /resume; `version` busts its CDN cache). */
@@ -144,3 +171,4 @@ export type RawResume = z.infer<typeof rawResumeSchema>;
 export type ResumeFile = RawResume["resumeFiles"][number];
 export type RawWork = z.infer<typeof rawWorkSchema>;
 export type RawDesignSample = z.infer<typeof rawDesignSampleSchema>;
+export type RawAgent = z.infer<typeof rawAgentSchema>;

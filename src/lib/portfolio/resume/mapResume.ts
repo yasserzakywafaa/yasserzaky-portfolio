@@ -1,4 +1,4 @@
-import type { DesignImage, DesignSample, EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
+import type { AgentItem, DesignImage, DesignSample, EducationItem, ProjectItem, Resume, WorkItem, YearMonth } from "./types";
 import {
   normalizeLocation,
   normalizeTech,
@@ -82,6 +82,22 @@ const mapDesignSamples = (raw: RawResume): DesignSample[] =>
         ar: images("ar", d.ar),
       };
     });
+
+/** `agents` / `page.agents` may be missing on raw copies cached before the agents section existed. */
+const mapAgents = (raw: RawResume): AgentItem[] =>
+  [...(raw.agents ?? [])]
+    .filter((a) => a.published !== false)
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.createdAt.localeCompare(b.createdAt))
+    .map((a) => ({
+      id: a.id,
+      name: stripEmoji(a.Name),
+      type: stripEmoji(a.Type),
+      description: stripEmoji(a.Description),
+      schedule: stripEmoji(a.Schedule),
+      outcome: stripEmoji(a.Outcome),
+      url: normalizeUrl(a.URL),
+      tools: normalizeTech(a.Tools),
+    }));
 
 const toPeriod = (p: RawWork["Start Date"]): YearMonth | null =>
   p ? { start: p.start.slice(0, 10), end: p.end?.slice(0, 10) ?? null } : null;
@@ -187,6 +203,10 @@ export const mapResume = (raw: RawResume, opts: MapOptions): Resume => {
       fileName: f.fileName,
     })),
     design: { section: raw.page.design ?? null, samples: mapDesignSamples(raw) },
+    agents: {
+      section: raw.page.agents ? { title: stripEmoji(raw.page.agents.title), intro: raw.page.agents.intro.trim() } : null,
+      items: mapAgents(raw),
+    },
     meta: {
       fetchedAt: raw._meta.fetchedAt,
       notionEditedAt: raw._meta.pageLastEditedAt,
