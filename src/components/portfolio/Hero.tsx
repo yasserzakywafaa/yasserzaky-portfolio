@@ -4,6 +4,8 @@ import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import MailOutlined from "@mui/icons-material/MailOutlined";
 
 import type { Profile, ResumeLink } from "@/src/lib/portfolio/resume/types";
+import PixelField from "./PixelField";
+import PixelPortrait from "./PixelPortrait";
 import TechChips from "./TechChips";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
@@ -17,7 +19,9 @@ export interface HeroProps {
 const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
   const [primary, ...more] = resumes;
   return (
-    <Box component="section" id="top" aria-label="Introduction" sx={{ pt: { xs: 5, md: 8 }, scrollMarginTop: 80 }}>
+    // `isolation` gives the pixel field (z-index -1) its own stacking context behind the hero content.
+    <Box component="section" id="top" aria-label="Introduction" sx={{ position: "relative", isolation: "isolate", pt: { xs: 5, md: 8 }, scrollMarginTop: 80 }}>
+      <PixelField />
       <Box className="hero-in" sx={{ display: "flex", gap: { xs: 2.5, sm: 4 }, alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="h1" sx={{ mb: 1.25 }}>
@@ -68,7 +72,10 @@ const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
               boxShadow: pixel.shadow,
             }}
           >
-            <Image src={profile.avatar.src} alt={profile.avatar.alt} width={232} height={232} priority unoptimized style={{ width: "100%", height: "100%", objectFit: "cover", maxWidth: "none" }} />
+            {/* The <img> is server-rendered (LCP unchanged); PixelPortrait only paints a canvas over it. */}
+            <PixelPortrait>
+              <Image src={profile.avatar.src} alt={profile.avatar.alt} width={232} height={232} priority unoptimized style={{ width: "100%", height: "100%", objectFit: "cover", maxWidth: "none" }} />
+            </PixelPortrait>
           </Box>
         )}
       </Box>
