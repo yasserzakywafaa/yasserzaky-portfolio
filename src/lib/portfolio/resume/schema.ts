@@ -115,6 +115,21 @@ export const rawAgentSchema = z.object({
   createdAt: z.string(),
 });
 
+/**
+ * A row of the "AI Tools" database: one row per tool, so its icon is set once and every agent card that
+ * tags the tool (by name, in `Tools`) shows it. Icon: the row's page icon, else its cover, else the
+ * favicon of its `URL` (same rules and /logo proxy as work and project logos).
+ */
+export const rawToolSchema = z.object({
+  id: z.string().min(1),
+  Name: z.string().min(1),
+  URL: z.string().nullish(),
+  iconSource: z.enum(["icon", "cover", "favicon"]).nullable().default(null),
+  logoVersion: z.string().nullable().default(null),
+  /** Logo source URL (Notion signed URL or resolved favicon). Server-only: used by /logo, never rendered. */
+  logoUrl: z.string().nullable().default(null),
+});
+
 /** The agents H2 (or the database title) and the first paragraph under it. */
 export const rawAgentsSectionSchema = z.object({
   title: z.string().min(1),
@@ -128,7 +143,7 @@ export const rawResumeSchema = z.object({
     fetchedAt: z.string(),
     /** Data source ids of the work / projects / design databases (server-only; for the file-URL refresh). */
     dataSources: z
-      .object({ work: z.string().nullable(), projects: z.string().nullable(), designs: z.string().nullable().optional() })
+      .object({ work: z.string().nullable(), projects: z.string().nullable(), designs: z.string().nullable().optional(), tools: z.string().nullable().optional() })
       .optional(),
   }),
   page: z.object({
@@ -159,6 +174,7 @@ export const rawResumeSchema = z.object({
   workExperiences: z.array(rawWorkSchema).default([]),
   designSamples: z.array(rawDesignSampleSchema).default([]),
   agents: z.array(rawAgentSchema).default([]),
+  tools: z.array(rawToolSchema).default([]),
   projects: z.array(rawProjectSchema).default([]),
   languages: z.array(rawLanguageSchema).default([]),
   /** PDF file blocks on the page (block ids are stable; signed URLs are fetched by /resume; `version` busts its CDN cache). */
@@ -172,3 +188,4 @@ export type ResumeFile = RawResume["resumeFiles"][number];
 export type RawWork = z.infer<typeof rawWorkSchema>;
 export type RawDesignSample = z.infer<typeof rawDesignSampleSchema>;
 export type RawAgent = z.infer<typeof rawAgentSchema>;
+export type RawTool = z.infer<typeof rawToolSchema>;
