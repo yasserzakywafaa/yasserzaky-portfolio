@@ -94,6 +94,10 @@ export const resolveFavicons = async (raw: RawResume, fetcher: Fetcher = fetch):
     const url = await faviconForRowUrl(row.URL, fetcher);
     return url ? { ...row, logoUrl: url, logoVersion: versionOf(url) } : { ...row, iconSource: null, logoUrl: null, logoVersion: null };
   };
-  const [workExperiences, projects] = await Promise.all([Promise.all(raw.workExperiences.map(fix)), Promise.all(raw.projects.map(fix))]);
-  return { ...raw, workExperiences, projects };
+  const [workExperiences, projects, tools] = await Promise.all([
+    Promise.all(raw.workExperiences.map(fix)),
+    Promise.all(raw.projects.map(fix)),
+    Promise.all((raw.tools ?? []).map(fix)),
+  ]);
+  return { ...raw, workExperiences, projects, tools };
 };
