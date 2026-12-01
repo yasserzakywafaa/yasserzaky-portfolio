@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { Box, Link, Typography } from "@mui/material";
 
-import type { AgentItem, AgentsPortfolio } from "@/src/lib/portfolio/resume/types";
+import type { AgentItem, AgentTool, AgentsPortfolio } from "@/src/lib/portfolio/resume/types";
+import AgentsCarousel from "./AgentsCarousel";
 import Section from "./Section";
 import TechChips from "./TechChips";
 import { hostOf } from "./format";
@@ -37,6 +39,24 @@ const cardSx = {
   "& a:focus-visible": { outline: "none" },
 } as const;
 
+/**
+ * Tool logo on a light tile in both themes (most brand icons are drawn for light backgrounds). The
+ * /logo/<id> route already normalises size and format, so next/image skips the optimiser.
+ */
+const ToolIcon = ({ icon, size, title }: { icon: NonNullable<AgentTool["icon"]>; size: number; title: string }) => (
+  <Box
+    component="span"
+    title={title}
+    sx={{ position: "relative", display: "inline-block", flex: "none", width: size, height: size, bgcolor: "#fff", border: "1px solid", borderColor: pixel.line, overflow: "hidden" }}
+  >
+    {/* Decorative: the tool's name is in the chips below and in the tooltip. */}
+    <Image src={icon.src} alt="" fill unoptimized sizes={`${size}px`} style={{ objectFit: "contain", padding: Math.max(2, Math.round(size * 0.14)), boxSizing: "border-box" }} />
+  </Box>
+);
+
+/** Logos shown in a card's brand row; the chips below always list every tool. */
+const MAX_ICONS = 6;
+
 const Fact = ({ label, value }: { label: string; value: string }) => (
   <Box sx={{ display: "flex", gap: 1, alignItems: "baseline" }}>
     <Typography component="dt" sx={{ fontSize: "0.72rem", fontWeight: 600, color: "text.secondary", flex: "none", minWidth: 64, textTransform: "uppercase", letterSpacing: "0.06em" }}>
@@ -50,8 +70,22 @@ const Fact = ({ label, value }: { label: string; value: string }) => (
 
 const AgentCard = ({ a }: { a: AgentItem }) => {
   const host = hostOf(a.url);
+  const icons = a.tools.filter((t) => t.icon);
   return (
-    <Box component="article" data-reveal="" sx={cardSx}>
+    <Box component="article" sx={cardSx}>
+      {icons.length > 0 && (
+        // Brand row: the tools' logos at a glance (names are in the chips below, so this row is decorative).
+        <Box aria-hidden sx={{ display: "flex", gap: 0.75, mb: 0.5 }}>
+          {icons.slice(0, MAX_ICONS).map((t) => (
+            <ToolIcon key={t.name} icon={t.icon!} size={30} title={t.name} />
+          ))}
+          {icons.length > MAX_ICONS && (
+            <Box component="span" sx={{ alignSelf: "center", fontSize: "0.75rem", fontWeight: 600, color: "text.secondary" }}>
+              +{icons.length - MAX_ICONS}
+            </Box>
+          )}
+        </Box>
+      )}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 1 }}>
         <Typography component="h3" sx={{ fontWeight: 600, fontSize: "1rem", lineHeight: 1.3, minWidth: 0 }}>
           {a.url ? (
@@ -92,30 +126,36 @@ const AgentCard = ({ a }: { a: AgentItem }) => {
         </Box>
       )}
       {a.tools.length > 0 && (
-        <Box sx={{ mt: "auto", pt: 0.5 }}>
-          <TechChips items={a.tools} max={6} />
+        <Box sx={{ mt: "auto", pt: 0.75 }}>
+          <TechChips items={a.tools.map((t) => t.name)} />
         </Box>
       )}
     </Box>
   );
 };
 
-/** Section title: Notion's agents H2 (or the database title); intro: the paragraph under that H2. Rows: the agents database. */
-const Agents = ({ agents }: { agents: AgentsPortfolio }) => (
-  <Section id="agents" title={agents.section?.title || "AI agents & automation"}>
-    {agents.section?.intro && (
-      <Typography dir="auto" sx={{ fontSize: "0.9375rem", color: "text.secondary", lineHeight: 1.65, mb: 2.25, maxWidth: 600 }}>
-        {agents.section.intro}
-      </Typography>
-    )}
-    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5 }}>
-      {agents.items.map((a) => (
-        <li key={a.id}>
-          <AgentCard a={a} />
-        </li>
-      ))}
-    </Box>
-  </Section>
-);
+/**
+ * Section title: Notion's agents H2 (or the database title); intro: the paragraph under that H2.
+ * Cards: the agents database, in a horizontal Swiper carousel. Tool icons: the "AI Tools" database.
+ */
+const Agents = ({ agents }: { agents: AgentsPortfolio }) => {
+  const title = agents.section?.title || "AI agents & automation";
+  return (
+    <Section id="agents" title={title}>
+      {agents.section?.intro && (
+        <Typography dir="auto" data-reveal="" sx={{ fontSize: "0.9375rem", color: "text.secondary", lineHeight: 1.65, mb: 2.25, maxWidth: 600 }}>
+          {agents.section.intro}
+        </Typography>
+      )}
+      <Box data-reveal="">
+        <AgentsCarousel label={title}>
+          {agents.items.map((a) => (
+            <AgentCard key={a.id} a={a} />
+          ))}
+        </AgentsCarousel>
+      </Box>
+    </Section>
+  );
+};
 
 export default Agents;
