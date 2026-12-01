@@ -19,7 +19,8 @@ const readChoice = (): Choice | null => {
 };
 
 /**
- * Small consent bar for GA4 analytics cookies (EU visitors). Shown once, until the visitor chooses.
+ * Small notice bar for GA4 analytics cookies. Shown once; "Got it" records consent (analytics cookies on).
+ * Until it is clicked, GA4 only gets cookieless pings.
  * Rendered only when analytics are on (production with a measurement id). The default (denied) is set
  * before gtag.js loads by the root layout; this bar only sends the `consent update`.
  */
@@ -65,14 +66,11 @@ const AnalyticsConsent = () => {
       }}
     >
       <Typography sx={{ fontSize: "0.8125rem", lineHeight: 1.5, color: "text.secondary" }}>
-        I use Google Analytics to see how many people visit. May it set analytics cookies? No ads, no tracking across sites.
+        I use Google Analytics to count visits. No ads and no tracking across sites.
       </Typography>
-      <Box sx={{ display: "flex", gap: 1, justifyContent: "flex-end" }}>
-        <Button size="small" variant="outlined" color="inherit" onClick={() => choose("denied")} sx={{ borderRadius: 0 }}>
-          Decline
-        </Button>
+      <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
         <Button size="small" variant="contained" onClick={() => choose("granted")} sx={{ borderRadius: 0, boxShadow: pixel.shadowSm }}>
-          Accept
+          Got it
         </Button>
       </Box>
     </Box>

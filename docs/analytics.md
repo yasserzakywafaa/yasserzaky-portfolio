@@ -7,10 +7,9 @@
   - Page views, including client-side navigations, come from GA4 **enhanced measurement** (page changes based on
     browser history events). Keep it on in GA4 → Admin → Data streams → Enhanced measurement.
 - **Consent (EU):** Google Consent Mode v2. Before gtag.js loads, an inline script sets ads signals to `denied`
-  and `analytics_storage` to `denied` unless the visitor accepted earlier. The portfolio shows a small bar
-  (`AnalyticsConsent.tsx`); the choice is kept in `localStorage` (`pf-analytics-consent`).
-  - Until a visitor accepts, GA4 gets cookieless pings only. GA4 models those visits, so totals stay usable
-    even when many visitors decline.
+  and `analytics_storage` to `denied` unless the visitor accepted earlier. The portfolio shows a small notice bar
+  (`AnalyticsConsent.tsx`) with one "Got it" button that records consent in `localStorage` (`pf-analytics-consent`).
+  - Until a visitor clicks it, GA4 gets cookieless pings only. GA4 models those visits.
 - **Search Console:** `metadata.verification.google` from `GOOGLE_SITE_VERIFICATION` (HTML-tag method), plus the
   existing `robots.txt` and `sitemap.xml`.
 
