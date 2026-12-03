@@ -6,7 +6,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { ANALYTICS_CONSENT_KEY, type AnalyticsConsent as Choice } from "@/src/lib/analytics/consent";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
-/** `window.gtag`, typed loosely: it is only defined once gtag.js has loaded. */
+/** `window.gtag`, typed loosely: the inline bootstrap defines a queueing stub before gtag.js loads; absent when GA is off. */
 const gtag = (...args: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...args);
 
 const readChoice = (): Choice | null => {

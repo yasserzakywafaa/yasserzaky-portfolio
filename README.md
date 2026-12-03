@@ -30,14 +30,14 @@ LCP 0.9 s · CLS 0.002
 
 ## ✨ Highlights
 
-- **Notion as the CMS.** Every word, photo, logo and PDF on the site comes from one Notion page; the code holds
-  no site content, and pages revalidate every 60 s.
+- **Notion as the CMS.** Every word, photo, logo and PDF on the live site comes from one Notion page (the repo
+  only keeps README/doc copies), and pages revalidate every 60 s.
 - **Server Components + ISR.** Pages render on the server from typed, `zod`-validated data and are cached at the
   edge. Only small islands (nav, dock, carousels) ship JavaScript.
 - **Built to stay up.** Rate limiting, retries and stale-if-error caching. If Notion is down, visitors keep seeing
   the last good page.
 - **Stable media.** Notion's file links expire, so images and the resume PDF go through versioned proxies and are
-  cached as immutable; images are optimised with `sharp`, the PDF is served as uploaded.
+  cached as immutable when fresh and the `v` matches; images are optimised with `sharp`, the PDF is served as uploaded.
 - **Pixel-art design system** on MUI CSS variables: light/dark with no flash, hard shadows, self-hosted fonts.
 - **Bilingual `/design` gallery** (English + Arabic RTL), OG images, JSON-LD, sitemap, and GA4 with Consent Mode.
 
