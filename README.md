@@ -25,6 +25,14 @@ that non-developers can edit.
 - **SEO and privacy:** generated OG images, sitemap, robots, JSON-LD, previews kept out of search engines, and GA4
   with Consent Mode v2 on production only.
 
+## 🤖 Built with AI, reviewed by me
+
+Most of this codebase was written by my AI coding agent, working from my specs, design direction and feedback in
+small pull requests. I acted as Tech Lead: I set the architecture (Notion as the CMS, Server Components with ISR,
+versioned file proxies), reviewed every change, and ran code-quality passes like removing dead code, fixing the
+lint and TypeScript setup, and adding CI. Automated reviews run on every pull request, and preview deployments let
+me check each change before it reaches production.
+
 ## 🧱 Tech stack
 
 | Area | Tools |
@@ -174,6 +182,11 @@ NOTION_RECORD=1 NOTION_TOKEN=... yarn test        # re-record __tests__/fixtures
 ## 🚢 Deployment
 
 Deployed on Vercel from `master`; every pull request gets a preview deployment (`noindex`, no analytics).
+
+## 📄 License
+
+Code: [MIT](LICENSE). The site's content (text, photos, logos, PDFs) lives in Notion and is not covered by
+this license.
 
 ## 📬 Contact
 
