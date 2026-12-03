@@ -1,6 +1,7 @@
 import { Box, Link, Typography } from "@mui/material";
 
 import type { ProjectItem } from "@/src/lib/portfolio/resume/types";
+import CardCarousel from "./CardCarousel";
 import LogoTile from "./LogoTile";
 import Section from "./Section";
 import TechChips from "./TechChips";
@@ -95,7 +96,7 @@ const FeaturedCard = ({ p }: { p: ProjectItem }) => (
 );
 
 const CompactCard = ({ p }: { p: ProjectItem }) => (
-  <Box component="article" data-reveal="" sx={{ ...cardSx, flexDirection: "column", gap: 1, p: 1.75, height: "100%" }}>
+  <Box component="article" sx={{ ...cardSx, flexDirection: "column", gap: 1, p: 1.75, height: "100%", boxSizing: "border-box" }}>
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
       <LogoTile logo={p.icon} width={54} height={36} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -118,7 +119,13 @@ const CompactCard = ({ p }: { p: ProjectItem }) => (
   </Box>
 );
 
-/** One large featured card (Notion `Featured` checkbox), every other project as a compact card. */
+const MORE_TITLE = "More projects";
+
+/**
+ * Featured projects (Notion `Featured` checkbox, any number) as large cards stacked in a grid, always visible;
+ * every other project as a compact card in a two-row horizontal carousel, so a long list scrolls sideways
+ * instead of making the page (and phones especially) tall.
+ */
 const Projects = ({ projects }: { projects: ProjectItem[] }) => {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
@@ -132,20 +139,18 @@ const Projects = ({ projects }: { projects: ProjectItem[] }) => {
         </Box>
       )}
       {rest.length > 0 && (
-        <>
+        <Box data-reveal="">
           {featured.length > 0 && (
             <Typography component="h3" sx={{ fontSize: "0.8125rem", fontWeight: 600, color: "text.secondary", mt: 3, mb: 1.25 }}>
-              More projects
+              {MORE_TITLE} · {rest.length}
             </Typography>
           )}
-          <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5 }}>
+          <CardCarousel label={MORE_TITLE} rows={rest.length > 2 ? 2 : 1}>
             {rest.map((p) => (
-              <li key={p.id}>
-                <CompactCard p={p} />
-              </li>
+              <CompactCard key={p.id} p={p} />
             ))}
-          </Box>
-        </>
+          </CardCarousel>
+        </Box>
       )}
     </Section>
   );

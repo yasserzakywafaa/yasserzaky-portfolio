@@ -48,11 +48,6 @@ const linkSx = {
 const PortfolioAppBar = ({ name, navLinks, homeHref, maxWidth = 720 }: PortfolioAppBarProps) => {
   const { mode, toggle } = usePortfolioColorMode();
 
-  const go = (id: string) => () => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <AppBar
       position="sticky"
@@ -104,7 +99,8 @@ const PortfolioAppBar = ({ name, navLinks, homeHref, maxWidth = 720 }: Portfolio
                     {link.label}
                   </Typography>
                 ) : (
-                  <Typography key={link.id} component="button" type="button" onClick={go(link.id)} sx={linkSx}>
+                  // A plain `#id` link: CSS smooth-scrolls to the section (scroll-margin clears this bar) and the URL updates.
+                  <Typography key={link.id} component="a" href={`#${link.id}`} sx={linkSx}>
                     {link.label}
                   </Typography>
                 ),

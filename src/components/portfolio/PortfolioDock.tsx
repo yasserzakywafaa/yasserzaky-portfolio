@@ -9,8 +9,9 @@ import GitHub from "@mui/icons-material/GitHub";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import PaletteOutlined from "@mui/icons-material/PaletteOutlined";
+import SmartToyOutlined from "@mui/icons-material/SmartToyOutlined";
 import NextLink from "next/link";
-import { scrollToSection, scrollToTop } from "@yasserzakywafaa/client-core/web";
+import { scrollToTop } from "@yasserzakywafaa/client-core/web";
 import { useEffect, useState } from "react";
 
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
@@ -29,6 +30,7 @@ export interface PortfolioDockProps {
 
 const SECTIONS = [
   { id: "top", label: "Home", Icon: HomeOutlined },
+  { id: "agents", label: "Agents", Icon: SmartToyOutlined },
   { id: "work", label: "Work", Icon: WorkOutline },
   { id: "projects", label: "Projects", Icon: AppsOutlined },
   { id: "design", label: "Design", Icon: PaletteOutlined },
@@ -46,7 +48,7 @@ const itemSx = {
 
 /**
  * Magic UI-style floating dock, built from the boilerplate's nav pieces: the same outlined MUI
- * icons as ApplicationBarMobileView's drawer, and `scrollToSection` from @yasserzakywafaa/client-core.
+ * icons as ApplicationBarMobileView's drawer, and `scrollToTop` from @yasserzakywafaa/client-core.
  * The theme toggle lives only in the top bar.
  */
 const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: PortfolioDockProps) => {
@@ -67,9 +69,11 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: 
     return () => io.disconnect();
   }, [sections.join(",")]);
 
-  const onSection = (id: string) => () => {
-    if (id === "top") scrollToTop();
-    else scrollToSection(id, 72);
+  // Sections are real `#id` links (smooth scroll + scroll-margin come from CSS), so the URL is shareable.
+  // Home scrolls up and drops the hash instead of adding "#top".
+  const goHome = () => {
+    scrollToTop();
+    history.pushState(null, "", window.location.pathname + window.location.search);
   };
 
   return (
@@ -101,7 +105,10 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: 
             aria-label={label}
             {...(id === "top" && homeHref
               ? { component: NextLink, href: homeHref }
-              : { onClick: onSection(id), "aria-current": active === id ? ("true" as const) : undefined })}
+              : {
+                  ...(id === "top" ? { onClick: goHome } : { href: `#${id}` }),
+                  "aria-current": active === id ? ("true" as const) : undefined,
+                })}
             sx={{
               ...itemSx,
               ...(active === id && !(id === "top" && homeHref) && {

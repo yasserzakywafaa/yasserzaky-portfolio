@@ -145,7 +145,7 @@ const PortfolioPage = async () => {
         linkedin={profile.links.linkedin}
         email={profile.email}
         resume={resume.resumes[0] ?? null}
-        sections={nav.filter((n) => ["work", "projects", "design"].includes(n.id)).map((n) => n.id)}
+        sections={nav.filter((n) => ["agents", "work", "projects", "design"].includes(n.id)).map((n) => n.id)}
       />
       <RevealOnScroll />
 

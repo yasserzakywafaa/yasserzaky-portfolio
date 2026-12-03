@@ -26,14 +26,25 @@ const navButtonSx = {
 
 type Edges = { start: boolean; end: boolean; locked: boolean };
 
+export interface CardCarouselProps {
+  children: ReactNode;
+  /** Accessible name of the carousel (usually the section title). */
+  label: string;
+  /** Cards stacked per slide (a column); 2 shows a two-row carousel. */
+  rows?: number;
+  /** Slide width: a share of the viewport on phones, fixed px from `sm` up. */
+  slideWidth?: { xs: string; sm: number };
+}
+
 /**
- * Horizontal Swiper carousel for the agent cards. The cards themselves are server-rendered (children);
+ * Horizontal Swiper carousel for server-rendered cards (AI agents, projects). The cards themselves are server-rendered (children);
  * this island only adds swiping, arrow buttons and arrow-key navigation. Before hydration the slides are
  * already laid out in a row at their final width (no layout shift). The arrows drive the Swiper instance
  * directly, are disabled at either end, and hide when every card fits (`watchOverflow`). Slides move
- * instantly under `prefers-reduced-motion`.
+ * instantly under `prefers-reduced-motion`. With `rows` > 1 the cards are grouped into columns (one per
+ * slide), so a long list scrolls sideways instead of making the page tall.
  */
-const AgentsCarousel = ({ children, label }: { children: ReactNode; label: string }) => {
+const CardCarousel = ({ children, label, rows = 1, slideWidth = { xs: "86%", sm: 312 } }: CardCarouselProps) => {
   const [swiper, setSwiper] = useState<SwiperClass | null>(null);
   const [edges, setEdges] = useState<Edges>({ start: true, end: false, locked: false });
   const [speed, setSpeed] = useState(400);
@@ -51,7 +62,15 @@ const AgentsCarousel = ({ children, label }: { children: ReactNode; label: strin
     return () => events.forEach((e) => swiper.off(e, sync));
   }, [swiper]);
 
-  const slides = Children.toArray(children);
+  const cards = Children.toArray(children);
+  const slides =
+    rows > 1
+      ? Array.from({ length: Math.ceil(cards.length / rows) }, (_, i) => (
+          <Box key={i} sx={{ display: "grid", gridTemplateRows: `repeat(${rows}, 1fr)`, gap: "14px" }}>
+            {cards.slice(i * rows, i * rows + rows)}
+          </Box>
+        ))
+      : cards;
 
   return (
     <Box
@@ -61,7 +80,7 @@ const AgentsCarousel = ({ children, label }: { children: ReactNode; label: strin
         "& .swiper": { pt: "2px", pb: "8px", pl: "2px", pr: "8px", mx: "-2px" },
         // Equal-height cards: the wrapper stretches every slide to the tallest one, and each card fills its slide.
         "& .swiper-wrapper": { alignItems: "stretch" },
-        "& .swiper-slide": { width: { xs: "86%", sm: 312 }, height: "auto", display: "flex" },
+        "& .swiper-slide": { width: slideWidth, height: "auto", display: "flex" },
         "& .swiper-slide > *": { flex: 1, minWidth: 0 },
       }}
     >
@@ -73,7 +92,7 @@ const AgentsCarousel = ({ children, label }: { children: ReactNode; label: strin
         watchOverflow
         grabCursor
         keyboard={{ enabled: true, onlyInViewport: true }}
-        a11y={{ containerMessage: label, itemRoleDescriptionMessage: "card", slideLabelMessage: "{{index}} of {{slidesLength}}" }}
+        a11y={{ containerMessage: label, itemRoleDescriptionMessage: rows > 1 ? "group of cards" : "card", slideLabelMessage: "{{index}} of {{slidesLength}}" }}
         onSwiper={setSwiper}
       >
         {slides.map((slide, i) => (
@@ -94,4 +113,4 @@ const AgentsCarousel = ({ children, label }: { children: ReactNode; label: strin
   );
 };
 
-export default AgentsCarousel;
+export default CardCarousel;

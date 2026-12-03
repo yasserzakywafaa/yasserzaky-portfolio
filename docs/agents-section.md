@@ -38,7 +38,7 @@ The page refreshes from Notion about every minute (ISR), so a new row appears sh
 
 ## Carousel
 
-`AgentsCarousel.tsx` is a small client island around server-rendered cards: Swiper (`swiper/react`, core CSS only,
+`CardCarousel.tsx` is a small client island around server-rendered cards: Swiper (`swiper/react`, core CSS only,
 Navigation + Keyboard + A11y modules), `slidesPerView: "auto"` with fixed card widths (86% on phones, 312px from
 `sm`), so the slides are laid out before hydration (no layout shift). Arrow buttons sit under the cards and hide when
 every card fits; arrow keys work while the carousel is on screen; slides move instantly under
@@ -53,7 +53,7 @@ every card fits; arrow keys work while the carousel is on screen; slides move in
 | `src/lib/portfolio/resume/mapResume.ts` | `Resume.agents` = `{ section, items }`; each tool resolved to `{ name, icon, url }` |
 | `src/lib/portfolio/resume/favicon.ts`, `fileManifest.ts` | Tool favicons and icon files, so `/logo/<toolId>` serves them |
 | `src/components/portfolio/Agents.tsx` | Server component: pixel-style cards with a logo row and tool chips |
-| `src/components/portfolio/AgentsCarousel.tsx` | Client island: Swiper carousel |
+| `src/components/portfolio/CardCarousel.tsx` | Client island: Swiper carousel |
 | `src/app/(portfolio)/page.tsx` | Renders it after About and adds an "Agents" nav link when there are rows |
 | `src/lib/portfolio/resume/__tests__/agents.test.ts` | Reader + mapper tests against the recorded page |
 

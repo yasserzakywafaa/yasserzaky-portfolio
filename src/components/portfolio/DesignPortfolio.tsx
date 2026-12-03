@@ -6,7 +6,8 @@ import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { arabicFont } from "@/src/lib/utils/fonts";
 import DesignSampleCard, { arabicFontFamily, formatAnchor } from "./DesignSampleCard";
 
-/** Formats per product in the home preview; the full set is on /design. */
+/** Home preview: this many products, one format each; the full set is on /design. */
+export const PREVIEW_PRODUCTS = 1;
 export const PREVIEW_PER_PRODUCT = 1;
 const SEE_ALL = "Explore all designs";
 
@@ -47,8 +48,8 @@ export interface DesignPortfolioProps {
   design: DesignPortfolioData;
   /**
    * "page": /design (h1 hero, products as h2, wide two-column intro).
-   * "section": the #design section of "/": a preview (PREVIEW_PER_PRODUCT formats per product) with links
-   *   to the full, shareable /design page.
+   * "section": the #design section of "/": a preview (PREVIEW_PRODUCTS products, PREVIEW_PER_PRODUCT formats
+   *   each) with links to the full, shareable /design page.
    */
   variant: "page" | "section";
 }
@@ -61,6 +62,9 @@ export interface DesignPortfolioProps {
 const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
   const page = variant === "page";
   const groups = byProduct(design.samples);
+  const shownGroups = page ? groups : groups.slice(0, PREVIEW_PRODUCTS);
+  // Product shortcuts jump within this page, or to /design for products the home preview leaves out.
+  const productHref = (id: string) => (shownGroups.some((g) => g.id === id) ? `#${id}` : `/design#${id}`);
   const title = design.section?.title || "Design";
   const productHeading = page ? "h2" : "h3";
   const cardHeading = page ? "h3" : "h4";
@@ -123,7 +127,7 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
               <Box
                 key={g.id}
                 component="a"
-                href={`#${g.id}`}
+                href={productHref(g.id)}
                 sx={{
                   px: 1.5,
                   py: 0.5,
@@ -154,7 +158,7 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
         </Box>
       </Box>
 
-      {groups.map((g) => {
+      {shownGroups.map((g) => {
         const shown = page ? g.items : g.items.slice(0, PREVIEW_PER_PRODUCT);
         const more = g.items.slice(shown.length);
         return (
