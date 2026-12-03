@@ -3,8 +3,8 @@
 `getResume()` (server-only) reads Notion with `@notionhq/client`, validates with zod (`schema.ts`) and maps with
 `mapResume()`. The raw read is kept in the Next data cache (`unstable_cache`, 60 s, tag `resume`, one entry shared
 by the page and OG image), and the page is ISR with `revalidate = 60`: visitors get the cached page
-from the edge, and the first visit after 60 s regenerates it in the background. An edit in Notion is live within
-about a minute.
+from the edge, and the first visit after 60 s regenerates it in the background. 60 s is the revalidation interval, not a
+publish deadline: an edit goes live on the first request after the interval (that visitor still gets the old page).
 
 - **Notion down during a regeneration**: the data cache returns the last good read (stale-if-error); if even that
   is missing, the render throws and Next keeps serving the last good page. Visitors never see an error.

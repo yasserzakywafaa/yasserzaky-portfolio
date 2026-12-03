@@ -17,7 +17,7 @@ anything missing in Notion is simply not rendered. Fix gaps in Notion, not here.
 | Status pill, focus chips, contact note | 🟢 callout, 🏷️ callout (comma-separated), 💬 callout |
 | Resume buttons (`/resume?v=…`, `/resume/plain?v=…`) | 1st / 2nd PDF file block. Label = caption, else the wrapping callout text, else file name |
 | Work | "Work Experiences" DB: Name, Job Title, Location, Start Date (range), URL, Multi-select; **bullets in the row body** = highlights |
-| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number). `Featured` rows = large cards in their own carousel, the rest = compact cards (both two rows deep when there are more than two) |
+| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number). `Featured` rows = large cards in their own carousel, the rest = compact cards; without the `Featured` property every project is a large card, so add it (unchecked) to get compact cards (both two rows deep when there are more than two) |
 | Logos (`/logo/<rowId>?v=…`) | Work + project rows: page icon (image) → cover → favicon/apple-touch-icon of the row URL (discovered by the proxy, not on the page request). Rows without any → no logo; an unreachable image → initials monogram. Normalised to WebP (≤256px) with sharp, so `next/image` runs `unoptimized` |
 | Skills | Bullets under the "Technical Skills" H2 (`Group: a, b, c`) |
 | Education | Callouts under "Education": text = degree, first child paragraph = school, date mention, 📍 location, bullets |

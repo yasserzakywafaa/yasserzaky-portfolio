@@ -31,13 +31,13 @@ LCP 0.9 s · CLS 0.002
 ## ✨ Highlights
 
 - **Notion as the CMS.** Every word, photo, logo and PDF on the site comes from one Notion page; the code holds
-  no site content, and a Notion edit is live within about a minute.
+  no site content, and pages revalidate every 60 s.
 - **Server Components + ISR.** Pages render on the server from typed, `zod`-validated data and are cached at the
   edge. Only small islands (nav, dock, carousels) ship JavaScript.
 - **Built to stay up.** Rate limiting, retries and stale-if-error caching. If Notion is down, visitors keep seeing
   the last good page.
-- **Stable media.** Notion's file links expire, so images and the resume PDF go through versioned proxies,
-  optimised with `sharp` and cached as immutable.
+- **Stable media.** Notion's file links expire, so images and the resume PDF go through versioned proxies and are
+  cached as immutable; images are optimised with `sharp`, the PDF is served as uploaded.
 - **Pixel-art design system** on MUI CSS variables: light/dark with no flash, hard shadows, self-hosted fonts.
 - **Bilingual `/design` gallery** (English + Arabic RTL), OG images, JSON-LD, sitemap, and GA4 with Consent Mode.
 
@@ -86,7 +86,8 @@ cp .env.example .env.local   # set NOTION_TOKEN
 yarn dev                     # http://localhost:1601
 ```
 
-Without `NOTION_TOKEN` the site still runs and shows the maintenance page. All variables are documented in
+`yarn dev` needs `NOTION_TOKEN` to render the homepage; without it, a production build falls back to the
+maintenance page. All variables are documented in
 [`.env.example`](.env.example).
 
 | Script | What |

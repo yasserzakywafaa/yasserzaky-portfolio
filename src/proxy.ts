@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 /**
  * Gives /maintenance its 503 status. The matcher keeps this proxy off every other request
- * (Vercel Hobby request budget).
+ * (Vercel Hobby request budget), except the optional `/maintenance.json` it also admits, which passes through.
  */
 
 /** 503 for the maintenance page: crawlers keep the last good page and retry; nothing is cached. */
