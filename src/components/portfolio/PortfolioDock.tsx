@@ -11,7 +11,7 @@ import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import PaletteOutlined from "@mui/icons-material/PaletteOutlined";
 import SmartToyOutlined from "@mui/icons-material/SmartToyOutlined";
 import NextLink from "next/link";
-import { scrollToTop } from "@yasserzakywafaa/client-core/web";
+import { scrollToTop } from "@/src/lib/portfolio/scroll";
 import { useEffect, useState } from "react";
 
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
@@ -47,16 +47,16 @@ const itemSx = {
 } as const;
 
 /**
- * Magic UI-style floating dock, built from the boilerplate's nav pieces: the same outlined MUI
- * icons as ApplicationBarMobileView's drawer, and `scrollToTop` from @yasserzakywafaa/client-core.
- * The theme toggle lives only in the top bar.
+ * Magic UI-style floating dock with outlined MUI icons. The theme toggle lives only in the top bar.
  */
 const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: PortfolioDockProps) => {
   const items = SECTIONS.filter((s) => s.id === "top" || sections.includes(s.id));
   const [active, setActive] = useState<string>("top");
+  // A string key so a new (but equal) `sections` array from the parent does not re-create the observer.
+  const sectionKey = sections.join(",");
 
   useEffect(() => {
-    const ids = ["top", ...sections];
+    const ids = ["top", ...sectionKey.split(",").filter(Boolean)];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
@@ -67,7 +67,7 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: 
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [sections.join(",")]);
+  }, [sectionKey]);
 
   // Sections are real `#id` links (smooth scroll + scroll-margin come from CSS), so the URL is shareable.
   // Home scrolls up and drops the hash instead of adding "#top".

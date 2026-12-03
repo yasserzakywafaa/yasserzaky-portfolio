@@ -17,6 +17,8 @@ const toRelative = (iso: string) => {
 const RelativeTime = ({ iso }: { iso: string }) => {
   const [label, setLabel] = useState<string | null>(null);
   useEffect(() => {
+    // Intentional: "now" differs between server and client, so the label is only computed after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLabel(toRelative(iso));
     const t = window.setInterval(() => setLabel(toRelative(iso)), 60_000);
     return () => window.clearInterval(t);

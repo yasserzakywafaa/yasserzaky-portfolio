@@ -2,9 +2,9 @@
 
 import NextLink from "next/link";
 import { AppBar, Box, Container, Toolbar, Typography } from "@mui/material";
-import { scrollToTop } from "@yasserzakywafaa/client-core/web";
+import { scrollToTop } from "@/src/lib/portfolio/scroll";
 
-import ToggleColorMode from "@/src/components/ToggleColorMode";
+import ToggleColorMode from "./ToggleColorMode";
 import { usePortfolioColorMode } from "./usePortfolioColorMode";
 
 export interface PortfolioNavLink {
@@ -26,9 +26,8 @@ export interface PortfolioAppBarProps {
 }
 
 /**
- * Adapted from the boilerplate's ApplicationBar (sticky, blurred, hairline border, dense
- * Toolbar, name + text nav on the left (no logo mark), ToggleColorMode on the right). Auth/settings menus
- * are dropped; theme comes from MUI CSS variables instead of the auth store.
+ * Sticky, blurred top bar with a hairline border and dense Toolbar: name + text nav on the left
+ * (no logo mark), ToggleColorMode on the right. Theme comes from MUI CSS variables.
  */
 const linkSx = {
   background: "none",
