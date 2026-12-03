@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Box, Link, Typography } from "@mui/material";
 
 import type { AgentItem, AgentTool, AgentsPortfolio } from "@/src/lib/portfolio/resume/types";
-import AgentsCarousel from "./AgentsCarousel";
+import CardCarousel from "./CardCarousel";
 import Section from "./Section";
 import TechChips from "./TechChips";
 import { hostOf } from "./format";
@@ -163,11 +163,11 @@ const Agents = ({ agents }: { agents: AgentsPortfolio }) => {
         </Typography>
       )}
       <Box data-reveal="">
-        <AgentsCarousel label={title}>
+        <CardCarousel label={title}>
           {agents.items.map((a) => (
             <AgentCard key={a.id} a={a} />
           ))}
-        </AgentsCarousel>
+        </CardCarousel>
       </Box>
     </Section>
   );
