@@ -6,8 +6,9 @@ import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import type { Swiper as SwiperClass } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard } from "swiper/modules";
+import { A11y, FreeMode, Keyboard, Mousewheel } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/free-mode";
 
 import { pixel, pixelHover } from "@/src/lib/portfolio/theme/portfolioTheme";
 
@@ -38,7 +39,7 @@ export interface CardCarouselProps {
 
 /**
  * Horizontal Swiper carousel for server-rendered cards (AI agents, projects). The cards themselves are server-rendered (children);
- * this island only adds swiping, arrow buttons and arrow-key navigation. Before hydration the slides are
+ * this island only adds swiping (touch, drag, trackpad), arrow buttons and arrow-key navigation. Before hydration the slides are
  * already laid out in a row at their final width (no layout shift). The arrows drive the Swiper instance
  * directly, are disabled at either end, and hide when every card fits (`watchOverflow`). Slides move
  * instantly under `prefers-reduced-motion`. With `rows` > 1 the cards are grouped into columns (one per
@@ -85,13 +86,18 @@ const CardCarousel = ({ children, label, rows = 1, slideWidth = { xs: "86%", sm:
       }}
     >
       <Swiper
-        modules={[Keyboard, A11y]}
+        modules={[Keyboard, A11y, Mousewheel, FreeMode]}
         slidesPerView="auto"
         spaceBetween={14}
         speed={speed}
         watchOverflow
         grabCursor
         keyboard={{ enabled: true, onlyInViewport: true }}
+        // Trackpad / horizontal wheel: two-finger swipes move the cards; vertical wheel still scrolls the page
+        // (forceToAxis). Free mode makes wheel scrolling continuous instead of one slide per gesture; sticky
+        // snaps to the nearest card when it stops.
+        mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
+        freeMode={{ enabled: true, sticky: true, momentumBounce: false }}
         a11y={{ containerMessage: label, itemRoleDescriptionMessage: rows > 1 ? "group of cards" : "card", slideLabelMessage: "{{index}} of {{slidesLength}}" }}
         onSwiper={setSwiper}
       >
