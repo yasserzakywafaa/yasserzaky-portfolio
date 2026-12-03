@@ -1,113 +1,105 @@
-# yasserzaky-portfolio
+# Yasser Zaky · Portfolio
 
-Personal portfolio site. Built with the Next.js App Router on top of
-[`nextjs-api-boilerplate`](https://github.com/yasserzakywafaa/nextjs-api-boilerplate); **all content comes from Notion**
-(no names, text, photos, logos or PDFs live in this repo).
+[![CI](https://github.com/yasserzakywafaa/yasserzaky-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/yasserzakywafaa/yasserzaky-portfolio/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![MUI 9](https://img.shields.io/badge/MUI-9-007fff?logo=mui&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The site is meant to be its own proof of Next.js work: the home page is a Server Component rendered from
-Notion data with ISR (60 s), self-hosted Geist, MUI CSS-variable light/dark theme (no flash), OG image, sitemap and JSON-LD.
+**[yasserzaky.com](https://yasserzaky.com)** · [Design work](https://yasserzaky.com/design) · [LinkedIn](https://www.linkedin.com/in/yasserzakywafaa)
 
-## What's where
+**Senior Frontend Engineer / AI Product Builder** with 9+ years of React and TypeScript, based in Portugal.
+Technical co-founder and Tech Lead of **[SwissLII](https://www.swisslii.com)**, where we build AI products like
+TalePod, Blogz, Aodit, Hopover and Hirivo.
 
-| Path | What |
-| --- | --- |
-| `src/app/(portfolio)/` | Portfolio route group: `/` page, layout (theme script + provider), CSS, `opengraph-image` |
-| `src/app/(portfolio)/design/` | `/design`: bilingual (EN + Arabic RTL) design samples, own `opengraph-image`; images via `/design-image/<rowId>/<en\|ar>/<n>` |
-| `src/components/portfolio/` | Sections (server components) + small client islands (app bar, dock, reveal-on-scroll) |
-| `src/lib/portfolio/resume/` | Data layer: Notion reader → zod → `mapResume()` → typed `Resume` (`getResume()`), plus Notion file proxies |
-| `src/lib/portfolio/theme/` | Portfolio theme (boilerplate tokens + CV yellow accent `#FDB94D` / ink `#975D02`, pixel-art 0-radius + hard shadows) |
-| `src/app/(app)/` | Original boilerplate routes (home moved to `/home`, about, contact, login, register, dashboard) |
-| `src/app/api/v1/` | Original boilerplate API route handlers |
+This repo is my portfolio site, and a working sample of how I build frontends: server-first, fast, accessible, and
+with content anyone can edit in Notion.
 
-Boilerplate docs: [`README-BOILERPLATE.md`](README-BOILERPLATE.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.webp">
+  <img alt="Portfolio home page on desktop" src="docs/screenshots/desktop-light.webp">
+</picture>
 
-## Develop
+<p>
+  <img alt="Home page on mobile, dark theme" src="docs/screenshots/mobile-dark.webp" width="49%">
+  <img alt="Projects carousel on mobile, dark theme" src="docs/screenshots/mobile-projects.webp" width="49%">
+</p>
+
+**Lighthouse (desktop, production):** Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100 ·
+LCP 0.9 s · CLS 0.002
+
+## ✨ Highlights
+
+- **Notion as the CMS.** Every word, photo, logo and PDF on the live site comes from one Notion page (the repo
+  only keeps README/doc copies), and pages revalidate every 60 s.
+- **Server Components + ISR.** Pages render on the server from typed, `zod`-validated data and are cached at the
+  edge. Only small islands (nav, dock, carousels) ship JavaScript.
+- **Built to stay up.** Rate limiting, retries and stale-if-error caching. If Notion is down, visitors keep seeing
+  the last good page.
+- **Stable media.** Notion's file links expire, so images and the resume PDF go through versioned proxies and are
+  cached as immutable when fresh and the `v` matches; images are optimised with `sharp`, the PDF is served as uploaded.
+- **Pixel-art design system** on MUI CSS variables: light/dark with no flash, hard shadows, self-hosted fonts.
+- **Bilingual `/design` gallery** (English + Arabic RTL), OG images, JSON-LD, sitemap, and GA4 with Consent Mode.
+
+## 🤖 AI-assisted, engineer-led
+
+I build with AI coding agents the way I run them at SwissLII: I own the architecture, specs and design, the agent
+implements in small pull requests, and every change goes through my review, automated code review, CI and a
+preview deployment before it ships. Decisions like Notion as the CMS, ISR with stale-if-error, and versioned media
+proxies are mine; the agent made them fast to build.
+
+## 🏗️ How it works
+
+```mermaid
+flowchart LR
+  N[(Notion)] -->|rate-limited reads| R[Reader + zod]
+  R -->|typed Resume| P["Pages: / and /design<br/>Server Components, ISR 60 s"]
+  R -->|file manifest| F["Media proxies<br/>sharp + Runtime Cache"]
+  P --> V[Vercel edge]
+  F --> V
+```
+
+More detail: [Notion content model](docs/notion-content.md) · [Caching and failure handling](docs/caching.md) ·
+[AI agents section](docs/agents-section.md) · [Analytics](docs/analytics.md)
+
+## 🧱 Tech stack
+
+**Next.js 16** (App Router, React 19) · **TypeScript** (strict) · **MUI 9** · Notion API · zod · sharp · Swiper ·
+Vercel · Vitest · ESLint · GitHub Actions
+
+## 📁 Project structure
+
+```text
+src/
+├── app/(portfolio)/        # pages, layout, OG images, media proxy routes, /maintenance
+├── components/portfolio/   # sections (server) + small client islands
+├── lib/portfolio/resume/   # Notion reader, schema, mapper, file cache, tests
+├── lib/portfolio/theme/    # design tokens + MUI theme
+└── lib/analytics/          # GA4 + consent
+```
+
+## 🚀 Getting started
 
 ```bash
-export GITHUB_PACKAGES_TOKEN=...   # read:packages, for @yasserzakywafaa/* packages
 yarn install
-yarn dev                           # http://localhost:1601
-# or: yarn build && yarn start -p 1601
+cp .env.example .env.local   # set NOTION_TOKEN
+yarn dev                     # http://localhost:1601
 ```
 
-## Environment variables
+`yarn dev` needs `NOTION_TOKEN` to render the homepage; without it, a production build falls back to the
+maintenance page. All variables are documented in
+[`.env.example`](.env.example).
 
-| Var | Needed for |
+| Script | What |
 | --- | --- |
-| `GITHUB_PACKAGES_TOKEN` | Installing `@yasserzakywafaa/client-core` and `server-core` from GitHub Packages (`.npmrc`) |
-| `NEXT_PUBLIC_APP_URL` | Canonical URL for metadata, sitemap, JSON-LD (defaults to `http://localhost:1601`) |
-| `NOTION_TOKEN` | **Required at runtime.** Notion internal-integration token (read-only, shared with the Resume page). Notion is the only content source; a failed read at build does not fail the build |
-| `NOTION_RESUME_PAGE_ID` | Optional. Root Resume page (default `226cb2cdbd3d4145bf0fb3eacdfab63d`) |
-| `NOTION_WORK_DB_ID` / `NOTION_PROJECTS_DB_ID` / `NOTION_LANGUAGES_DB_ID` / `NOTION_DESIGN_DB_ID` | Optional overrides; by default the databases are discovered from the page's `child_database` blocks |
+| `yarn dev` | Dev server on port 1601 |
+| `yarn build` / `yarn start` | Production build / serve |
+| `yarn verify` | Typecheck + lint + tests |
+| `yarn test` | Tests only ([live Notion options](docs/notion-content.md#tests-against-notion)) |
 
-Boilerplate routes (auth, dashboard, AI, email, n8n) use the variables in `.env.example`; the portfolio page does not need them.
+Deployed on Vercel from `master`; every pull request gets a preview (no indexing, no analytics).
 
-## Content: 100% Notion
+## 📄 License
 
-Everything on the page comes from the Notion Resume page (`NOTION_RESUME_PAGE_ID`). There is no snapshot and no
-hardcoded content in code or `public/` (only UI chrome: the YZ app icons, UI icons, the maintenance illustration):
-anything missing in Notion is simply not rendered. Fix gaps in Notion, not here. The recorded Notion responses under
-`__tests__/fixtures` are test-only and never bundled.
-
-| UI | Notion source |
-| --- | --- |
-| Name | Page title before " - " (e.g. `Jane Doe - Resume`) |
-| Avatar (`/avatar?v=…`) | Page icon (image). Proxied with a fresh signed URL, normalised to a 464px WebP |
-| Headline / About | First H2 / first paragraph after it |
-| Email, location | Callout containing an email; 📌 / 📍 callout |
-| LinkedIn / GitHub | Any `linkedin.com/in/…` / `github.com/…` link on the page; 🌐 callout link = website |
-| Status pill, focus chips, contact note | 🟢 callout, 🏷️ callout (comma-separated), 💬 callout |
-| Resume buttons (`/resume?v=…`, `/resume/plain?v=…`) | 1st / 2nd PDF file block. Label = caption, else the wrapping callout text, else file name |
-| Work | "Work Experiences" DB: Name, Job Title, Location, Start Date (range), URL, Multi-select; **bullets in the row body** = highlights |
-| Projects | "Projects" DB: Name, Job Title, Description, URL, Multi-select; optional `Featured` (checkbox), `Order` (number). `Featured` = one large card, the rest = compact cards |
-| Logos (`/logo/<rowId>?v=…`) | Work + project rows: page icon (image) → cover → favicon/apple-touch-icon of the row URL (discovered by the proxy, not on the page request). Rows without any → no logo; an unreachable image → initials monogram. Normalised to WebP (≤256px) with sharp, so `next/image` runs `unoptimized` |
-| Skills | Bullets under the "Technical Skills" H2 (`Group: a, b, c`) |
-| Education | Callouts under "Education": text = degree, first child paragraph = school, date mention, 📍 location, bullets |
-| Languages | "Languages" DB: Skill, Level (⭐), optional `Proficiency` |
-| `/design` intro | The H2 containing "Design" (title), its first English paragraph and first Arabic paragraph (rendered `dir="rtl" lang="ar"` in Cairo) |
-| `/design` samples | "Design Samples" DB: Name, Product (select, groups the page), Format, Size (`1080×1080`, sets image width/height), Description, Arabic Description, `EN` / `AR` (files: one PNG per frame, a deck = several), Figma URL, Embed (checkbox: lazy Figma iframe, needs link sharing), Published (checkbox), Order. A row shows when it is Published and has at least one image; `/design` answers 404 while the page has neither the section nor a row |
-
-The 📞 phone callout and the Hobbies DB are never read.
-
-### ISR (60 s), caching and failure handling
-
-`getResume()` (server-only) reads Notion with `@notionhq/client`, validates with zod (`schema.ts`) and maps with
-`mapResume()`. The raw read is kept in the Next data cache (`unstable_cache`, 60 s, tag `resume`, one entry shared
-by the page and OG image), and the page is ISR with `revalidate = 60`: visitors get the cached page
-from the edge, and the first visit after 60 s regenerates it in the background. An edit in Notion is live within
-about a minute.
-
-- **Notion down during a regeneration**: the data cache returns the last good read (stale-if-error); if even that
-  is missing, the render throws and Next keeps serving the last good page. Visitors never see an error.
-- **Notion down at build** (no copy yet): the build does not fail; `/` is prerendered as a redirect to
-  `/maintenance` (served by `src/proxy.ts` with `503` + `Retry-After: 120` + `noindex` + `no-store`) and
-  regenerates from Notion on the first visit 60 s later.
-- **Rate limit**: every Notion call in an instance goes through one limiter (`notionLimiter.ts`: burst 20, then
-  3 requests/s, 4 in flight; a `rate_limited` answer pauses all calls for its Retry-After, then retries).
-- **Timeouts**: 2.5 s per Notion call (one retry on timeout/5xx), one retry of the whole read on a transient
-  error, 12 s ceiling overall. Concurrent reads in one instance share a single in-flight request.
-- Favicons for rows without a Notion icon/cover are discovered inside the cached read; a row without any real
-  logo shows no avatar.
-
-Notion file proxies (`/avatar`, `/logo/<id>`, `/design-image/<id>/<lang>/<n>`, `/resume`, `/resume/plain`): Notion's signed file URLs expire
-(~1 h), so the page never links them. It links `?v=<version>`, a short hash of the file's identity (Notion file path
-without the signature, or the external/favicon URL). A request whose `v` matches is served
-`public, max-age=31536000, immutable`; a change in Notion simply produces a new URL. Requests without `v` (or with a
-stale one) get `s-maxage=60`. Behind the CDN, no image request calls Notion on its own:
-
-- **File manifest** (`fileManifest.ts`, Vercel Runtime Cache): every file's URL + version + parsed expiry
-  (`X-Amz-Date`/`X-Amz-Expires` or Notion's `expiry_time`). Re-written for free whenever the page's 60 s ISR
-  refresh reads Notion. Never used past 50 min of issue (or 5 min before the earliest expiry); then ONE refresh
-  runs (shared in-flight promise per instance + a short lock entry so other instances wait for it). The refresh
-  is light: page + work/projects/design data sources + PDF blocks (~6 calls), not one call per image.
-- **Bytes** (`assetCache.ts`, Runtime Cache, items < 1.4 MB): the processed image/PDF per file. A CDN miss with a
-  known `v` is answered from it with no Notion or S3 call; if Notion or the image host fails, the last good bytes
-  are served with `s-maxage=60`. Only with nothing stored does a proxy answer `503 no-store`.
-
-### Tests
-
-```bash
-yarn typecheck && yarn test                       # reader + mapper against recorded Notion API responses
-NOTION_LIVE=1 NOTION_TOKEN=... yarn test          # also reads real Notion
-NOTION_RECORD=1 NOTION_TOKEN=... yarn test        # re-record __tests__/fixtures/notion-recording.json (sanitised)
-```
+Code is [MIT](LICENSE). The site content (text, photos, logos, PDFs) lives in Notion and isn't covered; the bio above
+and `docs/screenshots/` are static copies, maintained separately and not covered either.

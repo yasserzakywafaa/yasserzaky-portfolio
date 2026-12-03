@@ -35,8 +35,7 @@ export interface RootLayoutProps {
 
 /**
  * Root layout stays thin so the portfolio route group can render fully on the server.
- * The boilerplate's client providers (auth store, spinner, cookie banner) now live in
- * `(app)/layout.tsx` and only wrap the boilerplate routes.
+ * Client providers (theme, consent bar) live in `(portfolio)/layout.tsx`.
  */
 const RootLayout = (props: Readonly<RootLayoutProps>) => {
   const { children } = props;

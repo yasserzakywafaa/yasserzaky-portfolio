@@ -51,6 +51,8 @@ const CardCarousel = ({ children, label, rows = 1, slideWidth = { xs: "86%", sm:
   const [speed, setSpeed] = useState(400);
 
   useEffect(() => {
+    // matchMedia exists only in the browser; read it after hydration so server and client HTML match.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setSpeed(0);
   }, []);
 

@@ -44,7 +44,6 @@ const DesignOgImage = async () => {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#000", color: "#ededed", position: "relative", borderBottom: "16px solid #FDB94D" }}>
         <div style={{ position: "absolute", top: 72, right: 72, display: "flex" }}>
           <div style={{ position: "absolute", top: 10, left: 10, width: 112, height: 112, background: "rgba(253, 185, 77, 0.42)" }} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={iconSrc} width={112} height={112} alt="" style={{ position: "relative" }} />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#FDB94D" }}>

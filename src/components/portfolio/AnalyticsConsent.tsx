@@ -6,7 +6,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { ANALYTICS_CONSENT_KEY, type AnalyticsConsent as Choice } from "@/src/lib/analytics/consent";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 
-/** `window.gtag`, typed loosely: client-core's global type only covers "config" | "event" | "js". */
+/** `window.gtag`, typed loosely: the inline bootstrap defines a queueing stub before gtag.js loads; absent when GA is off. */
 const gtag = (...args: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...args);
 
 const readChoice = (): Choice | null => {
@@ -28,6 +28,8 @@ const AnalyticsConsent = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // localStorage exists only in the browser: read it after hydration so server and client HTML match.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(readChoice() === null);
   }, []);
 

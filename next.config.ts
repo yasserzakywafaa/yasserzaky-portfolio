@@ -22,7 +22,6 @@ const securityHeaders = [
 const indexable = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true;
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["openai", "mongodb", "@yasserzakywafaa/server-core"],
   poweredByHeader: false,
   // /workspace has its own lockfile; pin the root so tracing/turbopack use this app.
   turbopack: { root: path.resolve(__dirname) },
@@ -35,9 +34,6 @@ const nextConfig: NextConfig = {
       { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/icons/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800" }] },
     ];
-  },
-  async redirects() {
-    return [];
   },
   images: {
     remotePatterns: [],

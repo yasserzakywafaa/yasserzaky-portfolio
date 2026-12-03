@@ -2,7 +2,7 @@
 
 import { useColorScheme } from "@mui/material/styles";
 
-/** Resolves "system" to the actual scheme and exposes a toggle for the boilerplate's ToggleColorMode. */
+/** Resolves "system" to the actual scheme and exposes a toggle for ToggleColorMode. */
 export const usePortfolioColorMode = () => {
   const { mode, systemMode, setMode } = useColorScheme();
   const resolved = mode === "system" ? systemMode : mode;

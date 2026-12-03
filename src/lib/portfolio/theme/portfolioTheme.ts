@@ -13,7 +13,7 @@ import {
   lightTextPrimary,
   lightTextSecondary,
   white,
-} from "@/src/lib/application/shared/themes";
+} from "./tokens";
 
 /**
  * Accent: the CV's yellow (#FDB94D, sampled from the Canva resume PDF's fill colour ops).
@@ -54,7 +54,7 @@ export const monoFamily =
   'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
 
 /**
- * Portfolio theme = boilerplate tokens (Vercel-like grayscale, Geist typography)
+ * Portfolio theme = base tokens (`tokens.ts`: Vercel-like grayscale, Geist typography)
  * + CV yellow accent + pixel-art chrome (0 radius everywhere, hard offset shadows), built with MUI CSS variables so light/dark is resolved before paint
  * (no client-only theme state, page stays a Server Component).
  */
