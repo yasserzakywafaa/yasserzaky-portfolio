@@ -13,6 +13,8 @@ const MAINTENANCE_HEADERS = {
 };
 
 export function proxy(request: NextRequest) {
+  // The matcher also accepts an optional ".json" suffix; only the exact page gets the 503.
+  if (request.nextUrl.pathname !== "/maintenance") return NextResponse.next();
   return NextResponse.rewrite(new URL("/maintenance", request.url), { status: 503, headers: MAINTENANCE_HEADERS });
 }
 

@@ -1,4 +1,4 @@
-/** Smooth-scrolls the window back to the top (the CSS `scroll-behavior` covers `#id` links). */
+/** Scrolls back to the top; the CSS `scroll-behavior` decides whether it animates (off for reduced motion). */
 export const scrollToTop = (): void => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 };

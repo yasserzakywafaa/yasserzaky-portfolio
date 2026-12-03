@@ -30,8 +30,8 @@ LCP 0.9 s · CLS 0.002
 
 ## ✨ Highlights
 
-- **Notion as the CMS.** Every word, photo, logo and PDF comes from one Notion page. The repo holds no personal
-  content, and a Notion edit is live within about a minute.
+- **Notion as the CMS.** Every word, photo, logo and PDF on the site comes from one Notion page; the code holds
+  no site content, and a Notion edit is live within about a minute.
 - **Server Components + ISR.** Pages render on the server from typed, `zod`-validated data and are cached at the
   edge. Only small islands (nav, dock, carousels) ship JavaScript.
 - **Built to stay up.** Rate limiting, retries and stale-if-error caching. If Notion is down, visitors keep seeing
@@ -93,11 +93,12 @@ Without `NOTION_TOKEN` the site still runs and shows the maintenance page. All v
 | --- | --- |
 | `yarn dev` | Dev server on port 1601 |
 | `yarn build` / `yarn start` | Production build / serve |
-| `yarn check` | Typecheck + lint + tests |
+| `yarn verify` | Typecheck + lint + tests |
 | `yarn test` | Tests only ([live Notion options](docs/notion-content.md#tests-against-notion)) |
 
 Deployed on Vercel from `master`; every pull request gets a preview (no indexing, no analytics).
 
 ## 📄 License
 
-Code is [MIT](LICENSE). The content (text, photos, logos, PDFs) lives in Notion and isn't covered.
+Code is [MIT](LICENSE). The site content (text, photos, logos, PDFs) lives in Notion and isn't covered; the bio above
+and `docs/screenshots/` are static copies, maintained separately and not covered either.
