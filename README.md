@@ -74,7 +74,7 @@ Without `NOTION_TOKEN` the site still runs and shows the maintenance page. All v
 | `yarn dev` | Dev server on port 1601 |
 | `yarn build` / `yarn start` | Production build / serve |
 | `yarn check` | Typecheck + lint + tests |
-| `NOTION_LIVE=1 yarn test` | Also test against real Notion |
+| `yarn test` | Tests only ([live Notion options](docs/notion-content.md#tests-against-notion)) |
 
 Deployed on Vercel from `master`; every pull request gets a preview (no indexing, no analytics).
 
