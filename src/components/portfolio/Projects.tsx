@@ -156,7 +156,7 @@ const Projects = ({ projects }: { projects: ProjectItem[] }) => {
               {MORE_TITLE} · {rest.length}
             </Typography>
           )}
-          <CardCarousel label={MORE_TITLE} rows={rest.length > 2 ? 2 : 1}>
+          <CardCarousel label={featured.length > 0 ? MORE_TITLE : "Projects"} rows={rest.length > 2 ? 2 : 1}>
             {rest.map((p) => (
               <CompactCard key={p.id} p={p} />
             ))}

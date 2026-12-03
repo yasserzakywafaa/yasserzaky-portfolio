@@ -38,11 +38,12 @@ The page refreshes from Notion about every minute (ISR), so a new row appears sh
 
 ## Carousel
 
-`CardCarousel.tsx` is a small client island around server-rendered cards: Swiper (`swiper/react`, core CSS only,
-Navigation + Keyboard + A11y modules), `slidesPerView: "auto"` with fixed card widths (86% on phones, 312px from
-`sm`), so the slides are laid out before hydration (no layout shift). Arrow buttons sit under the cards and hide when
-every card fits; arrow keys work while the carousel is on screen; slides move instantly under
-`prefers-reduced-motion`.
+`CardCarousel.tsx` is a small client island around server-rendered cards: Swiper (`swiper/react`, core + Free Mode
+CSS, Keyboard + A11y + Mousewheel + FreeMode modules), `slidesPerView: "auto"` with fixed card widths (86% on phones,
+312px from `sm`), so the slides are laid out before hydration (no layout shift). Arrow buttons sit under the cards and
+hide when every card fits; arrow keys work while the carousel is on screen; horizontal trackpad swipes move the cards
+(`forceToAxis`, so vertical scrolling still scrolls the page). Under `prefers-reduced-motion` slides move instantly
+and Free Mode has no momentum. The same component, with `rows={2}`, renders the two project carousels.
 
 ## Code map
 

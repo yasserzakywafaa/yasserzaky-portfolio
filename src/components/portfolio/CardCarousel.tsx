@@ -97,7 +97,8 @@ const CardCarousel = ({ children, label, rows = 1, slideWidth = { xs: "86%", sm:
         // (forceToAxis). Free mode makes wheel scrolling continuous instead of one slide per gesture; sticky
         // snaps to the nearest card when it stops.
         mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
-        freeMode={{ enabled: true, sticky: true, momentumBounce: false }}
+        // No momentum glide under reduced motion (speed 0 also makes the sticky snap instant).
+        freeMode={{ enabled: true, sticky: true, momentum: speed > 0, momentumBounce: false }}
         a11y={{ containerMessage: label, itemRoleDescriptionMessage: rows > 1 ? "group of cards" : "card", slideLabelMessage: "{{index}} of {{slidesLength}}" }}
         onSwiper={setSwiper}
       >

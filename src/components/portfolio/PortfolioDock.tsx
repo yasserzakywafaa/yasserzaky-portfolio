@@ -73,7 +73,7 @@ const PortfolioDock = ({ github, linkedin, email, resume, sections, homeHref }: 
   // Home scrolls up and drops the hash instead of adding "#top".
   const goHome = () => {
     scrollToTop();
-    history.pushState(null, "", window.location.pathname + window.location.search);
+    if (window.location.hash) history.pushState(null, "", window.location.pathname + window.location.search);
   };
 
   return (
