@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { Box, Button, Typography } from "@mui/material";
 
+import ThemeColorSync from "@/src/components/portfolio/ThemeColorSync";
 import PortfolioThemeProvider, {
   PORTFOLIO_THEME_STORAGE_KEY,
 } from "@/src/components/portfolio/PortfolioThemeProvider";
@@ -39,7 +40,8 @@ const PixelCode = () => {
 
 const NotFound = () => (
   <>
-    <InitColorSchemeScript attribute="class" defaultMode="system" modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY} />
+    <InitColorSchemeScript attribute="class" defaultMode="dark" modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY} />
+    <ThemeColorSync />
     <PortfolioThemeProvider>
       <Box component="main" sx={{ minHeight: "100dvh", display: "grid", placeItems: "center", px: 3, py: 6, textAlign: "center" }}>
         <Box sx={{ maxWidth: 440, display: "grid", justifyItems: "center", gap: 2 }}>

@@ -10,7 +10,7 @@ export const PORTFOLIO_THEME_STORAGE_KEY = "portfolioTheme";
 const PortfolioThemeProvider = ({ children }: { children: React.ReactNode }) => (
   <ThemeProvider
     theme={portfolioTheme}
-    defaultMode="system"
+    defaultMode="dark"
     modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY}
     disableTransitionOnChange
   >
