@@ -39,7 +39,7 @@ const PixelCode = () => {
 
 const NotFound = () => (
   <>
-    <InitColorSchemeScript attribute="class" defaultMode="system" modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY} />
+    <InitColorSchemeScript attribute="class" defaultMode="dark" modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY} />
     <PortfolioThemeProvider>
       <Box component="main" sx={{ minHeight: "100dvh", display: "grid", placeItems: "center", px: 3, py: 6, textAlign: "center" }}>
         <Box sx={{ maxWidth: 440, display: "grid", justifyItems: "center", gap: 2 }}>

@@ -16,7 +16,7 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => (
   <>
     <InitColorSchemeScript
       attribute="class"
-      defaultMode="system"
+      defaultMode="dark"
       modeStorageKey={PORTFOLIO_THEME_STORAGE_KEY}
     />
     <PortfolioThemeProvider>

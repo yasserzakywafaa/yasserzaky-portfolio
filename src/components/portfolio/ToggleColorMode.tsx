@@ -33,7 +33,7 @@ const ICONS: Record<ThemePreference, React.ReactNode> = {
  */
 const ToggleColorMode = () => {
   const { mode, setMode } = useColorScheme();
-  const preference: ThemePreference = mode ?? "system";
+  const preference: ThemePreference = mode ?? "dark";
 
   return (
     <ThemeSwitcher
