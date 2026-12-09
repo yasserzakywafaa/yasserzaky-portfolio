@@ -5,7 +5,6 @@ import { AppBar, Box, Container, Toolbar, Typography } from "@mui/material";
 import { scrollToTop } from "@/src/lib/portfolio/scroll";
 
 import ToggleColorMode from "./ToggleColorMode";
-import { usePortfolioColorMode } from "./usePortfolioColorMode";
 
 export interface PortfolioNavLink {
   id: string;
@@ -45,7 +44,6 @@ const linkSx = {
 } as const;
 
 const PortfolioAppBar = ({ name, navLinks, homeHref, maxWidth = 720 }: PortfolioAppBarProps) => {
-  const { mode, toggle } = usePortfolioColorMode();
 
   return (
     <AppBar
@@ -107,7 +105,7 @@ const PortfolioAppBar = ({ name, navLinks, homeHref, maxWidth = 720 }: Portfolio
             </Box>
           </Box>
 
-          <ToggleColorMode mode={mode} toggleColorMode={toggle} />
+          <ToggleColorMode />
         </Toolbar>
       </Container>
     </AppBar>
