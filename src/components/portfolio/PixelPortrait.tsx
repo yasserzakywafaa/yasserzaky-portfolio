@@ -17,7 +17,10 @@ const ACCENT_FALLBACK = "#FDB94D";
  * over it: an intro where the portrait sharpens from coarse pixels, and a square "pixel lens" that
  * follows a mouse/pen pointer. Click/tap replays the intro.
  *
- * The real image stays in the HTML and is never replaced, so LCP, SEO and no-JS are unchanged; the
+ * The photo waits (CSS, `.pixel-portrait`) until the intro's first coarse frame is drawn, so the
+ * intro is the entrance instead of a late flicker over an already sharp photo; without JS it shows
+ * at once (`scripting: none`) or after a short fallback delay.
+ * The real image stays in the HTML and is never replaced, so SEO and no-JS are unchanged; the
  * canvas is decorative (`aria-hidden`) and is cleared as soon as an effect ends. Nothing runs under
  * `prefers-reduced-motion`. The picture comes from the Notion page icon via the same-origin
  * `/avatar` proxy, so it can be drawn to a canvas without CORS.
@@ -31,12 +34,18 @@ const PixelPortrait = ({ children }: { children: ReactNode }) => {
     const canvas = canvasRef.current;
     const img = wrap?.querySelector("img");
     const ctx = canvas?.getContext("2d");
-    if (!wrap || !canvas || !img || !ctx) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!wrap) return;
+    // The photo is hidden by CSS until the intro paints its first frame (see `.pixel-portrait` in
+    // portfolio.css). Any early exit shows it right away.
+    const reveal = () => {
+      wrap.dataset.intro = "on";
+    };
+    if (!canvas || !img || !ctx) return reveal();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
 
     const small = document.createElement("canvas");
     const sctx = small.getContext("2d");
-    if (!sctx) return;
+    if (!sctx) return reveal();
 
     const accent =
       getComputedStyle(document.documentElement).getPropertyValue("--pf-accent-fill").trim() || ACCENT_FALLBACK;
@@ -94,6 +103,7 @@ const PixelPortrait = ({ children }: { children: ReactNode }) => {
         i++;
       };
       step();
+      reveal(); // the first coarse frame is on the canvas, covering the photo underneath
       timer = window.setInterval(step, INTRO_STEP_MS);
     };
 
@@ -103,7 +113,10 @@ const PixelPortrait = ({ children }: { children: ReactNode }) => {
     };
 
     if (img.complete && img.naturalWidth > 0) start();
-    else img.addEventListener("load", start, { once: true });
+    else {
+      img.addEventListener("load", start, { once: true });
+      img.addEventListener("error", reveal, { once: true });
+    }
 
     const onMove = (e: PointerEvent) => {
       if (!ready || introRunning || e.pointerType === "touch") return;
@@ -129,6 +142,7 @@ const PixelPortrait = ({ children }: { children: ReactNode }) => {
       window.clearInterval(timer);
       if (raf) cancelAnimationFrame(raf);
       img.removeEventListener("load", start);
+      img.removeEventListener("error", reveal);
       wrap.removeEventListener("pointermove", onMove);
       wrap.removeEventListener("pointerleave", onLeave);
       wrap.removeEventListener("click", onClick);
@@ -136,7 +150,7 @@ const PixelPortrait = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <div ref={wrapRef} style={{ position: "relative", width: "100%", height: "100%" }}>
+    <div ref={wrapRef} className="pixel-portrait" style={{ position: "relative", width: "100%", height: "100%" }}>
       {children}
       <canvas
         ref={canvasRef}
