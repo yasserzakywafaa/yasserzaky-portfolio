@@ -80,7 +80,11 @@ src/
 
 ## 🚀 Getting started
 
+`@yasserzakywafaa/client-core` comes from GitHub Packages, so installing needs a GitHub token with
+`read:packages` in `GITHUB_PACKAGES_TOKEN` (read by [`.npmrc`](.npmrc); set it on Vercel too):
+
 ```bash
+export GITHUB_PACKAGES_TOKEN=<token with read:packages>
 yarn install
 cp .env.example .env.local   # set NOTION_TOKEN
 yarn dev                     # http://localhost:1601

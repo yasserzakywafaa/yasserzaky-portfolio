@@ -48,6 +48,10 @@ const ToggleColorMode = () => {
             "&:hover": { color: "text.primary", bgcolor: "action.hover" },
             '&[aria-pressed="true"]': { color: "text.primary", bgcolor: "action.selected" },
             "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: 2 },
+            // Forced colors drop the selected background; use system highlight colours instead.
+            "@media (forced-colors: active)": {
+              '&[aria-pressed="true"]': { forcedColorAdjust: "none", bgcolor: "Highlight", color: "HighlightText" },
+            },
           }}
         >
           {ICONS[option.value]}
