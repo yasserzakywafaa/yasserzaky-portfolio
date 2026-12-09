@@ -23,7 +23,7 @@
     "@next/third-parties": "16.2.10",
     "@notionhq/client": "^5.27.1",
     "@vercel/functions": "^3.10.4",
-    "@yasserzakywafaa/client-core": "1.0.0",
+    "@yasserzakywafaa/client-core": "1.1.0",
     "next": "16.2.10",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
