@@ -1507,10 +1507,10 @@
     loupe "^3.1.4"
     tinyrainbow "^2.0.0"
 
-"@yasserzakywafaa/client-core@1.1.0":
-  version "1.1.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.1.0/9f06a550eabeeb0e0ffe18023a4f01f19822fded#9f06a550eabeeb0e0ffe18023a4f01f19822fded"
-  integrity sha512-SYguTrVeLDH2Q3szYhIhi6tn6vbrdo1m90ADUxhKofCxCsuCk4BBF9zZ3RgACJohULLVKVpoV20e4p4ucVUF4g==
+"@yasserzakywafaa/client-core@1.5.0":
+  version "1.5.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.5.0/426d73ea52bf58cbf9a712f161585ef8bf4cd23a#426d73ea52bf58cbf9a712f161585ef8bf4cd23a"
+  integrity sha512-r2c50SLL1o94ISHpfb5R1J81g9o3cNCrRIeZq5ygg7Hjr4Dpxf8/nr9Lh+hz1hEi0oFag22ELBqg8VnEtA7cXA==
 
 acorn-jsx@^5.3.2:
   version "5.3.2"
