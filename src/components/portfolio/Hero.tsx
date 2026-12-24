@@ -3,6 +3,8 @@ import { Box, Button, Typography } from "@mui/material";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import MailOutlined from "@mui/icons-material/MailOutlined";
 
+import { DecodeText } from "@yasserzakywafaa/client-core/web/motion";
+
 import type { Profile, ResumeLink } from "@/src/lib/portfolio/resume/types";
 import PixelField from "./PixelField";
 import PixelPortrait from "./PixelPortrait";
@@ -25,7 +27,7 @@ const Hero = ({ profile, resumes, hasContact }: HeroProps) => {
       <Box className="hero-in" sx={{ display: "flex", gap: { xs: 2.5, sm: 4 }, alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="h1" sx={{ mb: 1.25 }}>
-            Hi, I&apos;m {profile.firstName}
+            <DecodeText text={`Hi, I'm ${profile.firstName}`} />
           </Typography>
           {profile.headline && (
             <Typography component="p" sx={{ color: "primary.main", fontWeight: 600, fontSize: { xs: "1.0625rem", md: "1.125rem" }, lineHeight: 1.45, maxWidth: 480 }}>
