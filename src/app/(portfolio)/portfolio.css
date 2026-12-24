@@ -33,6 +33,10 @@ html[data-reveal="ready"] [data-reveal][data-revealed="true"] {
   transform: none;
 }
 
+/* Rolling numbers and the score ring wait for their block to be shown, then play from the start. */
+html[data-reveal="ready"] [data-reveal]:not([data-revealed="true"]) .gauge-value,
+html[data-reveal="ready"] [data-reveal]:not([data-revealed="true"]) .number-digit::before { animation: none; }
+
 /* Hero: CSS-only entrance so it never waits for hydration (keeps LCP fast). */
 @keyframes hero-in {
   from { opacity: 0; filter: blur(6px); transform: translateY(6px); }

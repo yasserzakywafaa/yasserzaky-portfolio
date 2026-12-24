@@ -1,10 +1,12 @@
-import { Box, Button, Link, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import ArrowForward from "@mui/icons-material/ArrowForward";
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 
 import type { DesignPortfolio as DesignPortfolioData, DesignSample } from "@/src/lib/portfolio/resume/types";
 import { pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
 import { arabicFont } from "@/src/lib/utils/fonts";
 import DesignSampleCard, { arabicFontFamily, formatAnchor } from "./DesignSampleCard";
+import { MorphButton, MorphCard, MorphLink, MorphTitle } from "./Morph";
 
 /** Home preview: this many products, one format each; the full set is on /design. */
 export const PREVIEW_PRODUCTS = 1;
@@ -65,6 +67,8 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
   const shownGroups = page ? groups : groups.slice(0, PREVIEW_PRODUCTS);
   // Product shortcuts jump within this page, or to /design for products the home preview leaves out.
   const productHref = (id: string) => (shownGroups.some((g) => g.id === id) ? `#${id}` : `/design#${id}`);
+  // The preview card that grows into the same card on /design.
+  const previewId = shownGroups[0]?.id ?? "design";
   const title = design.section?.title || "Design";
   const productHeading = page ? "h2" : "h3";
   const cardHeading = page ? "h3" : "h4";
@@ -142,18 +146,19 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
                   "&:hover": { bgcolor: pixel.fill, color: pixel.onFill },
                 }}
               >
-                {g.product || "Other"} · {g.items.length}
+                {g.product || "Other"} · <AnimatedNumber value={g.items.length} animateOnMount />
               </Box>
             ))}
           {!page && (
-            <Link
+            <MorphLink
               href="/design"
+              morphId={previewId}
               underline="hover"
               sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, ml: { sm: "auto" }, fontSize: "0.875rem", fontWeight: 600 }}
             >
               {SEE_ALL}
               <ArrowForward sx={{ fontSize: "1rem" }} aria-hidden />
-            </Link>
+            </MorphLink>
           )}
         </Box>
       </Box>
@@ -162,7 +167,7 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
         const shown = page ? g.items : g.items.slice(0, PREVIEW_PER_PRODUCT);
         const more = g.items.slice(shown.length);
         return (
-          <Box
+          <MorphCard
             key={g.id}
             component="section"
             id={g.id}
@@ -174,11 +179,11 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
             <Box sx={{ px: { xs: 2, sm: 3 }, py: 2, borderBottom: "1px solid", borderColor: "divider", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
               <Box>
                 <Typography component="p" sx={{ ...kickerSx, mb: 0.25 }}>
-                  {g.items.length} {g.items.length === 1 ? "format" : "formats"} · EN + AR
+                  <AnimatedNumber value={g.items.length} animateOnMount /> {g.items.length === 1 ? "format" : "formats"} · EN + AR
                 </Typography>
-                <Typography id={`${g.id}-title`} component={productHeading} sx={{ fontWeight: 700, fontSize: page ? "1.375rem" : "1.125rem", letterSpacing: "-0.02em" }}>
+                <MorphTitle morphId={g.id} id={`${g.id}-title`} component={productHeading} sx={{ fontWeight: 700, fontSize: page ? "1.375rem" : "1.125rem", letterSpacing: "-0.02em" }}>
                   {g.product || "Other"}
-                </Typography>
+                </MorphTitle>
               </Box>
               {page && g.items.length > 1 && (
                 <Box component="nav" aria-label={`${g.product} formats`} sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
@@ -204,21 +209,21 @@ const DesignPortfolio = ({ design, variant }: DesignPortfolioProps) => {
                 <Typography sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>
                   +{more.length} more: {more.map((s) => s.format || s.name).join(" · ")}
                 </Typography>
-                <Link href={`/design#${g.id}`} underline="hover" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.875rem", fontWeight: 600 }}>
+                <MorphLink href={`/design#${g.id}`} morphId={g.id} underline="hover" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.875rem", fontWeight: 600 }}>
                   All {g.product} designs
                   <ArrowForward sx={{ fontSize: "1rem" }} aria-hidden />
-                </Link>
+                </MorphLink>
               </Box>
             )}
-          </Box>
+          </MorphCard>
         );
       })}
 
       {!page && groups.length > 0 && (
         <Box sx={{ mt: 4, display: "flex", justifyContent: "center" }}>
-          <Button href="/design" variant="contained" color="primary" endIcon={<ArrowForward aria-hidden />}>
+          <MorphButton href="/design" morphId={previewId} variant="contained" color="primary" endIcon={<ArrowForward aria-hidden />}>
             {SEE_ALL}
-          </Button>
+          </MorphButton>
         </Box>
       )}
     </Box>

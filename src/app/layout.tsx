@@ -41,7 +41,7 @@ const RootLayout = (props: Readonly<RootLayoutProps>) => {
   const { children } = props;
 
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${geistFont.variable} antialiased`}>
         {analyticsEnabled && (
           // Consent Mode defaults must exist before gtag.js runs.

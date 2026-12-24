@@ -39,6 +39,7 @@ const ToggleColorMode = () => {
     <ThemeSwitcher
       variant="segmented"
       showLabel={false}
+      wipe
       value={preference}
       onChange={(next) => {
         if (next === preference) return;

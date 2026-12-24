@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 /**
  * One tiny island that powers the Magic UI "blur fade" for every server-rendered
  * `[data-reveal]` element. Sections stay Server Components; no per-section client wrappers.
  */
 const RevealOnScroll = () => {
-  useEffect(() => {
+  // Before the first paint, so a page opened from a link never flashes empty.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const all = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     // Anything already on screen at hydration stays visible (no hide-then-fade): it was painted

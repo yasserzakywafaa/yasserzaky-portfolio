@@ -1,4 +1,5 @@
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import { ScoreGauge } from "@yasserzakywafaa/client-core/web/motion";
 
 import type { ResumeMeta } from "@/src/lib/portfolio/resume/types";
 import { monoFamily, pixel } from "@/src/lib/portfolio/theme/portfolioTheme";
@@ -13,7 +14,7 @@ const POINTS: { k: string; v: React.ReactNode }[] = [
   { k: "Notion is the CMS", v: <>Every word and image comes from Notion and is checked before it&apos;s shown. Nothing about me is <b>hardcoded</b> in the code.</> },
   { k: "Fresh within a minute", v: <>Pages refresh from Notion <b>every 60 seconds</b> in the background, so visitors always get a fast, ready page.</> },
   { k: "Light images", v: <>Logos and the photo are converted to <b>small WebP files</b> and cached on a global CDN until they change in Notion.</> },
-  { k: "Built to last", v: <>If Notion is ever down, visitors still get <b>the last good version</b>. Accessibility score <b>100</b>, no layout shift.</> },
+  { k: "Built to last", v: <>If Notion is ever down, visitors still get <b>the last good version</b>. Nothing jumps while a page loads.</> },
 ];
 
 /** Library names live here as small tags, not in the prose. */
@@ -43,7 +44,13 @@ const BuildPanel = ({ meta }: { meta: ResumeMeta }) => (
           </Box>
         ))}
       </Box>
-      <Box sx={{ mt: 2 }}>
+      <Box sx={{ mt: 2.5, display: "flex", alignItems: "center", gap: { xs: 2, sm: 2.5 } }}>
+        <Box sx={{ display: "grid", justifyItems: "center", gap: 0.75, flex: "none" }}>
+          <ScoreGauge value={100} label="Accessibility score" size={84} thickness={10} sx={{ "& .gauge-value": { strokeLinecap: "butt" } }} />
+          <Typography aria-hidden sx={{ fontSize: "0.75rem", fontWeight: 600, color: "text.secondary" }}>
+            Accessibility
+          </Typography>
+        </Box>
         <TechChips items={STACK} />
       </Box>
       <Box sx={{ mt: 2, pt: 1.5, borderTop: "1px solid", borderColor: "divider", fontFamily: monoFamily, fontSize: "0.72rem", color: "text.secondary" }}>
